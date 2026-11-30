@@ -2,9 +2,12 @@
 under atlashunt/assets/, from the Atlas Hunt repository's store graphics and preview videos.
 
 Every page shows its own listing's Play screenshots and video. The home-N-<screen>.png shots (taken for this page)
-appear as a gallery on a page only when that page's listing has them, each with its caption from the strings.
+appear as a gallery on a page only when that page's listing has them, each with its caption from the strings. Earth's
+card lists the countries with regions of their own from the app's area tree and its names in each language.
 """
+import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -22,6 +25,27 @@ LEVELS = {"level_earth": "leaderboard-world-512.png", "level_space": "leaderboar
           "level_flags": "leaderboard-flags-512.png", "level_currencies": "leaderboard-currencies-512.png"}
 HOME_SHOT = re.compile(r"home-(\d+)-([a-z0-9-]+)\.png")
 THUMB_WIDTHS, LARGE_WIDTHS = (160, 320), (540, 1080)
+# In the app's repository: its areas (world, the parts of the world, their countries, ...) and their names by language.
+CONTENT = Path("content/content.json")
+NAMES = Path("app/src/main/assets/content/names")
+# Each language's alphabet, in its order, for sorting names as its readers expect.
+LATIN = "abcdefghijklmnopqrstuvwxyz"
+ALPHABETS = {"en": LATIN, "it": LATIN, "da": LATIN + "æøå", "ro": "aăâbcdefghiîjklmnopqrsștțuvwxyz",
+             "ru": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя", "uk": "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"}
+
+
+@dataclass(frozen=True)
+class Group:
+    """A part of the world and its countries with regions of their own, named in one language."""
+    part: str
+    countries: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class Regions:
+    """Earth's countries with regions of their own: how many different ones, and by part of the world."""
+    count: int
+    groups: tuple[Group, ...]
 
 
 @dataclass(frozen=True)
@@ -58,6 +82,65 @@ def gallery_problems(repo: Path, strings: dict[str, dict]) -> list[str]:
         errors += [f"apps/atlashunt/strings/{lang.code}.toml: no caption for {path.name}"
                    for screen, path in gallery_shots(graphics) if screen not in strings[lang.code]["gallery"]["captions"]]
     return errors
+
+
+def collation_key(code: str, name: str) -> tuple[int, ...]:
+    """Sorts names in the language's alphabetical order: each letter by its place in the language's alphabet, a letter
+    outside it (an accented one) as its base letter, anything else after the alphabet. Spaces and punctuation don't
+    count."""
+    alphabet = ALPHABETS[code]
+
+    def place(letter: str) -> int:
+        base = unicodedata.normalize("NFD", letter)[0]
+        if letter in alphabet:
+            return alphabet.index(letter)
+        return alphabet.index(base) if base in alphabet else len(alphabet) + ord(letter)
+
+    return tuple(place(letter) for letter in name.casefold() if letter.isalpha())
+
+
+def world_parts(repo: Path) -> tuple[dict[str, dict], list[str]]:
+    """The app's areas by id, and the ids of the parts of the world in the app's order."""
+    areas = {area["id"]: area for area in json.loads((repo / CONTENT).read_text(encoding="utf-8"))["areas"]}
+    return areas, areas["world"]["children"]
+
+
+def regions(repo: Path, code: str) -> Regions:
+    """The countries with regions of their own, by part of the world in the app's order, named in the language and
+    sorted alphabetically in it. A country in two parts is in both groups and counted once."""
+    areas, parts = world_parts(repo)
+    names = json.loads((repo / NAMES / f"{code}.json").read_text(encoding="utf-8"))
+
+    def name(area_id: str) -> str:
+        return names[areas[area_id]["qid"]]["name"]
+
+    groups = tuple(Group(name(part), tuple(sorted((name(c) for c in areas[part]["children"]),
+                                                  key=lambda n: collation_key(code, n)))) for part in parts)
+    return Regions(len({c for part in parts for c in areas[part]["children"]}), groups)
+
+
+def regions_problems(repo: Path) -> list[str]:
+    """What stops the build in the app's data for Earth's card: no area tree, or a language without a names file or
+    without a name for a part of the world or one of its countries."""
+    if not (repo / CONTENT).is_file():
+        return [f"{CONTENT.as_posix()}: missing"]
+    areas, parts = world_parts(repo)
+    needed = list(dict.fromkeys(area_id for part in parts for area_id in (part, *areas[part]["children"])))
+    errors = []
+    for lang in LANGS:
+        path = NAMES / f"{lang.code}.json"
+        if not (repo / path).is_file():
+            errors.append(f"{path.as_posix()}: missing")
+            continue
+        names = json.loads((repo / path).read_text(encoding="utf-8"))
+        errors += [f"{path.as_posix()}: no name for {area_id} ({areas[area_id]['qid']})" for area_id in needed
+                   if "name" not in names.get(areas[area_id]["qid"], {})]
+    return errors
+
+
+def store_problems(repo: Path, strings: dict[str, dict]) -> list[str]:
+    """What stops the build in the Atlas Hunt repository: the gallery's shots and the data of Earth's card."""
+    return gallery_problems(repo, strings) + regions_problems(repo)
 
 
 def gallery_shot(screen: str, path: Path, folder: str) -> Shot:

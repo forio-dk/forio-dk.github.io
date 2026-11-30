@@ -5,6 +5,7 @@ from pathlib import Path
 
 from build import problems
 from config import APPS, ART_WIDGET, ATLAS_HUNT, SYLLABEE
+from tests.test_atlashunt import drop_name, fake_atlas_content
 from tests.test_syllabee import fake_repo
 
 
@@ -19,6 +20,8 @@ class ProblemsTest(unittest.TestCase):
             self.repos[app] = self.root / app.repo
             if app == SYLLABEE:
                 fake_repo(self.root)
+            if app == ATLAS_HUNT:
+                fake_atlas_content(self.repos[app])
             for lang in app.langs:
                 app.graphics(self.repos[app], lang).mkdir(parents=True, exist_ok=True)
             (self.apps / app.slug / "strings").mkdir(parents=True)
@@ -56,6 +59,10 @@ class ProblemsTest(unittest.TestCase):
     def test_gallery_shot_without_caption(self):
         (self.repos[ATLAS_HUNT] / "docs" / "listings" / "da-DK" / "graphics" / "home-3-oceans.png").write_bytes(b"")
         self.assertEqual(self.check(), ["apps/atlashunt/strings/da.toml: no caption for home-3-oceans.png"])
+
+    def test_atlas_hunt_missing_name(self):
+        drop_name(self.repos[ATLAS_HUNT], "ru", "Q17")
+        self.assertEqual(self.check(), ["app/src/main/assets/content/names/ru.json: no name for japan (Q17)"])
 
     def test_missing_learn_to_read_repository(self):
         errors = self.check(syllabee=self.root / "elsewhere")

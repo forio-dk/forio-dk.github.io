@@ -1,8 +1,10 @@
+import json
 import tempfile
 import unittest
+from functools import partial
 from pathlib import Path
 
-from atlashunt import gallery_problems, gallery_shots
+from atlashunt import CONTENT, NAMES, Group, Regions, collation_key, gallery_problems, gallery_shots, regions,     regions_problems
 from config import ATLAS_HUNT, LANGS
 from output import prune
 from strings import load_strings
@@ -20,6 +22,95 @@ def touch(folder: Path, *names: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     for name in names:
         (folder / name).write_bytes(b"")
+
+
+AREAS = [{"id": "world", "qid": "Q2", "children": ["europe", "asia"]},
+         {"id": "europe", "qid": "Q46", "children": ["germany", "russia"]},
+         {"id": "asia", "qid": "Q48", "children": ["russia", "japan"]},
+         {"id": "germany", "qid": "Q183", "children": []},
+         {"id": "russia", "qid": "Q159", "children": []},
+         {"id": "japan", "qid": "Q17", "children": []}]
+AREA_NAMES = {"Q46": "Europe", "Q48": "Asia", "Q183": "Germany", "Q159": "Russia", "Q17": "Japan"}
+
+
+def fake_atlas_content(repo: Path, names: dict[str, dict[str, str]] | None = None) -> None:
+    """The app's area tree (Russia in both Europe and Asia) and a names file per language, English's names unless
+    names gives a language its own."""
+    (repo / CONTENT).parent.mkdir(parents=True, exist_ok=True)
+    (repo / CONTENT).write_text(json.dumps({"areas": AREAS}), encoding="utf-8")
+    (repo / NAMES).mkdir(parents=True, exist_ok=True)
+    for lang in LANGS:
+        own = (names or {}).get(lang.code, AREA_NAMES)
+        (repo / NAMES / f"{lang.code}.json").write_text(
+            json.dumps({qid: {"name": name} for qid, name in own.items()}, ensure_ascii=False), encoding="utf-8")
+
+
+def drop_name(repo: Path, code: str, qid: str) -> None:
+    path = repo / NAMES / f"{code}.json"
+    names = json.loads(path.read_text(encoding="utf-8"))
+    del names[qid]
+    path.write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
+
+
+class RegionsTest(unittest.TestCase):
+    def test_groups_and_count(self):
+        # Russia is in both parts, as in the app, and counted once.
+        repo = temporary_folder(self)
+        fake_atlas_content(repo)
+        self.assertEqual(regions(repo, "en"), Regions(3, (Group("Europe", ("Germany", "Russia")),
+                                                          Group("Asia", ("Japan", "Russia")))))
+
+    def test_names_in_the_language(self):
+        repo = temporary_folder(self)
+        fake_atlas_content(repo, {"da": {"Q46": "Europa", "Q48": "Asien", "Q183": "Tyskland", "Q159": "Rusland",
+                                         "Q17": "Japan"}})
+        self.assertEqual(regions(repo, "da"), Regions(3, (Group("Europa", ("Rusland", "Tyskland")),
+                                                          Group("Asien", ("Japan", "Rusland")))))
+
+    def test_danish_order(self):
+        self.assertEqual(sorted(["Åland", "Østrig", "Zambia", "Ægypten", "Danmark"], key=partial(collation_key, "da")),
+                         ["Danmark", "Zambia", "Ægypten", "Østrig", "Åland"])
+
+    def test_ukrainian_order(self):
+        names = ["Китай", "Італія", "Єгипет", "Естонія", "Індія", "Ґамбія", "Гана"]
+        self.assertEqual(sorted(names, key=partial(collation_key, "uk")),
+                         ["Гана", "Ґамбія", "Естонія", "Єгипет", "Індія", "Італія", "Китай"])
+
+    def test_romanian_order(self):
+        names = ["Țările de Jos", "Turcia", "Statele Unite", "Spania", "Șri Lanka"]
+        self.assertEqual(sorted(names, key=partial(collation_key, "ro")),
+                         ["Spania", "Statele Unite", "Șri Lanka", "Turcia", "Țările de Jos"])
+
+    def test_accents_sort_with_their_letter(self):
+        self.assertEqual(sorted(["Cuba", "Côte d'Ivoire", "Comoros"], key=partial(collation_key, "en")),
+                         ["Comoros", "Côte d'Ivoire", "Cuba"])
+
+
+class RegionsProblemsTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = temporary_folder(self)
+        fake_atlas_content(self.repo)
+
+    def test_fine(self):
+        self.assertEqual(regions_problems(self.repo), [])
+
+    def test_missing_content(self):
+        (self.repo / CONTENT).unlink()
+        self.assertEqual(regions_problems(self.repo), ["content/content.json: missing"])
+
+    def test_missing_names_file(self):
+        (self.repo / NAMES / "uk.json").unlink()
+        self.assertEqual(regions_problems(self.repo), ["app/src/main/assets/content/names/uk.json: missing"])
+
+    def test_missing_name(self):
+        drop_name(self.repo, "da", "Q17")
+        self.assertEqual(regions_problems(self.repo),
+                         ["app/src/main/assets/content/names/da.json: no name for japan (Q17)"])
+
+    def test_missing_part_name(self):
+        drop_name(self.repo, "it", "Q48")
+        self.assertEqual(regions_problems(self.repo),
+                         ["app/src/main/assets/content/names/it.json: no name for asia (Q48)"])
 
 
 class GalleryShotsTest(unittest.TestCase):

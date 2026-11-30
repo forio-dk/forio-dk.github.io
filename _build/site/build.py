@@ -26,7 +26,7 @@ BUILDERS: dict[App, Callable[[Path, dict[str, dict]], None]] = {ART_WIDGET: artw
                                                               ATLAS_HUNT: atlashunt.build_pages,
                                                               SYLLABEE: syllabee.build_pages}
 # What else stops an app's build once its repository and strings are fine.
-CHECKS: dict[App, Callable[[Path, dict[str, dict]], list[str]]] = {ATLAS_HUNT: atlashunt.gallery_problems,
+CHECKS: dict[App, Callable[[Path, dict[str, dict]], list[str]]] = {ATLAS_HUNT: atlashunt.store_problems,
                                                                    SYLLABEE: syllabee.store_problems}
 
 
