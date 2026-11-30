@@ -141,10 +141,10 @@ body { overflow-x: clip; }
 .more { display: inline-block; margin-top: 6px; color: var(--link); font-size: .875rem; }
 
 /* A level's card: over the dimmed page, no taller than the screen, its screenshot beside the text on wide screens. Its
-   inner wrapper scrolls, not the popover, so that the close button stays in view. */
+   inner wrapper scrolls, not the popover, so that the close button stays in view. It is a flex box only while open: a
+   display on the card itself would beat the browser's display: none of a closed popover, and show every card at once. */
+.level-card:popover-open { display: flex; flex-direction: column; }
 .level-card {
-  display: flex;
-  flex-direction: column;
   width: min(860px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   margin: auto;

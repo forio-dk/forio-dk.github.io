@@ -211,6 +211,22 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn("overflow: auto", card)
         self.assertIn("overflow: auto", scroll)
 
+    def test_closed_popovers_stay_hidden(self):
+        # The browser hides a closed popover with its own display: none, which any display rule of the page's beats: a
+        # popover's class sets display only in a rule for it while open.
+        popovers = {name for tags in self.tags.values() for _, a in tags.tags if "popover" in a
+                    for name in (a.get("class") or "").split()}
+        self.assertEqual(popovers, {"level-card", "zoomed"})
+        for path in CSS_FILES:
+            css = re.sub(r"(?s)/\*.*?\*/", "", path.read_text(encoding="utf-8"))
+            for selectors, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+                for selector in selectors.split(","):
+                    subject = re.split(r"[\s>+~]+", selector.strip())[-1]
+                    names = set(re.findall(r"\.([\w-]+)", subject))
+                    if names & popovers and "::" not in subject and ":popover-open" not in subject:
+                        with self.subTest(file=path.name, selector=selector.strip()):
+                            self.assertNotRegex(body, r"(^|;)\s*display\s*:")
+
     def test_old_shared_assets_gone(self):
         for path in ("fonts", "badges", "site.css", "img/apps"):
             with self.subTest(path=path):
