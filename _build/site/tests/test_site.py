@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from PIL import Image
 
-from atlashunt import gallery_shots
+from atlashunt import SHOTS, card_source, gallery_shots
 from syllabee import NEEDS_ATTRIBUTION
 from config import APPS, ART_WIDGET, ATLAS_HUNT, LANGS, ROOT, SITE_URL, SYLLABEE, page_file, play_url
 from tests.test_render import Tags
@@ -271,6 +271,28 @@ class SiteTest(unittest.TestCase):
                 published = {path.name for path in folder.glob("*")} if folder.is_dir() else set()
                 self.assertEqual(published, {f"{screen}-{width}.webp" for screen, _ in shots
                                              for width in (160, 320, 540, 1080)})
+
+    @unittest.skipUnless(ATLAS_SIBLING.is_dir(), "needs ../atlas_hunt")
+    def test_card_shots_match_listings(self):
+        # Each level's card shows the first of its screens its language's listing has, and no other file is left.
+        for lang in LANGS:
+            with self.subTest(code=lang.code):
+                graphics = ATLAS_HUNT.graphics(ATLAS_SIBLING, lang)
+                levels = [level for level in SHOTS if card_source(graphics, level)]
+                shots = [a for a in self.tags[f"atlashunt/{lang.code}"].find("div") if a.get("class") == "card-shot"]
+                self.assertEqual([STYLE_URL.findall(a["style"])[0] for a in shots],
+                                 [f"/atlashunt/assets/img/{lang.code}/levels/{level}-200.webp" for level in levels])
+                folder = ATLAS_HUNT.assets / "img" / lang.code / "levels"
+                published = {path.name for path in folder.glob("*")} if folder.is_dir() else set()
+                self.assertEqual(published, {f"{level}-{width}.webp" for level in levels for width in (200, 400)})
+
+    def test_cards_in_the_html(self):
+        # The cards' text is in every page's HTML, where search engines read it.
+        for lang in LANGS:
+            with self.subTest(code=lang.code):
+                self.assertEqual(self.pages[f"atlashunt/{lang.code}"].count('class="level-card"'), 6)
+        history = self.pages["atlashunt/en"].split('id="level-history"', 1)[1].split('class="close"', 1)[0]
+        self.assertIn("Trajan", history)
 
     def test_atlas_card_links_page(self):
         self.assertEqual(len(self.tags["home"].find("a", href="/atlashunt/")), 1)

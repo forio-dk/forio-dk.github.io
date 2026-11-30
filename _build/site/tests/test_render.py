@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from jinja2.exceptions import UndefinedError
 
 from artwidget import COMMONS_PAGES, POSTER_URL, VIDEO_URL
-from atlashunt import Shot
+from atlashunt import SHOTS, CardShot, Group, Regions, Shot
 from assets import Picture
 from config import ART_WIDGET, ATLAS_HUNT, LANGS, SYLLABEE, page_url, play_url
 from render import render_home, render_page
@@ -231,14 +231,20 @@ def atlas_strings() -> dict:
     return load_strings(["en"], ATLAS_HUNT.strings)["en"]
 
 
-def render_atlas(lang=EN, strings=None, gallery_size=15) -> str:
+REGIONS = Regions(3, (Group("Europe", ("Germany", "Russia")), Group("Asia", ("Japan", "Russia"))))
+ATLAS_CARDS = {level: None for level in SHOTS} | {
+    "earth": CardShot("capitals", "/atlashunt/assets/img/en/levels/earth-200.webp",
+                      "/atlashunt/assets/img/en/levels/earth-400.webp")}
+
+
+def render_atlas(lang=EN, strings=None, gallery_size=15, regions=REGIONS) -> str:
     pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
     pictures["badge"] = Picture(f"/assets/badges/{lang.code}.png", "", 646, 250)
     gallery = [Shot(screen, fake(f"/atlashunt/assets/img/en/gallery/{screen}-160.webp"),
                     f"/atlashunt/assets/img/en/gallery/{screen}-540.webp",
                     f"/atlashunt/assets/img/en/gallery/{screen}-1080.webp") for screen in SCREENS[:gallery_size]]
-    return render_page(ATLAS_HUNT, lang, strings or atlas_strings(), pictures, gallery=gallery,
-                       video=f"/atlashunt/assets/video/{lang.code}.mp4",
+    return render_page(ATLAS_HUNT, lang, strings or atlas_strings(), pictures, gallery=gallery, cards=ATLAS_CARDS,
+                       regions=regions, video=f"/atlashunt/assets/video/{lang.code}.mp4",
                        poster=f"/atlashunt/assets/video/{lang.code}-poster.webp")
 
 
@@ -325,7 +331,8 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertIn('<span class="caption">Explore the map with names</span>', button)
 
     def test_gallery_zoomable(self):
-        buttons = [a for a in self.tags.find("button") if "popovertarget" in a and "popovertargetaction" not in a]
+        buttons = [a for a in self.tags.find("button") if a.get("popovertarget", "").startswith("zoom-")
+                   and "popovertargetaction" not in a]
         self.assertEqual([a["popovertarget"] for a in buttons], [f"zoom-{screen}" for screen in SCREENS])
         for screen in SCREENS:
             with self.subTest(screen=screen):
@@ -346,14 +353,73 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertNotIn("<img", popovers.split("</section>", 1)[0])
 
     def test_no_zoom_without_gallery(self):
-        self.assertNotIn("popover", render_atlas(gallery_size=0))
+        html = render_atlas(gallery_size=0)
+        self.assertNotIn('class="zoomed"', html)
+        self.assertNotIn('popovertarget="zoom-', html)
 
     def test_levels(self):
         level_images = [a for a in self.tags.find("img") if "/img/level_" in a["src"]]
-        self.assertEqual(len(level_images), 4)
+        self.assertEqual(len(level_images), 8)  # the tiles' and the cards'
+
         levels = self.html.split('<ul class="levels">', 1)[1].split("</ul>", 1)[0]
         self.assertEqual(levels.count("<li>"), 6)
         self.assertEqual(levels.count("<svg"), 2)
+
+    def card(self, level: str, html: str | None = None) -> str:
+        """The HTML of a level's card."""
+        return (html or self.html).split(f'id="level-{level}"', 1)[1].split('class="close"', 1)[0]
+
+    def test_level_cards(self):
+        opening = [a["popovertarget"] for a in self.tags.find("button")
+                   if a.get("popovertarget", "").startswith("level-") and "popovertargetaction" not in a]
+        self.assertEqual(opening, [f"level-{key}" for key in SHOTS])
+        for key in SHOTS:
+            with self.subTest(level=key):
+                card = self.tags.find("div", id=f"level-{key}")
+                self.assertEqual(len(card), 1)
+                self.assertEqual(card[0].get("class"), "level-card")
+                self.assertIn("popover", card[0])
+                close = self.tags.find("button", popovertarget=f"level-{key}", popovertargetaction="hide")
+                self.assertEqual([a.get("aria-label") for a in close], ["Close"])
+
+    def test_tile_hint(self):
+        self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 6)
+
+    def test_card_regions(self):
+        card = self.card("earth")
+        self.assertIn("<h4>Regions of 3 countries</h4>", card)
+        self.assertIn("<dt>Europe</dt><dd>Germany, Russia</dd>", card)
+        self.assertIn("<dt>Asia</dt><dd>Japan, Russia</dd>", card)
+
+    def test_card_regions_plural(self):
+        ru = load_strings(["ru"], ATLAS_HUNT.strings)["ru"]
+        for count, heading in ((41, "Регионы 41 страны"), (43, "Регионы 43 стран")):
+            with self.subTest(count=count):
+                html = render_atlas(RU, ru, regions=Regions(count, REGIONS.groups))
+                self.assertIn(f"<h4>{heading}</h4>", self.card("earth", html))
+
+    def test_card_dates(self):
+        card = self.card("history")
+        self.assertIn("<dt>117</dt>", card)
+        self.assertIn("<dt>1989</dt>", card)
+
+    def test_card_shot(self):
+        # A background image, which browsers fetch only once the card is open (a lazy <img> in a closed popover is
+        # fetched with the page).
+        shots = self.tags.find("div", **{"class": "card-shot", "role": "img", "aria-label": "Capitals of Europe"})
+        self.assertEqual(len(shots), 1)
+        self.assertIn("image-set(url('/atlashunt/assets/img/en/levels/earth-200.webp') 1x, "
+                      "url('/atlashunt/assets/img/en/levels/earth-400.webp') 2x)", shots[0]["style"])
+        self.assertIn("card-shot", self.card("earth"))
+        self.assertNotIn("card-shot", self.card("space"))
+        for a in self.tags.find("img"):
+            self.assertNotIn("/img/en/levels/", a["src"] + a.get("srcset", ""))
+
+    def test_drawn_icons_ids_unique(self):
+        for key in ("crossword", "history"):
+            with self.subTest(level=key):
+                self.assertEqual(self.html.count(f'id="wall-{key}"'), 1)
+                self.assertEqual(self.html.count(f'id="wall-{key}-card"'), 1)
 
     def test_hero_priority(self):
         centre = [a for a in self.tags.find("img") if "hero_centre" in a["src"]]

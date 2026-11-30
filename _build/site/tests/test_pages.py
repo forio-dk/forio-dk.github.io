@@ -10,7 +10,7 @@ import pages
 from pages import app_icon, language_video, phone_shots, write_page
 from strings import load_strings
 from tests.test_assets import gradient, temporary_folder
-from tests.test_render import ATLAS_KEYS, fake
+from tests.test_render import ATLAS_CARDS, ATLAS_KEYS, REGIONS, fake
 
 
 class PagesTest(unittest.TestCase):
@@ -51,8 +51,8 @@ class PagesTest(unittest.TestCase):
         pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
         pictures["badge"] = fake("/assets/badges/en.png")
         strings = load_strings(["en"], ATLAS_HUNT.strings)["en"]
-        write_page(ATLAS_HUNT, LANGS[0], self.graphics, strings, pictures, gallery=[],
-                   video="/atlashunt/assets/video/en.mp4", poster="/atlashunt/assets/video/en-poster.webp")
+        write_page(ATLAS_HUNT, LANGS[0], self.graphics, strings, pictures, gallery=[], cards=ATLAS_CARDS,
+                   regions=REGIONS, video="/atlashunt/assets/video/en.mp4", poster="/atlashunt/assets/video/en-poster.webp")
         page = (self.root / "atlashunt" / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>Atlas Hunt: Map Quiz</title>", page)
         with Image.open(self.root / "atlashunt" / "assets" / "img" / "en" / "og.jpg") as og:

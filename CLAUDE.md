@@ -84,6 +84,13 @@ them are generated; never edit them by hand.
   shot is a background image so that browsers fetch it only when it is opened. The footer's credits are the app's
   `credits` string in each language, line by line (`app/src/main/res/values*/strings.xml`; `tests/test_strings.py`
   checks), without its pointer to the licence text below.
+- **Atlas Hunt's level cards:** each tile of "A whole atlas to play" opens a card (a popover, no script) with its
+  level's detailed text, the blocks of `levels.items[i].card` in the strings. Its screenshot is the first of the
+  level's screens in `SHOTS` (`atlashunt.py`) that the language's listing has, a `home-N` shot before a `phone-N`
+  one, and none otherwise; it is a background image, fetched only when the card opens. Earth's card lists the
+  countries with regions of their own from `../atlas_hunt`'s `content/content.json` (the parts of the world are
+  `world`'s children) and their names in `app/src/main/assets/content/names/<code>.json`, so the page shows what that
+  repo holds when the site is built: build it after releasing the app. The build stops on a missing file or name.
 - **Tests:** `(cd _build/site && python -X utf8 -m unittest -v)`. `tests/test_site.py` checks the committed
   output, the home page included: links resolve, no third-party requests, hreflang is reciprocal per app, and all
   three `privacy-policy.md` files are untouched (their git blobs are pinned).

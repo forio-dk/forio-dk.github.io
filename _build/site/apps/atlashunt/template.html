@@ -5,15 +5,16 @@
 {% macro level_icon(id, top, bottom) %}
 <svg class="level-icon" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><defs><linearGradient id="wall-{{ id }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{{ top }}"/><stop offset="1" stop-color="{{ bottom }}"/></linearGradient></defs><rect width="100" height="100" fill="url(#wall-{{ id }})"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>{{ caller() }}</svg>
 {%- endmacro %}
-{% macro crossword_icon() %}
-{% call level_icon("crossword", "#34406E", "#141A33") %}<g fill="#fff" stroke="#141A33" stroke-width="1.5"><rect x="22" y="40" width="14" height="14"/><rect x="50" y="40" width="14" height="14"/><rect x="64" y="40" width="14" height="14"/><rect x="50" y="26" width="14" height="14"/><rect x="50" y="54" width="14" height="14"/><rect x="50" y="68" width="14" height="14"/></g><rect x="36" y="40" width="14" height="14" fill="#9CD67A" stroke="#141A33" stroke-width="1.5"/>{% endcall %}
+{% macro crossword_icon(suffix="") %}
+{% call level_icon("crossword" ~ suffix, "#34406E", "#141A33") %}<g fill="#fff" stroke="#141A33" stroke-width="1.5"><rect x="22" y="40" width="14" height="14"/><rect x="50" y="40" width="14" height="14"/><rect x="64" y="40" width="14" height="14"/><rect x="50" y="26" width="14" height="14"/><rect x="50" y="54" width="14" height="14"/><rect x="50" y="68" width="14" height="14"/></g><rect x="36" y="40" width="14" height="14" fill="#9CD67A" stroke="#141A33" stroke-width="1.5"/>{% endcall %}
 {%- endmacro %}
-{% macro history_icon() %}
-{% call level_icon("history", "#B07A1A", "#5C3A08") %}<circle cx="50" cy="52" r="27" fill="#E8D9A8" stroke="#fff" stroke-width="2.5"/><path d="M50 30v44M23 52h54" stroke="#C9B37E" stroke-width="1.5"/><path d="M50 52V35M50 52l12 8" fill="none" stroke="#5C3A08" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="52" r="3.5" fill="#5C3A08"/>{% endcall %}
+{% macro history_icon(suffix="") %}
+{% call level_icon("history" ~ suffix, "#B07A1A", "#5C3A08") %}<circle cx="50" cy="52" r="27" fill="#E8D9A8" stroke="#fff" stroke-width="2.5"/><path d="M50 30v44M23 52h54" stroke="#C9B37E" stroke-width="1.5"/><path d="M50 52V35M50 52l12 8" fill="none" stroke="#5C3A08" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="52" r="3.5" fill="#5C3A08"/>{% endcall %}
 {%- endmacro %}
 {% set drawn = {"crossword": crossword_icon, "history": history_icon} %}
-{% macro tile_icon(key) %}
-{% if "level_" ~ key in p %}{{ img(p["level_" ~ key], "", "64px") }}{% else %}{{ drawn[key]() }}{% endif %}
+{# A level's icon; a drawn one's gradient id takes the suffix, so that the tile's and the card's stay unique. #}
+{% macro tile_icon(key, suffix="") %}
+{% if "level_" ~ key in p %}{{ img(p["level_" ~ key], "", "64px") }}{% else %}{{ drawn[key](suffix) }}{% endif %}
 {%- endmacro %}
 {% block main %}
   <section class="hero">
@@ -54,12 +55,43 @@
       <li>
         {{ tile_icon(item.key) }}
         <div>
-          <h3>{{ item.heading }}</h3>
+          <h3><button class="open" type="button" popovertarget="level-{{ item.key }}">{{ item.heading }}</button></h3>
           <p>{{ item.text }}</p>
+          <span class="more" aria-hidden="true">{{ s.levels.more }} ›</span>
         </div>
       </li>
     {% endfor %}
     </ul>
+    {# Each tile opens its level's card: a popover with no script, its text in the page for search engines. Its
+       screenshot is a background image, which browsers fetch only once the card is open. #}
+    {% for item in s.levels["items"] %}
+    <div class="level-card" id="level-{{ item.key }}" popover>
+      <div class="card-head">
+        {{ tile_icon(item.key, "-card") }}
+        <div>
+          <h3>{{ item.heading }}</h3>
+          <p>{{ item.text }}</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-text">
+        {% for block in item.card %}
+          {% if block.h is defined %}<h4>{{ block.h }}</h4>{% endif %}
+          {% if block.regions is defined %}<h4>{{ block.regions[plural(lang.code, regions.count)] | replace("{count}", regions.count | string) }}</h4>{% endif %}
+          {% if block.p is defined %}<p>{{ block.p }}</p>{% endif %}
+          {% if block.chips is defined %}<ul class="chips">{% for chip in block.chips %}<li>{{ chip }}</li>{% endfor %}</ul>{% endif %}
+          {% if block.regions is defined %}<dl class="regions">{% for group in regions.groups %}<dt>{{ group.part }}</dt><dd>{{ group.countries | join(", ") }}</dd>{% endfor %}</dl>{% endif %}
+          {% if block.dates is defined %}<dl class="dates">{% for year, text in block.dates %}<dt>{{ year }}</dt><dd>{{ text }}</dd>{% endfor %}</dl>{% endif %}
+        {% endfor %}
+        </div>
+        {% set shot = cards[item.key] %}
+        {% if shot %}
+        <div class="card-shot" role="img" aria-label="{{ s.gallery.captions[shot.screen] if shot.screen in s.gallery.captions else s.levels.shots[shot.screen] }}" style="background-image: url('{{ shot.large_1x }}'); background-image: image-set(url('{{ shot.large_1x }}') 1x, url('{{ shot.large_2x }}') 2x)"></div>
+        {% endif %}
+      </div>
+      <button class="close" type="button" popovertarget="level-{{ item.key }}" popovertargetaction="hide" aria-label="{{ s.gallery.close }}">×</button>
+    </div>
+    {% endfor %}
   </section>
 
   {% if gallery %}

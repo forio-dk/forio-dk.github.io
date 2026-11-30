@@ -123,6 +123,78 @@ body { overflow-x: clip; }
 .levels h3 { margin-bottom: 3px; font-size: 1.0625rem; }
 .levels p { font-size: .9375rem; line-height: 1.45; }
 
+/* Each tile opens its level's card: the heading's button covers the whole tile */
+.levels li { position: relative; }
+.levels li:hover { border-color: var(--accent); background: var(--accent-wash); }
+.levels .open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.levels .open::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.levels .open:focus-visible { outline: none; }
+.levels .open:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
+.more { display: inline-block; margin-top: 6px; color: var(--link); font-size: .875rem; }
+
+/* A level's card: over the dimmed page, no taller than the screen, its screenshot beside the text on wide screens */
+.level-card {
+  width: min(860px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 26px 22px 28px;
+  overflow: auto;
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  background: var(--wall) linear-gradient(var(--wall-top), var(--wall) 400px) no-repeat;
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+}
+.level-card::backdrop { background: rgba(4, 16, 24, .85); }
+.level-card .close { top: 14px; right: 14px; }
+.card-head {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 0 44px 14px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.card-head img, .card-head .level-icon { width: 64px; height: 64px; border-radius: 14px; }
+.card-head h3 { font-size: 1.5rem; }
+.card-head p { margin: 2px 0 0; font-size: .9375rem; }
+.card-body { display: grid; gap: 24px; }
+.card-text h4 { margin: 16px 0 6px; color: var(--heading); font: 600 .9375rem/1.3 var(--sans); }
+.card-text p { margin: 10px 0 0; font-size: .9375rem; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chips li { padding: 2px 10px; border: 1px solid var(--edge); border-radius: 999px; font-size: .8125rem; }
+.regions, .dates {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.regions dt, .dates dt { color: var(--link); font-weight: 600; }
+.regions dd, .dates dd { margin: 0; }
+.regions { grid-template-columns: minmax(0, 1fr); gap: 2px; }  /* on phones each part above its countries */
+.regions dd { margin-bottom: 8px; }
+.dates { gap: 8px 14px; font-size: .9375rem; }
+.dates dt { font-family: var(--heading-font); }
+.card-shot {
+  justify-self: center;
+  width: 190px;
+  aspect-ratio: 9 / 16;
+  border: 5px solid var(--bezel);
+  border-radius: 22px;
+  background: var(--bezel) center / cover no-repeat;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+}
+
 /* A closer look: a strip of screenshots that scrolls sideways on its own */
 .gallery {
   display: flex;
@@ -193,6 +265,11 @@ body { overflow-x: clip; }
 
 @media (min-width: 760px) {
   .levels { grid-template-columns: repeat(2, 1fr); }
+  .card-body:has(.card-shot) { grid-template-columns: minmax(0, 1fr) 190px; align-items: start; }
+  .card-shot { margin-top: 16px; }
+  .level-card { padding: 26px 26px 28px; }
+  .regions { grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+  .regions dd { margin-bottom: 0; }
 }
 
 @media (min-width: 960px) {

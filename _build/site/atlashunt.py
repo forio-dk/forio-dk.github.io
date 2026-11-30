@@ -208,4 +208,5 @@ def build_pages(repo: Path, strings: dict[str, dict]) -> None:
         prune(folder, {folder / f"{shot.screen}-{width}.webp" for shot in gallery
                        for width in THUMB_WIDTHS + LARGE_WIDTHS})
         write_page(ATLAS_HUNT, lang, graphics, strings[lang.code], pictures, gallery=gallery,
+                   cards=card_shots(graphics, lang), regions=regions(repo, lang.code),
                    **language_video(ATLAS_HUNT, ATLAS_HUNT.listing(repo, lang), lang))
