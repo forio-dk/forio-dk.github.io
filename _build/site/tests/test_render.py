@@ -242,7 +242,7 @@ class HomeTest(unittest.TestCase):
 
 
 SCREENS = ("explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
-           "crossword-results", "history-1914", "history-game", "jupiter", "moon", "view-answers", "dark")
+           "crossword-results", "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark")
 ATLAS_KEYS = ("icon", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
               "level_space", "level_flags", "level_currencies")
 

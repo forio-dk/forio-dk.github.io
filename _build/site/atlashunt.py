@@ -28,7 +28,7 @@ THUMB_WIDTHS, LARGE_WIDTHS = (160, 320), (540, 1080)
 # Each level's card shows the first of its screens that the page's listing has, a home-N shot before a Play one.
 SHOTS: dict[str, tuple[str, ...]] = {"earth": ("capitals", "europe"), "space": ("jupiter", "space"),
                                      "flags": ("view-answers", "flags"), "currencies": ("currencies",),
-                                     "crossword": ("crossword-solving",), "history": ("history-1914",)}
+                                     "crossword": ("crossword-solving",), "history": ("history-1816",)}
 CARD_SHOT = re.compile(r"(home|phone)-\d+-([a-z0-9-]+)\.png")
 CARD_WIDTHS = (200, 400)
 # In the app's repository: its areas (world, the parts of the world, their countries, ...) and their names by language.

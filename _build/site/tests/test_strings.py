@@ -144,7 +144,7 @@ def all_strings(value: object) -> list[str]:
 
 
 SCREENS = ["explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
-           "crossword-results", "history-1914", "history-game", "jupiter", "moon", "view-answers", "dark"]
+           "crossword-results", "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark"]
 
 
 class AtlasEnglishTest(unittest.TestCase):
