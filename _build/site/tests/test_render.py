@@ -364,7 +364,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertEqual([a.get("loading") for a in sides], [None, None])
 
     def test_facts(self):
-        self.assertIn("Free · 130+ games · Six languages · Works offline", self.html)
+        self.assertIn("Free · 180+ games · Six languages · Works offline", self.html)
         self.assertNotIn("139", self.html)
 
     def test_no_javascript(self):

@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 130 de jocuri pe hărți, în șase limbi, offline."
+description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 180 de jocuri pe hărți, în șase limbi, offline."
 og_image_alt = "Atlas Hunt. Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Limba"  # new
 
 [hero]
 lead = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
-facts = "Gratuit · 130+ de jocuri · Șase limbi · Funcționează offline"  # new
+facts = "Gratuit · 180+ de jocuri · Șase limbi · Funcționează offline"  # new
 badge_alt = "Descarcă de pe Google Play"  # new
 alts = [
     "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri",  # new
@@ -21,7 +21,7 @@ alts = [
 
 [how]
 heading = "Cum se joacă"  # new
-sub = "Fără nume, fără indicii: doar țări, capitale și râuri pe o hartă goală."
+sub = "Fără nume, fără indicii: doar țări, capitale și râuri pe o hartă."
 
 [[how.steps]]
 heading = "Alege un joc, găsește fiecare loc"  # new
@@ -30,7 +30,7 @@ alt = "Jocurile Europei: țări, capitale, râuri, lanțuri muntoase și altele"
 
 [[how.steps]]
 heading = "Fiecare loc deschide o fișă"  # new
-text = "Cu o imagine și începutul articolului de pe Wikipedia, ca să afli ce este, nu doar unde este."  # new
+text = "Cu o imagine, datele principale și începutul articolului de pe Wikipedia, ca să afli ce este, nu doar unde este."  # new
 alt = "Fișa Franței: drapelul, o imagine a Parisului și începutul articolului de pe Wikipedia"  # new
 
 [[how.steps]]
@@ -40,12 +40,12 @@ alt = "Rezultatele unui joc: locurile găsite din prima încercare și timpul"  
 
 [levels]
 heading = "Un atlas întreg de jucat"  # new
-sub = "130+ de jocuri pe șase niveluri, și urmează altele."  # new
+sub = "180+ de jocuri pe șase niveluri, și urmează altele."  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Pământul"  # new
-text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, deșerturi și peninsule din fiecare parte a lumii, plus regiunile din 30+ de țări."  # new
+text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, deșerturi și peninsule din fiecare parte a lumii, plus regiunile din 40+ de țări."  # new
 
 [[levels.items]]
 key = "space"
@@ -70,7 +70,7 @@ text = "Alcătuit din locurile alese de tine, cu definiții din atlas și un ind
 [[levels.items]]
 key = "history"
 heading = "Istorie"  # new
-text = "Lumea așa cum era la 1 iunie 1816, în 1914 și în 1989."  # new
+text = "Lumea așa cum era la 1 iunie 117, 1279, 1492, 1816, 1914 și 1989."  # new
 
 [gallery]
 heading = "De aproape"  # new
@@ -162,4 +162,20 @@ heading = "Găsește-ți prima țară"  # new
 [footer]
 privacy = "Politica de confidențialitate (în engleză)"  # new
 contact = "Contact"  # new
-credits = "Date cartografice: Natural Earth, contribuitorii OpenStreetMap, Bundesamt für Naturschutz, NASA, d3-celestial. Nume și coordonate: Wikidata. Text: Wikipedia. Imagini: Wikimedia Commons."
+credits = [
+    "Date cartografice: Natural Earth",
+    "© contribuitorii OpenStreetMap (ODbL)",
+    "Bundesamt für Naturschutz (BfN) 2022, modificat",
+    "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), modificat",
+    "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), modificat",
+    "Luna: NASA (LRO, LOLA), nomenclatorul IAU/USGS",
+    "Cerul nopții: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
+    "Granițe istorice: OpenHistoricalMap (CC0)",
+    "Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0), modificat",
+    "Transcultural Empire GIS v3 (Sablin et al., CC BY 4.0), modificat",
+    "Provincii romane: Ancient World Mapping Center (ODbL), modificat",
+    "Nume și coordonate: Wikidata (CC0)",
+    "Text: Wikipedia (CC BY-SA 4.0)",
+    "Imagini: Wikimedia Commons",
+    "Steaguri: Wikimedia Commons, autorul și licența pe fișă acolo unde licența o cere",
+]

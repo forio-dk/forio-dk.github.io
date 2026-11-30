@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 130+ kortspil på seks sprog, offline."
+description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 180+ kortspil på seks sprog, offline."
 og_image_alt = "Atlas Hunt. Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Sprog"  # new
 
 [hero]
 lead = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
-facts = "Gratis · 130+ spil · Seks sprog · Virker offline"  # new
+facts = "Gratis · 180+ spil · Seks sprog · Virker offline"  # new
 badge_alt = "Hent i Google Play"  # new
 alts = [
     "Et spil med flag: vælg flagets land blandt fire svar",  # new
@@ -21,7 +21,7 @@ alts = [
 
 [how]
 heading = "Sådan spiller du"  # new
-sub = "Ingen navne, ingen hints: kun lande, hovedstæder og floder på et tomt kort."
+sub = "Ingen navne, ingen hints: kun lande, hovedstæder og floder på et kort."
 
 [[how.steps]]
 heading = "Vælg et spil, og find hvert sted"  # new
@@ -30,7 +30,7 @@ alt = "Europas spil: lande, hovedstæder, floder, bjergkæder og mere"  # new
 
 [[how.steps]]
 heading = "Hvert sted åbner et faktakort"  # new
-text = "Med et billede og begyndelsen af Wikipedia-artiklen, så du lærer, hvad det er, og ikke kun hvor det er."  # new
+text = "Med et billede, de vigtigste fakta og begyndelsen af Wikipedia-artiklen, så du lærer, hvad det er, og ikke kun hvor det er."  # new
 alt = "Faktakortet om Frankrig: flaget, et billede af Paris og begyndelsen af Wikipedia-artiklen"  # new
 
 [[how.steps]]
@@ -40,12 +40,12 @@ alt = "Resultatet af et spil: stederne fundet i første forsøg og tiden"  # new
 
 [levels]
 heading = "Et helt atlas at spille"  # new
-sub = "130+ spil på seks niveauer, og flere er på vej."  # new
+sub = "180+ spil på seks niveauer, og flere er på vej."  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Jorden"  # new
-text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, ørkener og halvøer i hver verdensdel, og regionerne i 30+ lande."  # new
+text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, ørkener og halvøer i hver verdensdel, og regionerne i 40+ lande."  # new
 
 [[levels.items]]
 key = "space"
@@ -70,7 +70,7 @@ text = "Lavet af de steder, du vælger, med ledetråde fra atlasset og et kortfi
 [[levels.items]]
 key = "history"
 heading = "Historie"  # new
-text = "Verden, som den så ud den 1. juni 1816, i 1914 og i 1989."  # new
+text = "Verden, som den så ud den 1. juni 117, 1279, 1492, 1816, 1914 og 1989."  # new
 
 [gallery]
 heading = "Se nærmere"  # new
@@ -162,4 +162,20 @@ heading = "Find dit første land"  # new
 [footer]
 privacy = "Privatlivspolitik (på engelsk)"  # new
 contact = "Kontakt"  # new
-credits = "Kortdata: Natural Earth, OpenStreetMap-bidragydere, Bundesamt für Naturschutz, NASA, d3-celestial. Navne og koordinater: Wikidata. Tekst: Wikipedia. Billeder: Wikimedia Commons."
+credits = [
+    "Kortdata: Natural Earth",
+    "© OpenStreetMap-bidragydere (ODbL)",
+    "Bundesamt für Naturschutz (BfN) 2022, ændret",
+    "GMBA Mountain Inventory v2 (Snethlage m.fl. 2022, CC BY 4.0), ændret",
+    "Ecoregions 2017 © Resolve (Dinerstein m.fl. 2017, CC BY 4.0), ændret",
+    "Månen: NASA (LRO, LOLA), IAU/USGS-gazetteeren",
+    "Nattehimlen: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
+    "Historiske grænser: OpenHistoricalMap (CC0)",
+    "Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0), ændret",
+    "Transcultural Empire GIS v3 (Sablin m.fl., CC BY 4.0), ændret",
+    "Romerske provinser: Ancient World Mapping Center (ODbL), ændret",
+    "Navne og koordinater: Wikidata (CC0)",
+    "Tekst: Wikipedia (CC BY-SA 4.0)",
+    "Billeder: Wikimedia Commons",
+    "Flag: Wikimedia Commons, ophavsmand og licens på faktakortet, hvor licensen kræver det",
+]

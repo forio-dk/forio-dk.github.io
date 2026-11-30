@@ -1,3 +1,4 @@
+import html
 import re
 import unittest
 
@@ -147,11 +148,11 @@ class AtlasEnglishTest(unittest.TestCase):
         cls.en = load_strings(["en"], ATLAS_HUNT.strings)["en"]
 
     def test_counts_never_go_stale(self):
-        self.assertIn("130+", self.en["hero"]["facts"])
-        self.assertIn("130+", self.en["levels"]["sub"])
+        self.assertIn("180+", self.en["hero"]["facts"])
+        self.assertIn("180+", self.en["levels"]["sub"])
         for text in all_strings(self.en):
-            self.assertNotIn("139", text)
-            self.assertNotIn("36", text)
+            for exact in ("139", "160", "183", "36", "42"):  # the listings' exact counts, then and now
+                self.assertNotIn(exact, text)
 
     def test_privacy_names_the_policys_services(self):
         self.assertIn("Wikimedia Commons", self.en["privacy"]["text"])
@@ -180,9 +181,9 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         for code in CODES:
             with self.subTest(code=code):
                 s = self.strings[code]
-                self.assertIn("130+", s["hero"]["facts"])
-                self.assertIn("130+", s["levels"]["sub"])
-                self.assertIn("30+", s["levels"]["items"][0]["text"])
+                self.assertIn("180+", s["hero"]["facts"])
+                self.assertIn("180+", s["levels"]["sub"])
+                self.assertIn("40+", s["levels"]["items"][0]["text"])
                 self.assertTrue(all("{count}" in form for form in s["gallery"]["sub"].values()))
                 self.assertEqual([item["key"] for item in s["levels"]["items"]],
                                  [item["key"] for item in self.strings["en"]["levels"]["items"]])
@@ -194,9 +195,9 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         ro = self.strings["ro"]
         self.assertIn("de ecrane", ro["gallery"]["sub"]["other"])
         self.assertNotIn("de ecrane", ro["gallery"]["sub"]["few"])
-        self.assertIn("130+ de jocuri", ro["hero"]["facts"])
-        self.assertIn("130+ de jocuri", ro["levels"]["sub"])
-        self.assertIn("30+ de țări", ro["levels"]["items"][0]["text"])
+        self.assertIn("180+ de jocuri", ro["hero"]["facts"])
+        self.assertIn("180+ de jocuri", ro["levels"]["sub"])
+        self.assertIn("40+ de țări", ro["levels"]["items"][0]["text"])
 
     def test_streaks_say_many_days(self):
         # "Daily streaks": games on many days in a row, as the listings put the 7- and 30-day achievements.
@@ -208,6 +209,21 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
 
     def test_danish_hero_alt_says_what_the_colours_mean(self):
         self.assertIn("hvor mange forsøg det tog", self.strings["da"]["hero"]["alts"][1])
+
+    def test_credits_are_the_apps(self):
+        # The footer's credits are the app's own, line by line, in each language, without the app's pointer to the
+        # licence text below them.
+        below = {"en": ", below", "da": ", nedenfor", "it": ", sotto", "ro": ", mai jos", "ru": ", ниже", "uk": ", нижче"}
+        res = ROOT.parent / self.app.repo / "app" / "src" / "main" / "res"
+        if not res.is_dir():
+            self.skipTest(f"needs ../{self.app.repo}")
+        for code in self.codes:
+            with self.subTest(code=code):
+                xml = (res / ("values" if code == "en" else f"values-{code}") / "strings.xml").read_text(encoding="utf-8")
+                raw = re.search(r'<string name="credits">(.*?)</string>', xml, re.S).group(1)
+                lines = html.unescape(raw).replace("\\'", "'").replace('\\"', '"').split("\\n")
+                self.assertEqual(self.strings[code]["footer"]["credits"],
+                                 [line.replace(below[code] + ")", ")") for line in lines])
 
 
 

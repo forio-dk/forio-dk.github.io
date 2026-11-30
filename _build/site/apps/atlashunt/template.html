@@ -86,5 +86,5 @@
 {{ closing_sections() }}
 {% endblock %}
 {% block credits %}
-  <p>{{ s.footer.credits }}</p>
+  <p>{{ s.footer.credits | join(" · ") }}</p>
 {% endblock %}

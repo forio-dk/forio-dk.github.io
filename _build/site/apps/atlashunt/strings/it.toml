@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere. Gratis per Android: oltre 130 giochi sulle mappe in sei lingue, offline."
+description = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere. Gratis per Android: oltre 180 giochi sulle mappe in sei lingue, offline."
 og_image_alt = "Atlas Hunt. Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Lingua"  # new
 
 [hero]
 lead = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere."
-facts = "Gratis · 130+ giochi · Sei lingue · Funziona offline"  # new
+facts = "Gratis · 180+ giochi · Sei lingue · Funziona offline"  # new
 badge_alt = "Disponibile su Google Play"  # new
 alts = [
     "Un gioco di bandiere: scegli il paese della bandiera fra quattro risposte",  # new
@@ -21,7 +21,7 @@ alts = [
 
 [how]
 heading = "Come si gioca"  # new
-sub = "Niente nomi, niente indizi: solo paesi, capitali e fiumi su una mappa muta."
+sub = "Niente nomi, niente indizi: solo paesi, capitali e fiumi su una mappa."
 
 [[how.steps]]
 heading = "Scegli un gioco, trova ogni luogo"  # new
@@ -30,7 +30,7 @@ alt = "I giochi dell'Europa: paesi, capitali, fiumi, catene montuose e altro"  #
 
 [[how.steps]]
 heading = "Ogni luogo apre una scheda"  # new
-text = "Con un'immagine e l'inizio della voce di Wikipedia, così impari che cos'è, non solo dov'è."  # new
+text = "Con un'immagine, i dati principali e l'inizio della voce di Wikipedia, così impari che cos'è, non solo dov'è."  # new
 alt = "La scheda della Francia: la bandiera, un'immagine di Parigi e l'inizio della voce di Wikipedia"  # new
 
 [[how.steps]]
@@ -40,12 +40,12 @@ alt = "I risultati di una partita: i luoghi trovati al primo tentativo e il temp
 
 [levels]
 heading = "Un atlante intero da giocare"  # new
-sub = "130+ giochi su sei livelli, e altri in arrivo."  # new
+sub = "180+ giochi su sei livelli, e altri in arrivo."  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Terra"  # new
-text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, deserti e penisole di ogni parte del mondo, e le regioni di 30+ paesi."  # new
+text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, deserti e penisole di ogni parte del mondo, e le regioni di 40+ paesi."  # new
 
 [[levels.items]]
 key = "space"
@@ -70,7 +70,7 @@ text = "Costruito con i luoghi che scegli, con definizioni dall'atlante e un aiu
 [[levels.items]]
 key = "history"
 heading = "Storia"  # new
-text = "Il mondo com'era il 1° giugno 1816, nel 1914 e nel 1989."  # new
+text = "Il mondo com'era il 1° giugno 117, 1279, 1492, 1816, 1914 e 1989."  # new
 
 [gallery]
 heading = "Da vicino"  # new
@@ -162,4 +162,20 @@ heading = "Trova il tuo primo paese"  # new
 [footer]
 privacy = "Informativa sulla privacy (in inglese)"  # new
 contact = "Contatti"  # new
-credits = "Dati delle mappe: Natural Earth, contributori di OpenStreetMap, Bundesamt für Naturschutz, NASA, d3-celestial. Nomi e coordinate: Wikidata. Testi: Wikipedia. Immagini: Wikimedia Commons."
+credits = [
+    "Dati delle mappe: Natural Earth",
+    "© contributori di OpenStreetMap (ODbL)",
+    "Bundesamt für Naturschutz (BfN) 2022, con modifiche",
+    "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), con modifiche",
+    "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), con modifiche",
+    "La Luna: NASA (LRO, LOLA), gazetteer IAU/USGS",
+    "Il cielo notturno: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
+    "Confini storici: OpenHistoricalMap (CC0)",
+    "Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0), con modifiche",
+    "Transcultural Empire GIS v3 (Sablin et al., CC BY 4.0), con modifiche",
+    "Province romane: Ancient World Mapping Center (ODbL), con modifiche",
+    "Nomi e coordinate: Wikidata (CC0)",
+    "Testi: Wikipedia (CC BY-SA 4.0)",
+    "Immagini: Wikimedia Commons",
+    "Bandiere: Wikimedia Commons, autore e licenza sulla scheda dove la licenza lo richiede",
+]

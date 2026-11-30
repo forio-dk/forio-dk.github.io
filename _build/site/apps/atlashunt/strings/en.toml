@@ -2,7 +2,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 130+ map games in six languages, offline."
+description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 180+ map games in six languages, offline."
 og_image_alt = "Atlas Hunt. Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
 
 [nav]
@@ -10,7 +10,7 @@ languages = "Language"
 
 [hero]
 lead = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
-facts = "Free · 130+ games · Six languages · Works offline"
+facts = "Free · 180+ games · Six languages · Works offline"
 badge_alt = "Get it on Google Play"
 alts = [
     "A Flags game: pick the country of a flag from four answers",
@@ -20,7 +20,7 @@ alts = [
 
 [how]
 heading = "How it plays"
-sub = "No labels, no hints: only the countries, capitals and rivers on a blank map."
+sub = "No labels, no hints: only the countries, capitals and rivers on a map."
 
 [[how.steps]]
 heading = "Pick a game, find each place"
@@ -29,7 +29,7 @@ alt = "The games of Europe: its countries, capitals, rivers, mountain ranges and
 
 [[how.steps]]
 heading = "Every place opens a card"
-text = "Its picture and the start of its Wikipedia article, so you learn what it is, not only where."
+text = "Its picture, key facts and the start of its Wikipedia article, so you learn what it is, not only where."
 alt = "The card of France: its flag, a picture of Paris and the start of its Wikipedia article"
 
 [[how.steps]]
@@ -39,12 +39,12 @@ alt = "The results of a game: the places found on the first try, and the time"
 
 [levels]
 heading = "A whole atlas to play"
-sub = "130+ games on six levels, more on the way."
+sub = "180+ games on six levels, more on the way."
 
 [[levels.items]]
 key = "earth"
 heading = "Earth"
-text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, deserts and peninsulas of every part of the world, and the regions of 30+ countries."
+text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, deserts and peninsulas of every part of the world, and the regions of 40+ countries."
 
 [[levels.items]]
 key = "space"
@@ -69,7 +69,7 @@ text = "Built from the places you pick, with clues from the atlas and a map hint
 [[levels.items]]
 key = "history"
 heading = "History"
-text = "The world as it was on 1 June 1816, in 1914 and in 1989."
+text = "The world as it was on 1 June 117, 1279, 1492, 1816, 1914 and 1989."
 
 [gallery]
 heading = "A closer look"
@@ -162,4 +162,20 @@ heading = "Find your first country"
 [footer]
 privacy = "Privacy policy"
 contact = "Contact"
-credits = "Map data: Natural Earth, OpenStreetMap contributors, Bundesamt für Naturschutz, NASA, d3-celestial. Names and coordinates: Wikidata. Text: Wikipedia. Pictures: Wikimedia Commons."
+credits = [
+    "Map data: Natural Earth",
+    "© OpenStreetMap contributors (ODbL)",
+    "Bundesamt für Naturschutz (BfN) 2022, modified",
+    "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), modified",
+    "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), modified",
+    "The Moon: NASA (LRO, LOLA), IAU/USGS gazetteer",
+    "The night sky: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
+    "Historical borders: OpenHistoricalMap (CC0)",
+    "Cliopatria v0.2.1 (Seshat Global History Databank, CC BY 4.0), modified",
+    "Transcultural Empire GIS v3 (Sablin et al., CC BY 4.0), modified",
+    "Roman provinces: Ancient World Mapping Center (ODbL), modified",
+    "Names and coordinates: Wikidata (CC0)",
+    "Text: Wikipedia (CC BY-SA 4.0)",
+    "Pictures: Wikimedia Commons",
+    "Flags: Wikimedia Commons, author and licence on the card where the licence asks",
+]

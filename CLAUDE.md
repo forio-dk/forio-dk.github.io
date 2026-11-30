@@ -81,7 +81,9 @@ them are generated; never edit them by hand.
   (`<screen>` in lowercase letters, digits and hyphens), on two shots of the same screen, and on a screen without a
   caption in that language's `gallery.captions`; it deletes the images of shots no longer in the listing. Counted
   strings such as `gallery.sub` have a form per plural category (`plural.py`). Each shot opens enlarged in a popover (`popovertarget`, no script); the enlarged
-  shot is a background image so that browsers fetch it only when it is opened.
+  shot is a background image so that browsers fetch it only when it is opened. The footer's credits are the app's
+  `credits` string in each language, line by line (`app/src/main/res/values*/strings.xml`; `tests/test_strings.py`
+  checks), without its pointer to the licence text below.
 - **Tests:** `(cd _build/site && python -X utf8 -m unittest -v)`. `tests/test_site.py` checks the committed
   output, the home page included: links resolve, no third-party requests, hreflang is reciprocal per app, and all
   three `privacy-policy.md` files are untouched (their git blobs are pinned).
