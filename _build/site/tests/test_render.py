@@ -242,7 +242,7 @@ class HomeTest(unittest.TestCase):
 
 
 SCREENS = ("explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
-           "crossword-results", "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark")
+           "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark")
 ATLAS_KEYS = ("icon", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
               "level_space", "level_flags", "level_currencies")
 
@@ -261,7 +261,7 @@ ATLAS_CARDS = {level: None for level in SHOTS} | {
                       "/atlashunt/assets/img/en/levels/earth-400.webp")}
 
 
-def render_atlas(lang=EN, strings=None, gallery_size=15, regions=REGIONS) -> str:
+def render_atlas(lang=EN, strings=None, gallery_size=14, regions=REGIONS) -> str:
     pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
     pictures["badge"] = Picture(f"/assets/badges/{lang.code}.png", "", 646, 250)
     folder = "/atlashunt/assets/img/en/gallery"
@@ -323,14 +323,14 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertNotIn('class="gallery"', html)
 
     def test_gallery_count(self):
-        self.assertIn("15 more screens from the app.", self.html)
+        self.assertIn("14 more screens from the app.", self.html)
         self.assertIn("2 more screens from the app.", render_atlas(gallery_size=2))
         self.assertIn("1 more screen from the app.", render_atlas(gallery_size=1))
 
     def test_gallery_count_plural_forms(self):
         ru = load_strings(["ru"], ATLAS_HUNT.strings)["ru"]
         for size, text in ((1, "Ещё 1 экран приложения."), (2, "Ещё 2 экрана приложения."),
-                           (5, "Ещё 5 экранов приложения."), (15, "Ещё 15 экранов приложения.")):
+                           (5, "Ещё 5 экранов приложения."), (14, "Ещё 14 экранов приложения.")):
             with self.subTest(size=size):
                 self.assertIn(text, render_atlas(RU, ru, gallery_size=size))
 
@@ -342,7 +342,7 @@ class AtlasRenderTest(unittest.TestCase):
 
     def test_gallery_lazy(self):
         images = [a for a in self.tags.find("img") if "/gallery/" in a["src"]]
-        self.assertEqual(len(images), 15)
+        self.assertEqual(len(images), len(SCREENS))
         self.assertEqual({a.get("loading") for a in images}, {"lazy"})
 
     def test_gallery_caption_read_once(self):

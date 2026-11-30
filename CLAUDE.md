@@ -77,7 +77,7 @@ them are generated; never edit them by hand.
 - **Atlas Hunt's pictures:** each language's page shows its own listing's Play screenshots (`phone-2/3/4/5/6/8`),
   `feature-graphic.png` (the share image) and `video.mp4`; the level tiles use the en-US `leaderboard-*-512.png` icons
   (they have no text). The `home-N-<screen>.png` shots appear as the "A closer look" gallery on a page only when that
-  page's listing has them (today en-US only), in N order. The build stops on a `home-*.png` not named that way
+  page's listing has them (every listing does, the same 14 screens), in N order. The build stops on a `home-*.png` not named that way
   (`<screen>` in lowercase letters, digits and hyphens), on two shots of the same screen, and on a screen without a
   caption in that language's `gallery.captions`; it deletes the images of shots no longer in the listing. Counted
   strings such as `gallery.sub` have a form per plural category (`plural.py`). Each shot opens enlarged in a popover (`popovertarget`, no script); the enlarged
