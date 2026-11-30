@@ -2,6 +2,7 @@ import html
 import re
 import unittest
 
+from atlashunt import SHOTS
 from config import ART_WIDGET, ATLAS_HUNT, LANGS, ROOT, SYLLABEE, App
 from plural import CATEGORIES
 from strings import load_strings, shape_errors
@@ -127,6 +128,12 @@ class EnglishClaimsTest(unittest.TestCase):
         self.assertIn("full version", self.en["how"]["steps"][2]["text"])
 
 
+def card_blocks(s: dict, level: str, key: str) -> list[dict]:
+    """The blocks of a level's card that hold key."""
+    item = next(item for item in s["levels"]["items"] if item["key"] == level)
+    return [block for block in item["card"] if key in block]
+
+
 def all_strings(value: object) -> list[str]:
     """Every string in a parsed strings file."""
     if isinstance(value, dict):
@@ -165,6 +172,23 @@ class AtlasEnglishTest(unittest.TestCase):
     def test_levels(self):
         self.assertEqual([item["key"] for item in self.en["levels"]["items"]],
                          ["earth", "space", "flags", "currencies", "crossword", "history"])
+
+    def test_every_level_has_a_card(self):
+        for item in self.en["levels"]["items"]:
+            with self.subTest(level=item["key"]):
+                self.assertTrue(item["card"])
+
+    def test_history_dates(self):
+        self.assertEqual([year for year, _ in card_blocks(self.en, "history", "dates")[0]["dates"]],
+                         ["117", "1279", "1492", "1816", "1914", "1989"])
+
+    def test_earth_regions_forms(self):
+        blocks = card_blocks(self.en, "earth", "regions")
+        self.assertEqual(len(blocks), 1)
+        forms = blocks[0]["regions"]
+        self.assertEqual(list(forms), list(CATEGORIES))
+        self.assertTrue(all("{count}" in form for form in forms.values()))
+        self.assertEqual(forms["other"], "Regions of {count} countries")
 
     def test_gallery_captions(self):
         self.assertEqual(list(self.en["gallery"]["captions"]), SCREENS)
@@ -206,6 +230,32 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         for code, words in streaks.items():
             with self.subTest(code=code):
                 self.assertIn(words, self.strings[code]["features"]["items"][3]["text"])
+
+    def test_card_shot_alts(self):
+        # Every screen a level's card may show has its alt text: the gallery's caption, or one of levels.shots.
+        for code in CODES:
+            s = self.strings[code]
+            for screen in {screen for screens in SHOTS.values() for screen in screens}:
+                with self.subTest(code=code, screen=screen):
+                    self.assertTrue(screen in s["gallery"]["captions"] or screen in s["levels"]["shots"])
+
+    def test_card_years_and_counts(self):
+        english_years = [year for year, _ in card_blocks(self.strings["en"], "history", "dates")[0]["dates"]]
+        for code in CODES:
+            with self.subTest(code=code):
+                s = self.strings[code]
+                self.assertEqual([year for year, _ in card_blocks(s, "history", "dates")[0]["dates"]], english_years)
+                forms = card_blocks(s, "earth", "regions")[0]["regions"]
+                self.assertTrue(all("{count}" in form for form in forms.values()))
+
+    def test_russian_regions_forms(self):
+        # "Регионы 41 страны", "Регионы 43 стран": the genitive singular after one, the genitive plural otherwise.
+        forms = card_blocks(self.strings["ru"], "earth", "regions")[0]["regions"]
+        self.assertIn("страны", forms["one"])
+        for category in ("few", "many", "other"):
+            with self.subTest(category=category):
+                self.assertIn("стран", forms[category])
+                self.assertNotIn("страны", forms[category])
 
     def test_danish_hero_alt_says_what_the_colours_mean(self):
         self.assertIn("hvor mange forsøg det tog", self.strings["da"]["hero"]["alts"][1])

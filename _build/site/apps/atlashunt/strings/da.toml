@@ -41,36 +41,105 @@ alt = "Resultatet af et spil: stederne fundet i første forsøg og tiden"  # new
 [levels]
 heading = "Et helt atlas at spille"  # new
 sub = "180+ spil på seks niveauer, og flere er på vej."  # new
+more = "Mere"  # new
+
+[levels.shots]
+europe = "Europas spil: lande, hovedstæder, floder, bjergkæder og mere"  # new
+flags = "Et spil med flag: vælg flagets land blandt fire svar"  # new
+space = "Rummet: planeterne på kortet over deres baner og regionerne fra Jupiter til Uranus"  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Jorden"  # new
 text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, ørkener og halvøer i hver verdensdel, og regionerne i 40+ lande."  # new
 
+[[levels.items.card]]
+p = "Verdenskortet og hver verdensdel: Europa, Asien, Afrika, Nordamerika, Mellemamerika, Sydamerika samt Australien og Oceanien. Hver verdensdel har et spil for hver slags sted, den har, og verdenskortet har sine egne have og øer."  # new
+
+[[levels.items.card]]
+h = "Slags steder"  # new
+chips = ["Lande", "Hovedstæder", "Floder", "Bjergkæder", "Søer", "Have, bugter og stræder", "Øer", "Halvøer", "Ørkener"]  # new
+
+[[levels.items.card]]
+p = "Find delstaterne, provinserne, regionerne eller grevskaberne i hvert af dem:"  # new
+regions = { one = "Regioner i {count} land", few = "Regioner i {count} lande", many = "Regioner i {count} lande", other = "Regioner i {count} lande" }  # new
+
+[[levels.items.card]]
+p = "Tyskland har også sine floder og bjergkæder, og USA de største byer i sine 35 største storbyområder."  # new
+
 [[levels.items]]
 key = "space"
 heading = "Rummet"  # new
 text = "Planeterne, månerne om Mars, Jupiter, Saturn, Uranus og Neptun, Månens have og kratere, stjernebillederne og de klareste stjerner."  # new
+
+[[levels.items.card]]
+p = "Et niveau ved siden af Jordens, som du åbner fra menuen. På kortene over baner står planeterne og månerne, hvor de er i dag: udforsk kortet, og tryk på Afspil for at sætte dem i bevægelse."  # new
+
+[[levels.items.card]]
+h = "Spil"  # new
+chips = ["De otte planeter", "Mars' måner", "Jupiters måner", "Saturns måner", "Uranus' måner", "Neptuns måner", "Månens have", "Månens kratere", "Stjernebilleder", "De klareste stjerner"]  # new
 
 [[levels.items]]
 key = "flags"
 heading = "Flag"  # new
 text = "Se et flag, og vælg landet blandt fire svar: verden og seks verdensdele."  # new
 
+[[levels.items.card]]
+p = "Appen viser et flag, og du vælger dets land eller område blandt fire svar. Spil 10, 20 eller 50 flag, eller dem alle."  # new
+
+[[levels.items.card]]
+h = "Syv spil"  # new
+chips = ["Verden", "Europa", "Asien", "Afrika", "Nord- og Mellemamerika", "Sydamerika", "Oceanien"]  # new
+
+[[levels.items.card]]
+p = "Rusland og Tyrkiet er med i både Europas og Asiens spil, ligesom på kortet. Se også alle flagene i en liste med deres lande."  # new
+
 [[levels.items]]
 key = "currencies"
 heading = "Valutaer"  # new
 text = "En valutas navn og tegn, som won ₩: hvis valuta er det?"  # new
+
+[[levels.items.card]]
+p = "Appen viser en valutas navn og tegn, for eksempel sydkoreansk won ₩ eller ungarsk forint Ft, og du vælger landet, den hører til, blandt fire svar. Et forkert svar er aldrig et land, hvis valuta ligner den til forveksling."  # new
+
+[[levels.items.card]]
+h = "Syv spil"  # new
+chips = ["Verden", "Europa", "Asien", "Afrika", "Nord- og Mellemamerika", "Sydamerika", "Oceanien"]  # new
+
+[[levels.items.card]]
+p = "Spil 10, 20 eller 50 valutaer, eller dem alle."  # new
 
 [[levels.items]]
 key = "crossword"
 heading = "Krydsord"  # new
 text = "Lavet af de steder, du vælger, med ledetråde fra atlasset og et kortfingerpeg til hver. Del det som pdf eller billede, eller udskriv det."  # new
 
+[[levels.items.card]]
+p = "Sæt kryds ved områderne, fra hele verden eller rummet til et enkelt land, og ved slags steder, fra lande og hovedstæder til floder, have og valutaer, vælg 10 til 50 ord, og appen laver et nyt krydsord."  # new
+
+[[levels.items.card]]
+p = "Hver ledetråd kommer fra atlasset, for eksempel en flod gennem et land eller en bjergkædes højeste top, og åbner kortet som fingerpeg. Tjek eller vis et ord, når du sidder fast, og del krydsordet som pdf eller billede, eller udskriv det."  # new
+
+[[levels.items.card]]
+p = "Krydsord med 10 og 15 ord er gratis; den fulde version låser op for 20, 30 og 50."  # new
+
 [[levels.items]]
 key = "history"
 heading = "Historie"  # new
 text = "Verden, som den så ud den 1. juni 117, 1279, 1492, 1816, 1914 og 1989."  # new
+
+[[levels.items.card]]
+p = "Rejs tilbage til verdenskortet, som det så ud, med et spil om lande for hver verdensdel, hvor hver koloni og hvert protektorat er sit eget svar, fra Siam og Persien til Rupert's Land. Hvert faktakort viser datidens navn, flag, årstal og grænser. Land, som ingen stat havde, er skraveret, og usikre grænser er stiplede."  # new
+
+[[levels.items.card]]
+dates = [  # new
+    ["117", "Trajans sidste sommer: Romerriget på sit største, fra Britannien til Mesopotamien, med sine 46 provinser og Italiens 11 regioner i et spil for sig."],
+    ["1279", "To måneder efter Song-dynastiets fald: mongolerne hersker fra Kina til Anatolien som fire khanater, og Rus er et kludetæppe af fyrstendømmer fra Novgorod til Galicien-Volynien."],
+    ["1492", "Granada er faldet, og Columbus er endnu ikke sejlet: Det Tysk-romerske Rige, de italienske stater, osmannerne og Ming, aztekerne, mayaerne og inkaerne."],
+    ["1816", "Et år efter Wienerkongressen: staterne i Det Tyske Forbund og USA's 18 delstater og 5 territorier, hver i et spil for sig."],
+    ["1914", "Uger før Første Verdenskrig: hver koloni, hvert protektorat og hvert dominion er sit eget svar, og Det Russiske Kejserrige kan åbnes på sine 93 guvernementer."],
+    ["1989", "Måneder før Berlinmurens fald: Sovjetunionen og dens 15 republikker, Jugoslavien, Tjekkoslovakiet, Øst- og Vesttyskland, Burma og Swaziland."],
+]  # new
 
 [gallery]
 heading = "Se nærmere"  # new

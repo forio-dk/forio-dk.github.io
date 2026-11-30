@@ -41,36 +41,105 @@ alt = "Rezultatele unui joc: locurile găsite din prima încercare și timpul"  
 [levels]
 heading = "Un atlas întreg de jucat"  # new
 sub = "180+ de jocuri pe șase niveluri, și urmează altele."  # new
+more = "Mai mult"  # new
+
+[levels.shots]
+europe = "Jocurile Europei: țări, capitale, râuri, lanțuri muntoase și altele"  # new
+flags = "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri"  # new
+space = "Spațiul: planetele pe harta orbitelor lor și regiunile sale, de la Jupiter la Uranus"  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Pământul"  # new
 text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, deșerturi și peninsule din fiecare parte a lumii, plus regiunile din 40+ de țări."  # new
 
+[[levels.items.card]]
+p = "Harta lumii și fiecare parte a lumii: Europa, Asia, Africa, America de Nord, America Centrală, America de Sud, plus Australia și Oceania. Fiecare parte are un joc pentru fiecare fel de loc pe care îl are, iar harta lumii are mările și insulele ei."  # new
+
+[[levels.items.card]]
+h = "Feluri de locuri"  # new
+chips = ["Țări", "Capitale", "Râuri", "Lanțuri muntoase", "Lacuri", "Mări, golfuri și strâmtori", "Insule", "Peninsule", "Deșerturi"]  # new
+
+[[levels.items.card]]
+p = "Găsește statele, provinciile, regiunile sau comitatele din fiecare:"  # new
+regions = { one = "Regiunile din {count} țară", few = "Regiunile din {count} țări", many = "Regiunile din {count} de țări", other = "Regiunile din {count} de țări" }  # new
+
+[[levels.items.card]]
+p = "Germania are și râurile și lanțurile ei muntoase, iar Statele Unite orașele principale ale celor mai mari 35 de zone metropolitane ale lor."  # new
+
 [[levels.items]]
 key = "space"
 heading = "Spațiu"  # new
 text = "Planetele, sateliții lui Marte, Jupiter, Saturn, Uranus și Neptun, mările și craterele Lunii, constelațiile și cele mai strălucitoare stele."  # new
+
+[[levels.items.card]]
+p = "Un nivel alături de cel al Pământului, deschis din meniu. Pe hărțile orbitelor, planetele și sateliții stau unde se află astăzi: explorează harta și apasă Pornește ca să-i pui în mișcare."  # new
+
+[[levels.items.card]]
+h = "Jocuri"  # new
+chips = ["Cele opt planete", "Sateliții lui Marte", "Sateliții lui Jupiter", "Sateliții lui Saturn", "Sateliții lui Uranus", "Sateliții lui Neptun", "Mările Lunii", "Craterele Lunii", "Constelații", "Cele mai strălucitoare stele"]  # new
 
 [[levels.items]]
 key = "flags"
 heading = "Steaguri"  # new
 text = "Vezi un steag și alege-i țara dintre patru răspunsuri: lumea și șase părți ale lumii."  # new
 
+[[levels.items.card]]
+p = "Aplicația arată un drapel, iar tu alegi țara sau teritoriul lui dintre patru răspunsuri. Joacă 10, 20 sau 50 de steaguri, sau pe toate."  # new
+
+[[levels.items.card]]
+h = "Șapte jocuri"  # new
+chips = ["Lume", "Europa", "Asia", "Africa", "America de Nord și Centrală", "America de Sud", "Oceania"]  # new
+
+[[levels.items.card]]
+p = "Rusia și Turcia sunt atât în jocurile Europei, cât și în ale Asiei, ca pe hartă. Vezi și toate steagurile într-o listă, fiecare cu țara lui."  # new
+
 [[levels.items]]
 key = "currencies"
 heading = "Monede"  # new
 text = "Numele și simbolul unei monede, cum ar fi wonul ₩: a cui este?"  # new
+
+[[levels.items.card]]
+p = "Aplicația arată numele și simbolul unei monede, de exemplu wonul sud-coreean ₩ sau forintul maghiar Ft, iar tu alegi țara căreia îi aparține dintre patru răspunsuri. Un răspuns greșit nu e niciodată o țară cu o monedă cu nume asemănător."  # new
+
+[[levels.items.card]]
+h = "Șapte jocuri"  # new
+chips = ["Lume", "Europa", "Asia", "Africa", "America de Nord și Centrală", "America de Sud", "Oceania"]  # new
+
+[[levels.items.card]]
+p = "Joacă 10, 20 sau 50 de monede, sau pe toate."  # new
 
 [[levels.items]]
 key = "crossword"
 heading = "Rebus"  # new
 text = "Alcătuit din locurile alese de tine, cu definiții din atlas și un indiciu pe hartă la fiecare. Distribuie-l ca PDF sau imagine ori tipărește-l."  # new
 
+[[levels.items.card]]
+p = "Bifează regiunile, de la toată lumea sau Spațiul la o singură țară, și felurile de locuri, de la țări și capitale la râuri, mări și monede, alege între 10 și 50 de cuvinte, iar aplicația alcătuiește un rebus nou."  # new
+
+[[levels.items.card]]
+p = "Fiecare definiție vine din atlas, de pildă un râu care trece printr-o țară sau cel mai înalt vârf al unui lanț muntos, și deschide harta ca indiciu. Verifică sau dezvăluie un cuvânt când te împotmolești și distribuie rebusul ca PDF sau imagine ori tipărește-l."  # new
+
+[[levels.items.card]]
+p = "Rebusurile de 10 și 15 cuvinte sunt gratuite; versiunea completă le deblochează pe cele de 20, 30 și 50."  # new
+
 [[levels.items]]
 key = "history"
 heading = "Istorie"  # new
 text = "Lumea așa cum era la 1 iunie 117, 1279, 1492, 1816, 1914 și 1989."  # new
+
+[[levels.items.card]]
+p = "Întoarce-te la harta lumii așa cum era, cu un joc despre țări pentru fiecare parte a lumii, în care fiecare colonie și protectorat e un răspuns aparte, de la Siam și Persia la Țara lui Rupert. Fiecare fișă arată numele, drapelul, anii și granițele epocii. Pământul fără stat e hașurat, iar granițele nesigure sunt trasate cu linie întreruptă."  # new
+
+[[levels.items.card]]
+dates = [  # new
+    ["117", "Ultima vară a lui Traian: Imperiul Roman la întinderea sa maximă, din Britannia până în Mesopotamia, cu cele 46 de provincii și cele 11 regiuni ale Italiei într-un joc aparte."],
+    ["1279", "La două luni după căderea dinastiei Song: mongolii domnesc din China până în Anatolia ca patru hanate, iar Rusul e un mozaic de cnezate, de la Novgorod la Halici-Volînia."],
+    ["1492", "Granada a căzut, iar Columb n-a pornit încă pe mare: Sfântul Imperiu Roman, statele italiene, otomanii și dinastia Ming, aztecii, mayașii și incașii."],
+    ["1816", "La un an după Congresul de la Viena: statele Confederației Germane și cele 18 state și 5 teritorii ale Statelor Unite, fiecare într-un joc aparte."],
+    ["1914", "Cu câteva săptămâni înainte de Primul Război Mondial: fiecare colonie, protectorat și dominion e un răspuns aparte, iar Imperiul Rus se deschide pe cele 93 de gubernii ale sale."],
+    ["1989", "Cu câteva luni înainte de căderea Zidului Berlinului: Uniunea Sovietică și cele 15 republici ale sale, Iugoslavia, Cehoslovacia, cele două Germanii, Birmania și Swaziland."],
+]  # new
 
 [gallery]
 heading = "De aproape"  # new

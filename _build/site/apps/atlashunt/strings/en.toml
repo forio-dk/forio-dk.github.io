@@ -40,36 +40,105 @@ alt = "The results of a game: the places found on the first try, and the time"
 [levels]
 heading = "A whole atlas to play"
 sub = "180+ games on six levels, more on the way."
+more = "More"
+
+[levels.shots]
+europe = "The games of Europe: its countries, capitals, rivers, mountain ranges and more"
+flags = "A Flags game: pick the country of a flag from four answers"
+space = "The Space level: the planets on the map of their orbits, and its regions from Jupiter to Uranus"
 
 [[levels.items]]
 key = "earth"
 heading = "Earth"
 text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, deserts and peninsulas of every part of the world, and the regions of 40+ countries."
 
+[[levels.items.card]]
+p = "The world map and each part of the world: Europe, Asia, Africa, North America, Central America, South America, and Australia and Oceania. Every part has a game for each kind of place it has, and the world map has its own seas and islands."
+
+[[levels.items.card]]
+h = "Kinds of places"
+chips = ["Countries", "Capitals", "Rivers", "Mountain ranges", "Lakes", "Seas, gulfs and straits", "Islands", "Peninsulas", "Deserts"]
+
+[[levels.items.card]]
+p = "Find the states, provinces, regions or counties inside each of them:"
+regions = { one = "Regions of {count} country", few = "Regions of {count} countries", many = "Regions of {count} countries", other = "Regions of {count} countries" }
+
+[[levels.items.card]]
+p = "Germany has its rivers and mountain ranges too, and the United States the main cities of its 35 largest metropolitan areas."
+
 [[levels.items]]
 key = "space"
 heading = "Space"
 text = "The planets, the moons of Mars, Jupiter, Saturn, Uranus and Neptune, the Moon's seas and craters, the constellations and brightest stars."
+
+[[levels.items.card]]
+p = "A level beside the Earth's, opened from the menu. On the maps of orbits the planets and moons stand where they are today: explore the map and press Play to set them moving."
+
+[[levels.items.card]]
+h = "Games"
+chips = ["The eight planets", "Moons of Mars", "Moons of Jupiter", "Moons of Saturn", "Moons of Uranus", "Moons of Neptune", "The Moon's seas", "The Moon's craters", "Constellations", "Brightest stars"]
 
 [[levels.items]]
 key = "flags"
 heading = "Flags"
 text = "See a flag and pick its country from four answers: the World and six parts of it."
 
+[[levels.items.card]]
+p = "The app shows a flag, and you pick its country or territory from four answers. Play 10, 20 or 50 flags, or all of them."
+
+[[levels.items.card]]
+h = "Seven games"
+chips = ["The World", "Europe", "Asia", "Africa", "North and Central America", "South America", "Australia and Oceania"]
+
+[[levels.items.card]]
+p = "Russia and Turkey are in both Europe's and Asia's games, as on the map. See every flag in a list with its country, too."
+
 [[levels.items]]
 key = "currencies"
 heading = "Currencies"
 text = "A currency's name and sign, such as won ₩: whose is it?"
+
+[[levels.items.card]]
+p = "The app shows a currency's name and sign, such as the South Korean won ₩ or the Hungarian forint Ft, and you pick the country it belongs to from four answers. A wrong answer is never a country whose currency reads alike."
+
+[[levels.items.card]]
+h = "Seven games"
+chips = ["The World", "Europe", "Asia", "Africa", "North and Central America", "South America", "Australia and Oceania"]
+
+[[levels.items.card]]
+p = "Play 10, 20 or 50 currencies, or all of them."
 
 [[levels.items]]
 key = "crossword"
 heading = "Crossword"
 text = "Built from the places you pick, with clues from the atlas and a map hint for each. Share it as a PDF or a picture, or print it."
 
+[[levels.items.card]]
+p = "Tick the regions, from the whole World or Space to a single country, and the kinds of places, from countries and capitals to rivers, seas and currencies, choose 10 to 50 words, and the app builds a new crossword."
+
+[[levels.items.card]]
+p = "Each clue comes from the atlas, such as a river through a country or a range's highest peak, and opens the map as a hint. Check or reveal a word when you are stuck, and share the crossword as a PDF or a picture, or print it."
+
+[[levels.items.card]]
+p = "Crosswords of 10 and 15 words are free; the full version adds 20, 30 and 50."
+
 [[levels.items]]
 key = "history"
 heading = "History"
 text = "The world as it was on 1 June 117, 1279, 1492, 1816, 1914 and 1989."
+
+[[levels.items.card]]
+p = "Travel back to the world's map as it was, with a countries game for every part of the world and every colony and protectorate its own answer, from Siam and Persia to Rupert's Land. Each card shows the name, flag, years and borders of the day. Land no state held is hatched, and uncertain borders are dashed."
+
+[[levels.items.card]]
+dates = [
+    ["117", "Trajan's last summer: the Roman Empire at its largest, from Britain to Mesopotamia, with its 46 provinces and Italy's 11 regions in a game of their own."],
+    ["1279", "Two months after the Song fell: the Mongols rule from China to Anatolia as four khanates, and Rus is a patchwork of principalities from Novgorod to Galicia-Volhynia."],
+    ["1492", "Granada has fallen and Columbus has not yet sailed: the Holy Roman Empire, the Italian states, the Ottomans and the Ming, the Aztecs, the Maya and the Incas."],
+    ["1816", "A year after the Congress of Vienna: the German Confederation's states and the United States' 18 states and 5 territories, each in a game of their own."],
+    ["1914", "Weeks before the First World War: every colony, protectorate and dominion its own answer, and the Russian Empire open on its 93 governorates."],
+    ["1989", "Months before the Berlin Wall fell: the Soviet Union and its 15 republics, Yugoslavia, Czechoslovakia, East and West Germany, Burma and Swaziland."],
+]
 
 [gallery]
 heading = "A closer look"

@@ -41,36 +41,105 @@ alt = "I risultati di una partita: i luoghi trovati al primo tentativo e il temp
 [levels]
 heading = "Un atlante intero da giocare"  # new
 sub = "180+ giochi su sei livelli, e altri in arrivo."  # new
+more = "Altro"  # new
+
+[levels.shots]
+europe = "I giochi dell'Europa: paesi, capitali, fiumi, catene montuose e altro"  # new
+flags = "Un gioco di bandiere: scegli il paese della bandiera fra quattro risposte"  # new
+space = "Lo Spazio: i pianeti sulla mappa delle loro orbite e le sue regioni, da Giove a Urano"  # new
 
 [[levels.items]]
 key = "earth"
 heading = "Terra"  # new
 text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, deserti e penisole di ogni parte del mondo, e le regioni di 40+ paesi."  # new
 
+[[levels.items.card]]
+p = "La mappa del mondo e ogni parte del mondo: Europa, Asia, Africa, America settentrionale, America centrale, America meridionale, e Australia e Oceania. Ogni parte ha un gioco per ogni tipo di luogo che ha, e la mappa del mondo ha i suoi mari e le sue isole."  # new
+
+[[levels.items.card]]
+h = "Tipi di luoghi"  # new
+chips = ["Paesi", "Capitali", "Fiumi", "Catene montuose", "Laghi", "Mari, golfi e stretti", "Isole", "Penisole", "Deserti"]  # new
+
+[[levels.items.card]]
+p = "Trova gli stati, le province, le regioni o le contee di ciascuno:"  # new
+regions = { one = "Le regioni di {count} paese", few = "Le regioni di {count} paesi", many = "Le regioni di {count} paesi", other = "Le regioni di {count} paesi" }  # new
+
+[[levels.items.card]]
+p = "La Germania ha anche i suoi fiumi e le sue catene montuose, e gli Stati Uniti le città principali delle loro 35 maggiori aree metropolitane."  # new
+
 [[levels.items]]
 key = "space"
 heading = "Spazio"  # new
 text = "I pianeti, le lune di Marte, Giove, Saturno, Urano e Nettuno, i mari e i crateri della Luna, le costellazioni e le stelle più luminose."  # new
+
+[[levels.items.card]]
+p = "Un livello accanto a quello della Terra, che si apre dal menu. Sulle mappe delle orbite i pianeti e le lune stanno dove si trovano oggi: esplora la mappa e premi Avvia per metterli in movimento."  # new
+
+[[levels.items.card]]
+h = "Giochi"  # new
+chips = ["Gli otto pianeti", "Lune di Marte", "Lune di Giove", "Lune di Saturno", "Lune di Urano", "Lune di Nettuno", "Mari della Luna", "Crateri della Luna", "Costellazioni", "Stelle più luminose"]  # new
 
 [[levels.items]]
 key = "flags"
 heading = "Bandiere"  # new
 text = "Guarda una bandiera e scegli il suo paese fra quattro risposte: il mondo e sei parti del mondo."  # new
 
+[[levels.items.card]]
+p = "L'app mostra una bandiera e tu scegli il suo paese o territorio fra quattro risposte. Gioca con 10, 20 o 50 bandiere, o con tutte."  # new
+
+[[levels.items.card]]
+h = "Sette giochi"  # new
+chips = ["Mondo", "Europa", "Asia", "Africa", "America settentrionale e centrale", "America meridionale", "Oceania"]  # new
+
+[[levels.items.card]]
+p = "Russia e Turchia sono sia nei giochi dell'Europa sia in quelli dell'Asia, come sulla mappa. Puoi vedere anche tutte le bandiere in un elenco, ciascuna con il suo paese."  # new
+
 [[levels.items]]
 key = "currencies"
 heading = "Valute"  # new
 text = "Il nome e il simbolo di una valuta, come il won ₩: di chi è?"  # new
+
+[[levels.items.card]]
+p = "L'app mostra il nome e il simbolo di una valuta, come il won sudcoreano ₩ o il fiorino ungherese Ft, e tu scegli il paese a cui appartiene fra quattro risposte. Una risposta sbagliata non è mai un paese con una valuta dal nome simile."  # new
+
+[[levels.items.card]]
+h = "Sette giochi"  # new
+chips = ["Mondo", "Europa", "Asia", "Africa", "America settentrionale e centrale", "America meridionale", "Oceania"]  # new
+
+[[levels.items.card]]
+p = "Gioca con 10, 20 o 50 valute, o con tutte."  # new
 
 [[levels.items]]
 key = "crossword"
 heading = "Cruciverba"  # new
 text = "Costruito con i luoghi che scegli, con definizioni dall'atlante e un aiuto sulla mappa per ognuna. Condividilo come PDF o immagine, o stampalo."  # new
 
+[[levels.items.card]]
+p = "Spunta le regioni, dal mondo intero o dallo Spazio a un solo paese, e i tipi di luoghi, da paesi e capitali a fiumi, mari e valute, scegli da 10 a 50 parole e l'app costruisce un nuovo cruciverba."  # new
+
+[[levels.items.card]]
+p = "Ogni definizione viene dall'atlante, come un fiume che attraversa un paese o la vetta più alta di una catena, e apre la mappa come aiuto. Controlla o rivela una parola quando sei bloccato e condividi il cruciverba come PDF o immagine, o stampalo."  # new
+
+[[levels.items.card]]
+p = "I cruciverba da 10 e 15 parole sono gratis; la versione completa sblocca quelli da 20, 30 e 50."  # new
+
 [[levels.items]]
 key = "history"
 heading = "Storia"  # new
 text = "Il mondo com'era il 1° giugno 117, 1279, 1492, 1816, 1914 e 1989."  # new
+
+[[levels.items.card]]
+p = "Torna alla mappa del mondo com'era, con un gioco sui paesi per ogni parte del mondo, dove ogni colonia e protettorato è una risposta a sé, dal Siam e dalla Persia alla Terra di Rupert. Ogni scheda mostra il nome, la bandiera, gli anni e i confini dell'epoca. Le terre di nessuno Stato sono a righe e i confini incerti tratteggiati."  # new
+
+[[levels.items.card]]
+dates = [  # new
+    ["117", "L'ultima estate di Traiano: l'Impero romano alla sua massima estensione, dalla Britannia alla Mesopotamia, con le sue 46 province e le 11 regioni d'Italia in un gioco a sé."],
+    ["1279", "Due mesi dopo la caduta dei Song: i Mongoli regnano dalla Cina all'Anatolia in quattro khanati, e la Rus' è un mosaico di principati da Novgorod alla Galizia-Volinia."],
+    ["1492", "Granada è caduta e Colombo non è ancora salpato: il Sacro Romano Impero, gli stati italiani, gli Ottomani e i Ming, gli Aztechi, i Maya e gli Inca."],
+    ["1816", "Un anno dopo il Congresso di Vienna: gli stati della Confederazione germanica e i 18 stati e 5 territori degli Stati Uniti, ciascuno in un gioco a sé."],
+    ["1914", "Poche settimane prima della Prima guerra mondiale: ogni colonia, protettorato e dominion è una risposta a sé, e l'Impero russo si apre sui suoi 93 governatorati."],
+    ["1989", "Pochi mesi prima della caduta del Muro di Berlino: l'Unione Sovietica e le sue 15 repubbliche, la Jugoslavia, la Cecoslovacchia, le due Germanie, la Birmania e lo Swaziland."],
+]  # new
 
 [gallery]
 heading = "Da vicino"  # new
