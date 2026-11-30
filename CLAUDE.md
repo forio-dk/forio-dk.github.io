@@ -41,8 +41,8 @@ diff <(tr -d '\r' < ../learn_to_read/docs/privacy-policy.md) <(tr -d '\r' < syll
 - **Policy paths must not change.** Each policy also promises that new versions "will be published at this address".
 - **`README.md`** holds the contact email and the list of apps. Every policy's **Contact** line links to
   `https://forio-dk.github.io/README.md`, where it is still served raw; keep it.
-- **`index.html`** is the generated home page: a card per app, linking every app's page and privacy policy (Google's
-  OAuth check wants the home page to link them). The cards have no Google Play links; the app pages have them.
+- **`index.html`** is the generated home page: a card per app, linking the app's page. The cards have no Google Play
+  or privacy policy links; the app pages have them.
 - **The site root** is the developer website in Play Console and the home page on Atlas Hunt's OAuth consent screen.
 - **`google3f02f6a48fbc475d.html`** verifies `https://forio-dk.github.io/` as a Search Console property. Atlas Hunt's
   OAuth branding verification needs it, so it must stay at the root unchanged (see `../atlas_hunt/docs/play-console.md`).
@@ -109,7 +109,7 @@ them are generated; never edit them by hand.
 1. Copy the app repo's `docs/privacy-policy.md` to `<app>/privacy-policy.md`.
 2. Add the app's name to the list in `README.md`.
 3. In the app repo's `gradle.properties`, set `privacyPolicyUrl=https://forio-dk.github.io/<app>/privacy-policy.html`.
-4. Add a card to `_build/site/home.html`, linking the new policy (the home page must link every app's policy),
+4. Add a card to `_build/site/home.html`, linking the app's page (or, with no page yet, its policy),
    with the app's icon (add it to `LOCAL_VENDOR` in `_build/site/config.py` and run `fetch_vendor.py`). Update
    `HomeTest`'s expected headings and links, add the policy's blob to `POLICY_BLOBS` in `tests/test_site.py`, then
    rebuild.
