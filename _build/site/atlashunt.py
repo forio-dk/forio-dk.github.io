@@ -42,7 +42,8 @@ ALPHABETS = {"en": LATIN, "it": LATIN, "da": LATIN + "æøå", "ro": "aăâbcdef
 
 @dataclass(frozen=True)
 class CardShot:
-    """A level card's screenshot, a background image at 1x and 2x, which browsers fetch only once the card is open."""
+    """A shot shown large in a popover, a level's card or the gallery's: a background image at 1x and 2x, which
+    browsers fetch only once the popover is open."""
     screen: str
     large_1x: str
     large_2x: str
@@ -63,12 +64,9 @@ class Regions:
 
 
 @dataclass(frozen=True)
-class Shot:
-    """A gallery shot: its thumbnail in the strip, and the shot enlarged in its popover at 1x and 2x."""
-    screen: str
+class Shot(CardShot):
+    """A gallery shot: also its thumbnail in the strip."""
     thumb: Picture
-    large_1x: str
-    large_2x: str
 
 
 def gallery_shots(graphics: Path) -> list[tuple[str, Path]]:
@@ -165,7 +163,7 @@ def retina(picture: Picture) -> tuple[str, str]:
 def gallery_shot(screen: str, path: Path, folder: str) -> Shot:
     """The strip's thumbnail at 160 and 320 px, and the popover's shot at 540 and 1080 px wide."""
     large = app_webp(ATLAS_HUNT, path, folder, screen, LARGE_WIDTHS)
-    return Shot(screen, app_webp(ATLAS_HUNT, path, folder, screen, THUMB_WIDTHS), *retina(large))
+    return Shot(screen, *retina(large), thumb=app_webp(ATLAS_HUNT, path, folder, screen, THUMB_WIDTHS))
 
 
 def card_source(graphics: Path, level: str) -> tuple[str, Path] | None:

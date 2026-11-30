@@ -203,6 +203,14 @@ class SiteTest(unittest.TestCase):
         theme = ATLAS_THEME.read_text(encoding="utf-8")
         self.assertRegex(theme, r"(?m)^body \{[^}]*overflow-x: clip;")
 
+    def test_level_card_scrolls_inside(self):
+        # A long card scrolls its inner wrapper, not the popover, so its close button stays in view.
+        theme = ATLAS_THEME.read_text(encoding="utf-8")
+        card = re.search(r"(?m)^\.level-card \{([^}]*)\}", theme)[1]
+        scroll = re.search(r"(?m)^\.card-scroll \{([^}]*)\}", theme)[1]
+        self.assertNotIn("overflow: auto", card)
+        self.assertIn("overflow: auto", scroll)
+
     def test_old_shared_assets_gone(self):
         for path in ("fonts", "badges", "site.css", "img/apps"):
             with self.subTest(path=path):

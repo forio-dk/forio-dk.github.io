@@ -119,7 +119,7 @@ body { overflow-x: clip; }
   border: 1px solid var(--edge);
   border-radius: 14px;
 }
-.levels img, .level-icon { width: 64px; height: 64px; border-radius: 14px; }
+.levels img, .card-head img, .level-icon { width: 64px; height: 64px; border-radius: 14px; }
 .levels h3 { margin-bottom: 3px; font-size: 1.0625rem; }
 .levels p { font-size: .9375rem; line-height: 1.45; }
 
@@ -140,21 +140,24 @@ body { overflow-x: clip; }
 .levels .open:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
 .more { display: inline-block; margin-top: 6px; color: var(--link); font-size: .875rem; }
 
-/* A level's card: over the dimmed page, no taller than the screen, its screenshot beside the text on wide screens */
+/* A level's card: over the dimmed page, no taller than the screen, its screenshot beside the text on wide screens. Its
+   inner wrapper scrolls, not the popover, so that the close button stays in view. */
 .level-card {
+  display: flex;
+  flex-direction: column;
   width: min(860px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   margin: auto;
-  padding: 26px 22px 28px;
-  overflow: auto;
+  padding: 0;
+  overflow: hidden;
   border: 1px solid var(--accent);
   border-radius: 20px;
   background: var(--wall) linear-gradient(var(--wall-top), var(--wall) 400px) no-repeat;
   color: var(--text);
   box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
 }
-.level-card::backdrop { background: rgba(4, 16, 24, .85); }
 .level-card .close { top: 14px; right: 14px; }
+.card-scroll { min-height: 0; padding: 26px 22px 28px; overflow: auto; }
 .card-head {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -163,7 +166,6 @@ body { overflow-x: clip; }
   padding: 0 44px 14px 0;
   border-bottom: 1px solid var(--edge);
 }
-.card-head img, .card-head .level-icon { width: 64px; height: 64px; border-radius: 14px; }
 .card-head h3 { font-size: 1.5rem; }
 .card-head p { margin: 2px 0 0; font-size: .9375rem; }
 .card-body { display: grid; gap: 24px; }
@@ -228,7 +230,7 @@ body { overflow-x: clip; }
 .zoom img { transition: transform .15s ease-out; }
 .zoom:hover img { transform: translateY(-3px); }
 .zoomed { padding: 0; border: 0; background: transparent; overflow: visible; }
-.zoomed::backdrop { background: rgba(4, 16, 24, .85); }
+.zoomed::backdrop, .level-card::backdrop { background: rgba(4, 16, 24, .85); }
 .zoomed .large {
   width: auto;
   height: min(88vh, calc(92vw * 16 / 9));
@@ -267,7 +269,7 @@ body { overflow-x: clip; }
   .levels { grid-template-columns: repeat(2, 1fr); }
   .card-body:has(.card-shot) { grid-template-columns: minmax(0, 1fr) 190px; align-items: start; }
   .card-shot { margin-top: 16px; }
-  .level-card { padding: 26px 26px 28px; }
+  .card-scroll { padding: 26px 26px 28px; }
   .regions { grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
   .regions dd { margin-bottom: 0; }
 }

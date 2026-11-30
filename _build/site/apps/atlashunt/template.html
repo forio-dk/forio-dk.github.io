@@ -16,6 +16,14 @@
 {% macro tile_icon(key, suffix="") %}
 {% if "level_" ~ key in p %}{{ img(p["level_" ~ key], "", "64px") }}{% else %}{{ drawn[key](suffix) }}{% endif %}
 {%- endmacro %}
+{# A shot shown large in a popover (a level's card, the gallery's enlarged shot): a background image at 1x and 2x, which
+   browsers fetch only once the popover is open (a lazy <img> in a closed popover is fetched with the page). #}
+{% macro large_shot(shot, class, label) %}
+<div class="{{ class }}" role="img" aria-label="{{ label }}" style="background-image: url('{{ shot.large_1x }}'); background-image: image-set(url('{{ shot.large_1x }}') 1x, url('{{ shot.large_2x }}') 2x)"></div>
+{%- endmacro %}
+{% macro close_button(target) %}
+<button class="close" type="button" popovertarget="{{ target }}" popovertargetaction="hide" aria-label="{{ s.gallery.close }}">×</button>
+{%- endmacro %}
 {% block main %}
   <section class="hero">
     <div class="hero-text">
@@ -62,10 +70,10 @@
       </li>
     {% endfor %}
     </ul>
-    {# Each tile opens its level's card: a popover with no script, its text in the page for search engines. Its
-       screenshot is a background image, which browsers fetch only once the card is open. #}
+    {# Each tile opens its level's card: a popover with no script, its text in the page for search engines. #}
     {% for item in s.levels["items"] %}
     <div class="level-card" id="level-{{ item.key }}" popover>
+      <div class="card-scroll">
       <div class="card-head">
         {{ tile_icon(item.key, "-card") }}
         <div>
@@ -86,10 +94,11 @@
         </div>
         {% set shot = cards[item.key] %}
         {% if shot %}
-        <div class="card-shot" role="img" aria-label="{{ s.gallery.captions[shot.screen] if shot.screen in s.gallery.captions else s.levels.shots[shot.screen] }}" style="background-image: url('{{ shot.large_1x }}'); background-image: image-set(url('{{ shot.large_1x }}') 1x, url('{{ shot.large_2x }}') 2x)"></div>
+        {{ large_shot(shot, "card-shot", s.gallery.captions[shot.screen] if shot.screen in s.gallery.captions else s.levels.shots[shot.screen]) }}
         {% endif %}
       </div>
-      <button class="close" type="button" popovertarget="level-{{ item.key }}" popovertargetaction="hide" aria-label="{{ s.gallery.close }}">×</button>
+      </div>
+      {{ close_button("level-" ~ item.key) }}
     </div>
     {% endfor %}
   </section>
@@ -103,13 +112,11 @@
       <button class="zoom" type="button" popovertarget="zoom-{{ shot.screen }}">{{ img(shot.thumb, "", "160px") }}<span class="caption">{{ s.gallery.captions[shot.screen] }}</span></button>
     {% endfor %}
     </div>
-    {# Each shot enlarged: a popover the shot's button opens, with no script; Esc or a click outside closes it too. The
-       shot is a background image, which browsers fetch only once the popover shows it (they fetch a lazy <img> in a
-       closed popover with the page). #}
+    {# Each shot enlarged: a popover the shot's button opens, with no script; Esc or a click outside closes it too. #}
     {% for shot in gallery %}
     <div class="zoomed" id="zoom-{{ shot.screen }}" popover>
-      <div class="large" role="img" aria-label="{{ s.gallery.captions[shot.screen] }}" style="background-image: url('{{ shot.large_1x }}'); background-image: image-set(url('{{ shot.large_1x }}') 1x, url('{{ shot.large_2x }}') 2x)"></div>
-      <button class="close" type="button" popovertarget="zoom-{{ shot.screen }}" popovertargetaction="hide" aria-label="{{ s.gallery.close }}">×</button>
+      {{ large_shot(shot, "large", s.gallery.captions[shot.screen]) }}
+      {{ close_button("zoom-" ~ shot.screen) }}
     </div>
     {% endfor %}
   </section>

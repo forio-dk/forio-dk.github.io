@@ -39,6 +39,30 @@ class Tags(HTMLParser):
         return [a for t, a in self.tags if t == tag and all(a.get(k) == v for k, v in attrs.items())]
 
 
+class Ancestors(HTMLParser):
+    """For each element, the classes of the elements around it, innermost last."""
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self, html: str):
+        super().__init__()
+        self.stack: list[tuple[str, str]] = []
+        self.found: list[tuple[str, dict, list[str]]] = []
+        self.feed(html)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.found.append((tag, attrs, [cls for _, cls in self.stack]))
+        if tag not in self.VOID:
+            self.stack.append((tag, attrs.get("class") or ""))
+
+    def handle_startendtag(self, tag, attrs):
+        self.found.append((tag, dict(attrs), [cls for _, cls in self.stack]))
+
+    def handle_endtag(self, tag):
+        while self.stack and self.stack.pop()[0] != tag:
+            pass
+
+
 def render(lang=EN, strings=STRINGS) -> str:
     return render_page(ART_WIDGET, lang, strings, fake_pictures(lang.code), video=VIDEO_URL, poster=POSTER_URL,
                        commons=COMMONS_PAGES)
@@ -240,9 +264,9 @@ ATLAS_CARDS = {level: None for level in SHOTS} | {
 def render_atlas(lang=EN, strings=None, gallery_size=15, regions=REGIONS) -> str:
     pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
     pictures["badge"] = Picture(f"/assets/badges/{lang.code}.png", "", 646, 250)
-    gallery = [Shot(screen, fake(f"/atlashunt/assets/img/en/gallery/{screen}-160.webp"),
-                    f"/atlashunt/assets/img/en/gallery/{screen}-540.webp",
-                    f"/atlashunt/assets/img/en/gallery/{screen}-1080.webp") for screen in SCREENS[:gallery_size]]
+    folder = "/atlashunt/assets/img/en/gallery"
+    gallery = [Shot(screen, f"{folder}/{screen}-540.webp", f"{folder}/{screen}-1080.webp",
+                    thumb=fake(f"{folder}/{screen}-160.webp")) for screen in SCREENS[:gallery_size]]
     return render_page(ATLAS_HUNT, lang, strings or atlas_strings(), pictures, gallery=gallery, cards=ATLAS_CARDS,
                        regions=regions, video=f"/atlashunt/assets/video/{lang.code}.mp4",
                        poster=f"/atlashunt/assets/video/{lang.code}-poster.webp")
@@ -381,6 +405,19 @@ class AtlasRenderTest(unittest.TestCase):
                 self.assertIn("popover", card[0])
                 close = self.tags.find("button", popovertarget=f"level-{key}", popovertargetaction="hide")
                 self.assertEqual([a.get("aria-label") for a in close], ["Close"])
+
+    def test_card_close_stays_put(self):
+        # The card's text scrolls inside it; the close button doesn't scroll away with it.
+        found = Ancestors(self.html).found
+        for key in SHOTS:
+            with self.subTest(level=key):
+                close = [around for tag, a, around in found if tag == "button"
+                         and a.get("popovertarget") == f"level-{key}" and a.get("popovertargetaction") == "hide"]
+                self.assertEqual(len(close), 1)
+                self.assertEqual(close[0][-1], "level-card")
+        bodies = [around for tag, a, around in found if tag == "div" and a.get("class") in ("card-head", "card-body")]
+        self.assertEqual(len(bodies), 2 * len(SHOTS))
+        self.assertTrue(all(around[-2:] == ["level-card", "card-scroll"] for around in bodies))
 
     def test_tile_hint(self):
         self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 6)
