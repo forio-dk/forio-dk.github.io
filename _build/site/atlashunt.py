@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from assets import Picture
-from config import ATLAS_HUNT, LANGS
+from config import ATLAS_HUNT, LANGS, Lang
 from output import app_webp, badge, prune
 from pages import app_icon, language_video, phone_shots, write_page
 
@@ -25,6 +25,12 @@ LEVELS = {"level_earth": "leaderboard-world-512.png", "level_space": "leaderboar
           "level_flags": "leaderboard-flags-512.png", "level_currencies": "leaderboard-currencies-512.png"}
 HOME_SHOT = re.compile(r"home-(\d+)-([a-z0-9-]+)\.png")
 THUMB_WIDTHS, LARGE_WIDTHS = (160, 320), (540, 1080)
+# Each level's card shows the first of its screens that the page's listing has, a home-N shot before a Play one.
+SHOTS: dict[str, tuple[str, ...]] = {"earth": ("capitals", "europe"), "space": ("jupiter", "space"),
+                                     "flags": ("view-answers", "flags"), "currencies": ("currencies",),
+                                     "crossword": ("crossword-solving",), "history": ("history-1914",)}
+CARD_SHOT = re.compile(r"(home|phone)-\d+-([a-z0-9-]+)\.png")
+CARD_WIDTHS = (200, 400)
 # In the app's repository: its areas (world, the parts of the world, their countries, ...) and their names by language.
 CONTENT = Path("content/content.json")
 NAMES = Path("app/src/main/assets/content/names")
@@ -32,6 +38,14 @@ NAMES = Path("app/src/main/assets/content/names")
 LATIN = "abcdefghijklmnopqrstuvwxyz"
 ALPHABETS = {"en": LATIN, "it": LATIN, "da": LATIN + "æøå", "ro": "aăâbcdefghiîjklmnopqrsștțuvwxyz",
              "ru": "абвгдеёжзийклмнопрстуфхцчшщъыьэюя", "uk": "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя"}
+
+
+@dataclass(frozen=True)
+class CardShot:
+    """A level card's screenshot, a background image at 1x and 2x, which browsers fetch only once the card is open."""
+    screen: str
+    large_1x: str
+    large_2x: str
 
 
 @dataclass(frozen=True)
@@ -143,11 +157,41 @@ def store_problems(repo: Path, strings: dict[str, dict]) -> list[str]:
     return gallery_problems(repo, strings) + regions_problems(repo)
 
 
+def retina(picture: Picture) -> tuple[str, str]:
+    """The 1x and 2x URLs of a WebP set of two widths."""
+    return picture.src, picture.srcset.split(", ")[1].split()[0]
+
+
 def gallery_shot(screen: str, path: Path, folder: str) -> Shot:
     """The strip's thumbnail at 160 and 320 px, and the popover's shot at 540 and 1080 px wide."""
     large = app_webp(ATLAS_HUNT, path, folder, screen, LARGE_WIDTHS)
-    return Shot(screen, app_webp(ATLAS_HUNT, path, folder, screen, THUMB_WIDTHS), large.src,
-                large.srcset.split(", ")[1].split()[0])
+    return Shot(screen, app_webp(ATLAS_HUNT, path, folder, screen, THUMB_WIDTHS), *retina(large))
+
+
+def card_source(graphics: Path, level: str) -> tuple[str, Path] | None:
+    """The screen a level's card shows and its file: the first of the level's screens the listing has, as a home-N
+    shot or else a Play screenshot; None when it has none of them."""
+    found = {(match[1], match[2]): path for path in sorted(graphics.glob("*.png"))
+             if (match := CARD_SHOT.fullmatch(path.name))}
+    for screen in SHOTS[level]:
+        for kind in ("home", "phone"):
+            if (kind, screen) in found:
+                return screen, found[kind, screen]
+    return None
+
+
+def card_shots(graphics: Path, lang: Lang) -> dict[str, CardShot | None]:
+    """Each level's card screenshot in the language, as WebP at 200 and 400 px wide in img/<code>/levels/, or None;
+    the folder keeps nothing else."""
+    folder = f"img/{lang.code}/levels"
+    shots: dict[str, CardShot | None] = {}
+    for level in SHOTS:
+        source = card_source(graphics, level)
+        shots[level] = source and CardShot(source[0], *retina(app_webp(ATLAS_HUNT, source[1], folder, level,
+                                                                       CARD_WIDTHS)))
+    prune(ASSETS / folder, {ASSETS / folder / f"{level}-{width}.webp" for level, shot in shots.items() if shot
+                            for width in CARD_WIDTHS})
+    return shots
 
 
 def build_pages(repo: Path, strings: dict[str, dict]) -> None:

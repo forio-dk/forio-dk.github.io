@@ -4,7 +4,8 @@ import unittest
 from functools import partial
 from pathlib import Path
 
-from atlashunt import CONTENT, NAMES, Group, Regions, collation_key, gallery_problems, gallery_shots, regions,     regions_problems
+from assets import Picture
+from atlashunt import CONTENT, NAMES, SHOTS, Group, Regions, card_source, collation_key, gallery_problems,     gallery_shots, regions, regions_problems, retina
 from config import ATLAS_HUNT, LANGS
 from output import prune
 from strings import load_strings
@@ -111,6 +112,43 @@ class RegionsProblemsTest(unittest.TestCase):
         drop_name(self.repo, "it", "Q48")
         self.assertEqual(regions_problems(self.repo),
                          ["app/src/main/assets/content/names/it.json: no name for asia (Q48)"])
+
+
+class CardSourceTest(unittest.TestCase):
+    def graphics(self, *names: str) -> Path:
+        folder = temporary_folder(self)
+        touch(folder, *names)
+        return folder
+
+    def test_home_before_phone(self):
+        g = self.graphics("home-3-capitals.png", "phone-2-europe.png")
+        self.assertEqual(card_source(g, "earth"), ("capitals", g / "home-3-capitals.png"))
+
+    def test_phone_when_no_home(self):
+        g = self.graphics("phone-2-europe.png")
+        self.assertEqual(card_source(g, "earth"), ("europe", g / "phone-2-europe.png"))
+
+    def test_screen_order_first(self):
+        g = self.graphics("phone-4-flags.png", "home-14-view-answers.png")
+        self.assertEqual(card_source(g, "flags"), ("view-answers", g / "home-14-view-answers.png"))
+
+    def test_screen_order_before_home(self):
+        # The level's first screen wins even as a Play screenshot over its second as a shot taken for the page.
+        g = self.graphics("home-9-europe.png", "phone-3-capitals.png")
+        self.assertEqual(card_source(g, "earth"), ("capitals", g / "phone-3-capitals.png"))
+
+    def test_none(self):
+        self.assertIsNone(card_source(self.graphics("phone-2-europe.png"), "history"))
+
+    def test_misnamed_ignored(self):
+        self.assertIsNone(card_source(self.graphics("home-x-capitals.png", "phone-2-Europe.png"), "earth"))
+
+    def test_every_level_has_screens(self):
+        self.assertEqual(set(SHOTS), {"earth", "space", "flags", "currencies", "crossword", "history"})
+
+    def test_retina(self):
+        picture = Picture("/a/earth-200.webp", "/a/earth-200.webp 200w, /a/earth-400.webp 400w", 200, 356)
+        self.assertEqual(retina(picture), ("/a/earth-200.webp", "/a/earth-400.webp"))
 
 
 class GalleryShotsTest(unittest.TestCase):
