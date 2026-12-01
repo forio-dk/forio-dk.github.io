@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 180+ kortspil på seks sprog, offline."
+description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 190+ kortspil på seks sprog, offline."
 og_image_alt = "Atlas Hunt. Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Sprog"  # new
 
 [hero]
 lead = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
-facts = "Gratis · 180+ spil · Seks sprog · Virker offline"  # new
+facts = "Gratis · 190+ spil · Seks sprog · Virker offline"  # new
 badge_alt = "Hent i Google Play"  # new
 alts = [
     "Et spil med flag: vælg flagets land blandt fire svar",  # new
@@ -40,7 +40,7 @@ alt = "Resultatet af et spil: stederne fundet i første forsøg og tiden"  # new
 
 [levels]
 heading = "Et helt atlas at spille"  # new
-sub = "180+ spil på seks niveauer, og flere er på vej."  # new
+sub = "190+ spil på seks niveauer, og flere er på vej."  # new
 more = "Mere"  # new
 
 [levels.shots]
@@ -65,7 +65,7 @@ p = "Find delstaterne, provinserne, regionerne eller grevskaberne i hvert af dem
 regions = { one = "Regioner i {count} land", few = "Regioner i {count} lande", many = "Regioner i {count} lande", other = "Regioner i {count} lande" }  # new
 
 [[levels.items.card]]
-p = "Tyskland har også sine floder og bjergkæder, og USA de største byer i sine 35 største storbyområder."  # new
+p = "Tyskland har også sine floder og bjergkæder, og de største byer i USA, Ukraine, Rusland og Frankrig er prikker, du skal finde."  # new
 
 [[levels.items]]
 key = "space"
@@ -115,7 +115,7 @@ heading = "Krydsord"  # new
 text = "Lavet af de steder, du vælger, med ledetråde fra atlasset og et kortfingerpeg til hver. Del det som pdf eller billede, eller udskriv det."  # new
 
 [[levels.items.card]]
-p = "Sæt kryds ved områderne, fra hele verden eller rummet til et enkelt land, og ved slags steder, fra lande og hovedstæder til floder, have og valutaer, vælg 10 til 50 ord, og appen laver et nyt krydsord."  # new
+p = "Sæt kryds ved områderne, fra hele verden eller rummet til et enkelt land, og ved slags steder, fra lande, hovedstæder og byer til floder, have og valutaer, vælg 10 til 50 ord, og appen laver et nyt krydsord."  # new
 
 [[levels.items.card]]
 p = "Hver ledetråd kommer fra atlasset, for eksempel en flod gennem et land eller en bjergkædes højeste top, og åbner kortet som fingerpeg. Tjek eller vis et ord, når du sidder fast, og del krydsordet som pdf eller billede, eller udskriv det."  # new

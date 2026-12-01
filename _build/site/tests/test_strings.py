@@ -155,10 +155,10 @@ class AtlasEnglishTest(unittest.TestCase):
         cls.en = load_strings(["en"], ATLAS_HUNT.strings)["en"]
 
     def test_counts_never_go_stale(self):
-        self.assertIn("180+", self.en["hero"]["facts"])
-        self.assertIn("180+", self.en["levels"]["sub"])
+        self.assertIn("190+", self.en["hero"]["facts"])
+        self.assertIn("190+", self.en["levels"]["sub"])
         for text in all_strings(self.en):
-            for exact in ("139", "160", "183", "36", "42"):  # the listings' exact counts, then and now
+            for exact in ("139", "160", "183", "36", "42", "47"):  # the listings' exact counts, then and now
                 self.assertNotIn(exact, text)
 
     def test_privacy_names_the_policys_services(self):
@@ -205,8 +205,8 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         for code in CODES:
             with self.subTest(code=code):
                 s = self.strings[code]
-                self.assertIn("180+", s["hero"]["facts"])
-                self.assertIn("180+", s["levels"]["sub"])
+                self.assertIn("190+", s["hero"]["facts"])
+                self.assertIn("190+", s["levels"]["sub"])
                 self.assertIn("40+", s["levels"]["items"][0]["text"])
                 self.assertTrue(all("{count}" in form for form in s["gallery"]["sub"].values()))
                 self.assertEqual([item["key"] for item in s["levels"]["items"]],
@@ -219,8 +219,8 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         ro = self.strings["ro"]
         self.assertIn("de ecrane", ro["gallery"]["sub"]["other"])
         self.assertNotIn("de ecrane", ro["gallery"]["sub"]["few"])
-        self.assertIn("180+ de jocuri", ro["hero"]["facts"])
-        self.assertIn("180+ de jocuri", ro["levels"]["sub"])
+        self.assertIn("190+ de jocuri", ro["hero"]["facts"])
+        self.assertIn("190+ de jocuri", ro["levels"]["sub"])
         self.assertIn("40+ de țări", ro["levels"]["items"][0]["text"])
 
     def test_streaks_say_many_days(self):

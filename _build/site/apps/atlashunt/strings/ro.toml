@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 180 de jocuri pe hărți, în șase limbi, offline."
+description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 190 de jocuri pe hărți, în șase limbi, offline."
 og_image_alt = "Atlas Hunt. Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Limba"  # new
 
 [hero]
 lead = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
-facts = "Gratuit · 180+ de jocuri · Șase limbi · Funcționează offline"  # new
+facts = "Gratuit · 190+ de jocuri · Șase limbi · Funcționează offline"  # new
 badge_alt = "Descarcă de pe Google Play"  # new
 alts = [
     "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri",  # new
@@ -40,7 +40,7 @@ alt = "Rezultatele unui joc: locurile găsite din prima încercare și timpul"  
 
 [levels]
 heading = "Un atlas întreg de jucat"  # new
-sub = "180+ de jocuri pe șase niveluri, și urmează altele."  # new
+sub = "190+ de jocuri pe șase niveluri, și urmează altele."  # new
 more = "Mai mult"  # new
 
 [levels.shots]
@@ -65,7 +65,7 @@ p = "Găsește statele, provinciile, regiunile sau comitatele din fiecare:"  # n
 regions = { one = "Regiunile din {count} țară", few = "Regiunile din {count} țări", many = "Regiunile din {count} de țări", other = "Regiunile din {count} de țări" }  # new
 
 [[levels.items.card]]
-p = "Germania are și râurile și lanțurile ei muntoase, iar Statele Unite orașele principale ale celor mai mari 35 de zone metropolitane ale lor."  # new
+p = "Germania are și râurile și lanțurile ei muntoase, iar marile orașe ale SUA, Ucrainei, Rusiei și Franței sunt puncte de găsit."  # new
 
 [[levels.items]]
 key = "space"
@@ -115,7 +115,7 @@ heading = "Rebus"  # new
 text = "Alcătuit din locurile alese de tine, cu definiții din atlas și un indiciu pe hartă la fiecare. Distribuie-l ca PDF sau imagine ori tipărește-l."  # new
 
 [[levels.items.card]]
-p = "Bifează regiunile, de la toată lumea sau Spațiul la o singură țară, și felurile de locuri, de la țări și capitale la râuri, mări și monede, alege între 10 și 50 de cuvinte, iar aplicația alcătuiește un rebus nou."  # new
+p = "Bifează regiunile, de la toată lumea sau Spațiul la o singură țară, și felurile de locuri, de la țări, capitale și orașe la râuri, mări și monede, alege între 10 și 50 de cuvinte, iar aplicația alcătuiește un rebus nou."  # new
 
 [[levels.items.card]]
 p = "Fiecare definiție vine din atlas, de pildă un râu care trece printr-o țară sau cel mai înalt vârf al unui lanț muntos, și deschide harta ca indiciu. Verifică sau dezvăluie un cuvânt când te împotmolești și distribuie rebusul ca PDF sau imagine ori tipărește-l."  # new

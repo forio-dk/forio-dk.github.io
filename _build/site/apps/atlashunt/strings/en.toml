@@ -2,7 +2,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 180+ map games in six languages, offline."
+description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 190+ map games in six languages, offline."
 og_image_alt = "Atlas Hunt. Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
 
 [nav]
@@ -10,7 +10,7 @@ languages = "Language"
 
 [hero]
 lead = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
-facts = "Free · 180+ games · Six languages · Works offline"
+facts = "Free · 190+ games · Six languages · Works offline"
 badge_alt = "Get it on Google Play"
 alts = [
     "A Flags game: pick the country of a flag from four answers",
@@ -39,7 +39,7 @@ alt = "The results of a game: the places found on the first try, and the time"
 
 [levels]
 heading = "A whole atlas to play"
-sub = "180+ games on six levels, more on the way."
+sub = "190+ games on six levels, more on the way."
 more = "More"
 
 [levels.shots]
@@ -64,7 +64,7 @@ p = "Find the states, provinces, regions or counties inside each of them:"
 regions = { one = "Regions of {count} country", few = "Regions of {count} countries", many = "Regions of {count} countries", other = "Regions of {count} countries" }
 
 [[levels.items.card]]
-p = "Germany has its rivers and mountain ranges too, and the United States the main cities of its 35 largest metropolitan areas."
+p = "Germany has its rivers and mountain ranges too, and the biggest cities of the United States, Ukraine, Russia and France are dots to find."
 
 [[levels.items]]
 key = "space"
@@ -114,7 +114,7 @@ heading = "Crossword"
 text = "Built from the places you pick, with clues from the atlas and a map hint for each. Share it as a PDF or a picture, or print it."
 
 [[levels.items.card]]
-p = "Tick the regions, from the whole World or Space to a single country, and the kinds of places, from countries and capitals to rivers, seas and currencies, choose 10 to 50 words, and the app builds a new crossword."
+p = "Tick the regions, from the whole World or Space to a single country, and the kinds of places, from countries, capitals and cities to rivers, seas and currencies, choose 10 to 50 words, and the app builds a new crossword."
 
 [[levels.items.card]]
 p = "Each clue comes from the atlas, such as a river through a country or a range's highest peak, and opens the map as a hint. Check or reveal a word when you are stuck, and share the crossword as a PDF or a picture, or print it."
