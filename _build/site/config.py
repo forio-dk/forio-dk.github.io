@@ -108,12 +108,13 @@ ART_WIDGET = App("artwidget", "Art Widget", "dk.forio.artwidget", "art_widget", 
                  "DesktopEnhancementApplication", "playfair-display-{subset}-600-normal.woff2")
 ATLAS_HUNT = App("atlashunt", "Atlas Hunt", "dk.forio.atlashunt", "atlas_hunt", "#0B2A3C", "GameApplication",
                  "montserrat-{subset}-700-normal.woff2")
-# Four Play apps, one per language, presented as one app with one page per language.
+# Five Play apps, one per language, presented as one app with one page per language.
 SYLLABEE = App("syllabee", "Syllabee", "dk.forio.syllabee", "learn_to_read", "#6D3FC8", "EducationalApplication",
                "nunito-{subset}-800-normal.woff2",
-               langs=tuple(lang for lang in LANGS if lang.code in ("en", "da", "ru", "uk")),
+               langs=tuple(lang for lang in LANGS if lang.code in ("en", "da", "ro", "ru", "uk")),
                flavours=(Flavour("en", "Syllabee", "dk.forio.syllabee"),
                          Flavour("da", "Stavebi", "dk.forio.stavebi"),
+                         Flavour("ro", "Silabina", "dk.forio.silabina"),
                          Flavour("ru", "Слогарик", "dk.forio.slogarik"),
                          Flavour("uk", "Складарик", "dk.forio.skladaryk")),
                listings="docs/store", listing_folder="code", graphics_folder="")

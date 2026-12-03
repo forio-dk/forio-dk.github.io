@@ -104,7 +104,7 @@ h1, h2, h3, .brand { font-weight: 800; }
 .pic-3 { top: 10%; right: 0; z-index: 3; transform: rotate(7deg); }
 .pic-4 { right: 4%; bottom: 3%; z-index: 3; transform: rotate(-5deg); }
 
-/* Four games, each on a panel in its own colour (the app's game backgrounds) */
+/* Five games, each on a panel in its own colour (the app's game backgrounds) */
 .game-list { display: grid; gap: 32px 26px; margin: 0; padding: 0; list-style: none; }
 .panel {
   display: flex;
@@ -115,6 +115,7 @@ h1, h2, h3, .brand { font-weight: 800; }
   border-radius: 26px;
 }
 .panel.syllables { background: #EFE9FA; }
+.panel.pick { background: #E1EEF8; }
 .panel.memo { background: #E4F3E8; }
 .panel.build { background: #FBEBDF; }
 .panel.colouring { background: #EAF3EC; }
@@ -211,8 +212,14 @@ h1, h2, h3, .brand { font-weight: 800; }
   .tiles { grid-template-columns: repeat(3, 1fr); }
 }
 
+/* Three games a row, the last two centred under the first three; all five in a row from 960 px. The narrower panels
+   grow with their width, so that the phone fills them and is cut at the bottom as on one column. */
 @media (min-width: 640px) {
-  .game-list { grid-template-columns: repeat(2, 1fr); }
+  .game-list { grid-template-columns: repeat(6, 1fr); }
+  .game-list li { grid-column: span 2; }
+  .game-list li:nth-child(4) { grid-column: 2 / span 2; }
+  .panel { height: auto; aspect-ratio: 5 / 6; padding: 18px 14px 0; }
+  .panel .phone { width: 88%; }
   .tiles { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .tile img { width: 76px; height: 76px; }
   .ctiles { grid-template-columns: repeat(2, 1fr); }
@@ -224,7 +231,8 @@ h1, h2, h3, .brand { font-weight: 800; }
 
 @media (min-width: 960px) {
   .hero { grid-template-columns: 1.05fr 1fr; gap: 40px; }
-  .game-list { grid-template-columns: repeat(4, 1fr); }
+  .game-list { grid-template-columns: repeat(5, 1fr); }
+  .game-list li, .game-list li:nth-child(4) { grid-column: auto; }
 }
 
 /* Eight tiles a row are about 115 px wide each: smaller type and padding keep Инструменты and Вперемешку

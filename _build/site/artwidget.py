@@ -2,7 +2,7 @@
 under artwidget/assets/, from the Art Widget repository's store graphics and preview video."""
 from pathlib import Path
 
-from assets import transcode_video
+from assets import Picture, transcode_video
 from config import ART_WIDGET, LANGS, VENDOR_DIR
 from output import app_webp, badge
 from pages import app_icon, phone_shots, write_page
@@ -18,10 +18,11 @@ COMMONS_PAGES = {
 }
 
 
-def build_pages(repo: Path, strings: dict[str, dict]) -> None:
+def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
     default_graphics = ART_WIDGET.graphics(repo, LANGS[0])
     shared = {
         "icon": app_icon(ART_WIDGET, default_graphics),
+        "forio": logo,
         "starry": app_webp(ART_WIDGET, VENDOR_DIR / "art" / "starry-night.jpg", "img", "starry-night",
                            (480, 720, 960)),
         "pearl": app_webp(ART_WIDGET, VENDOR_DIR / "art" / "pearl-earring.jpg", "img", "pearl-earring", (240, 480)),

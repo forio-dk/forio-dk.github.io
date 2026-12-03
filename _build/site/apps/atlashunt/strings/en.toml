@@ -2,7 +2,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 190+ map games in six languages, offline."
+description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 200+ map games in six languages, offline."
 og_image_alt = "Atlas Hunt. Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
 
 [nav]
@@ -10,7 +10,7 @@ languages = "Language"
 
 [hero]
 lead = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
-facts = "Free · 190+ games · Six languages · Works offline"
+facts = "Free · 200+ games · Six languages · Works offline"
 badge_alt = "Get it on Google Play"
 alts = [
     "A Flags game: pick the country of a flag from four answers",
@@ -39,7 +39,7 @@ alt = "The results of a game: the places found on the first try, and the time"
 
 [levels]
 heading = "A whole atlas to play"
-sub = "190+ games on six levels, more on the way."
+sub = "200+ games on seven levels, more on the way."
 more = "More"
 
 [levels.shots]
@@ -64,19 +64,19 @@ p = "Find the states, provinces, regions or counties inside each of them:"
 regions = { one = "Regions of {count} country", few = "Regions of {count} countries", many = "Regions of {count} countries", other = "Regions of {count} countries" }
 
 [[levels.items.card]]
-p = "Germany has its rivers and mountain ranges too, and the biggest cities of the United States, Ukraine, Russia and France are dots to find."
+p = "Germany has its cities, rivers and mountain ranges too; the biggest cities of the United States, Ukraine, Russia, France, the United Kingdom, Australia, Pakistan and India are dots to find, and so are the USA's World Heritage Sites."
 
 [[levels.items]]
 key = "space"
 heading = "Space"
-text = "The planets, the moons of Mars, Jupiter, Saturn, Uranus and Neptune, the Moon's seas and craters, the constellations and brightest stars."
+text = "The planets, the moons of Mars, Jupiter, Saturn, Uranus and Neptune, the Moon's seas and craters, the surface of Mars, the constellations and brightest stars."
 
 [[levels.items.card]]
 p = "A level beside the Earth's, opened from the menu. On the maps of orbits the planets and moons stand where they are today: explore the map and press Play to set them moving."
 
 [[levels.items.card]]
 h = "Games"
-chips = ["The eight planets", "Moons of Mars", "Moons of Jupiter", "Moons of Saturn", "Moons of Uranus", "Moons of Neptune", "The Moon's seas", "The Moon's craters", "Constellations", "Brightest stars"]
+chips = ["The eight planets", "Moons of Mars", "Moons of Jupiter", "Moons of Saturn", "Moons of Uranus", "Moons of Neptune", "The Moon's seas", "The Moon's craters", "Surface of Mars", "Constellations", "Brightest stars"]
 
 [[levels.items]]
 key = "flags"
@@ -107,6 +107,21 @@ chips = ["The World", "Europe", "Asia", "Africa", "North and Central America", "
 
 [[levels.items.card]]
 p = "Play 10, 20 or 50 currencies, or all of them."
+
+[[levels.items]]
+key = "shapes"
+heading = "Shapes"
+text = "See a country's outline and pick its name from four answers: the World and six parts of it."
+
+[[levels.items.card]]
+p = "The app shows a country's outline alone, without a map around it or a hint of its size, and you pick its name from four answers. Play 10, 20 or 50 shapes, or all of them."
+
+[[levels.items.card]]
+h = "Seven games"
+chips = ["The World", "Europe", "Asia", "Africa", "North and Central America", "South America", "Australia and Oceania"]
+
+[[levels.items.card]]
+p = "Russia, Kazakhstan and Turkey are in both Europe's and Asia's games, drawn whole. See every shape in a list with its country, too."
 
 [[levels.items]]
 key = "crossword"

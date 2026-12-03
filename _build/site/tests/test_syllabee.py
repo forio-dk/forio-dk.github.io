@@ -11,7 +11,7 @@ from syllabee import (COLOURING, FULL_THEMES, NEEDS_ATTRIBUTION, STORE_FILES, TH
 from tests.test_assets import temporary_folder
 
 SIBLING = ROOT.parent / SYLLABEE.repo
-CODES = ("en", "da", "ru", "uk")
+CODES = ("en", "da", "ro", "ru", "uk")
 FAKE_TOOLS = '''WORDS = {code: ("Name", "tagline", ("BA", "NA")) for code in %r}
 CARDS = {code: ("ic_word_banana", "ic_word_daisy", "ic_word_apple", "ic_word_rocket") for code in %r}
 

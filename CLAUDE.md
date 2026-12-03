@@ -11,7 +11,7 @@ lives in a sibling repo:
 |-----|------|-----------------|-------------|------------------------------------|
 | Art Widget | `../art_widget` | `dk.forio.artwidget` | `artwidget/privacy-policy.md` | `https://forio-dk.github.io/artwidget/privacy-policy.html` |
 | Atlas Hunt | `../atlas_hunt` | `dk.forio.atlashunt` | `atlashunt/privacy-policy.md` | `https://forio-dk.github.io/atlashunt/privacy-policy.html` |
-| Stavebi, Syllabee, Складарик, Слогарик | `../learn_to_read` | `dk.forio.stavebi`, `.syllabee`, `.skladaryk`, `.slogarik` | `syllabee/privacy-policy.md` | `https://forio-dk.github.io/syllabee/privacy-policy.html` (one URL for all four flavours) |
+| Stavebi, Syllabee, Silabina, Складарик, Слогарик | `../learn_to_read` | `dk.forio.stavebi`, `.syllabee`, `.silabina`, `.skladaryk`, `.slogarik` | `syllabee/privacy-policy.md` | `https://forio-dk.github.io/syllabee/privacy-policy.html` (one URL for all five flavours) |
 
 Pushing to `main` publishes the site. The home page, the Art Widget page and the site icons have a build step and tests
 (see below); everything else is published as it is.
@@ -48,13 +48,13 @@ diff <(tr -d '\r' < ../learn_to_read/docs/privacy-policy.md) <(tr -d '\r' < syll
   OAuth branding verification needs it, so it must stay at the root unchanged (see `../atlas_hunt/docs/play-console.md`).
 - **`app-ads.txt`** is the AdMob publisher declaration. AdMob reads it from the domain root for every app's ads.
 - **`sitemap.xml` and `robots.txt`** at the root are generated; the sitemap lists the home page, the six language
-  versions of the Art Widget and Atlas Hunt pages and the four of the Syllabee pages.
+  versions of the Art Widget and Atlas Hunt pages and the five of the Syllabee pages.
 
 ## Generated pages: the home page and the app pages
 
 `/` is the site's home page. `/artwidget/` and `/atlashunt/` (English) and `/<app>/{da,it,ro,ru,uk}/`, and
-`/syllabee/` (English) and `/syllabee/{da,ru,uk}/`, are landing pages that present an app and link to Google Play. All of
-them are generated; never edit them by hand.
+`/syllabee/` (English) and `/syllabee/{da,ro,ru,uk}/`, are landing pages that present an app and link to Google Play.
+All of them are generated; never edit them by hand.
 
 - **Generator:** `python -X utf8 _build/site/build.py` from the repo root (needs Jinja2, Pillow and ffmpeg; see
   `_build/site/requirements.txt`; `--art-widget`, `--atlas-hunt` and `--learn-to-read` name a repo elsewhere than its
@@ -66,14 +66,14 @@ them are generated; never edit them by hand.
   category, heading font; its languages, a `Flavour` per language where each language is its own Play app, and where
   its store listings and graphics are); `artwidget.py`, `atlashunt.py` and `syllabee.py` build their pages; `build.py`
   runs them, then the home page, sitemap and robots.txt.
-- **Syllabee's pages:** four Play apps, one per language (Syllabee, Stavebi, Слогарик, Складарик), each page with its
-  own app's name, Play link, store screenshots (`phone-1` … `phone-6`), video and feature graphic. The pictures are the
-  app's own drawings, converted from its VectorDrawables to SVG in `syllabee/assets/img/art/` by
-  `../learn_to_read/tools/vd2svg.py` through `tools/store_assets.py`, which also gives the hero's split word and cards
-  (the feature graphic's `WORDS` and `CARDS`) and the theme colours. Each theme's drawing is one that every language's
-  pack uses in that theme (`tests/test_syllabee.py` checks), and never the pigeon or the pepper, whose licences ask for
-  an attribution. Before writing anything, the build stops on a store file, drawing or theme colour that is
-  missing, or on `store_assets.py` failing to load or lacking a language.
+- **Syllabee's pages:** five Play apps, one per language (Syllabee, Stavebi, Silabina, Слогарик, Складарик), each page
+  with its own app's name, Play link, store screenshots (`phone-1` … `phone-6` and `phone-8`), video and feature
+  graphic. The pictures are the app's own drawings, converted from its VectorDrawables to SVG in
+  `syllabee/assets/img/art/` by `../learn_to_read/tools/vd2svg.py` through `tools/store_assets.py`, which also gives the
+  hero's split word and cards (the feature graphic's `WORDS` and `CARDS`) and the theme colours. Each theme's drawing is
+  one that every language's pack uses in that theme (`tests/test_syllabee.py` checks), and never the pigeon or the
+  pepper, whose licences ask for an attribution. Before writing anything, the build stops on a store file, drawing or
+  theme colour that is missing, or on `store_assets.py` failing to load or lacking a language.
 - **Atlas Hunt's pictures:** each language's page shows its own listing's Play screenshots (`phone-2/3/4/5/6/8`),
   `feature-graphic.png` (the share image) and `video.mp4`; the level tiles use the en-US `leaderboard-*-512.png` icons
   (they have no text). The `home-N-<screen>.png` shots appear as the "A closer look" gallery on a page only when that
@@ -105,7 +105,9 @@ them are generated; never edit them by hand.
 - **The Forio logo** (a cream serif F hung in a gold frame on the navy wall) is drawn by `forio_mark()` in
   `_build/site/assets.py` from the vendored Playfair Display TTF. The root `favicon.ico` and
   `apple-touch-icon.png` are what browsers show for every page that names no icon of its own, `README.md` and the
-  policies included; each app's pages keep the app's icon.
+  policies included; each app's pages keep the app's icon. In every app page's top bar, left of the app's icon and
+  name, the logo links the home page (`base.html`); `build.py` draws it before the app pages and hands it to each
+  app's builder.
 - **`_build/` is never published:** Jekyll skips folders starting with `_`.
 - **No third-party requests:** fonts, images, badges and videos are served from `/assets/` and `/<app>/assets/`. Keep
   it so; the pages advertise apps whose policies say they collect nothing themselves.

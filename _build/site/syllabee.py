@@ -4,7 +4,8 @@ preview video in docs/store/<code>/, and the app's own drawings, converted from 
 repository's tools/vd2svg.py through tools/store_assets.py, which also gives the hero's split word and picture cards
 (the feature graphic's).
 
-Syllabee is four Play apps, one per language (Syllabee, Stavebi, Слогарик, Складарик); each page presents its own.
+Syllabee is five Play apps, one per language (Syllabee, Stavebi, Silabina, Слогарик, Складарик); each page presents
+its own.
 """
 import importlib.util
 import sys
@@ -12,13 +13,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from types import ModuleType
 
+from assets import Picture
 from config import SYLLABEE
 from output import app_webp, badge, prune, write_text
 from pages import app_icon, language_video, phone_shots, write_page
 
 # Theme: the drawing on its tile, one that every language's pack uses in that theme (tests/test_syllabee.py checks).
 THEMES: dict[str, str] = {
-    "animals": "ic_word_cat", "flowers": "ic_word_tulip", "fruits": "ic_word_orange", "vegetables": "ic_word_carrot",
+    "animals": "ic_word_cat", "flowers": "ic_word_tulip", "fruits": "ic_word_lemon", "vegetables": "ic_word_carrot",
     "transport": "ic_word_helicopter", "bugs": "ic_word_butterfly", "toys": "ic_word_robot",
     "clothes": "ic_word_jacket", "food": "ic_word_pizza", "music": "ic_word_trumpet", "school": "ic_word_backpack",
     "kitchen": "ic_pic_teapot", "tools": "ic_pic_hammer", "birds": "ic_word_rooster", "countries": "ic_word_flag_japan",
@@ -31,8 +33,8 @@ COLOURING: dict[str, str] = {"letters": "ic_cat_letters", "numbers": "ic_cat_num
 NEEDS_ATTRIBUTION = frozenset({"ic_word_pigeon", "ic_word_pepper"})
 # Picture key: the listing's Play screenshot it shows.
 HERO = {"hero": "phone-1-themes.png"}
-GAMES = {"game_syllables": "phone-2-syllables.png", "game_memo": "phone-3-memo.png", "game_build": "phone-4-build.png",
-         "game_colouring": "phone-5-colouring-letters.png"}
+GAMES = {"game_syllables": "phone-2-syllables.png", "game_pick": "phone-8-pick.png", "game_memo": "phone-3-memo.png",
+         "game_build": "phone-4-build.png", "game_colouring": "phone-5-colouring-letters.png"}
 COLOURING_SHOT = {"colouring": "phone-6-colouring-shapes.png"}
 STORE_FILES = ("listing.md", "icon-512.png", "feature-graphic.png", "video.mp4", *HERO.values(), *GAMES.values(),
                *COLOURING_SHOT.values())
@@ -127,14 +129,14 @@ def colour_problems(repo: Path, tools: ModuleType) -> list[str]:
     return errors
 
 
-def build_pages(repo: Path, strings: dict[str, dict]) -> None:
+def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
     tools = store_tools(repo)
     urls = write_drawings(repo, tools)
     themes, colouring = tiles(THEMES, urls, tools), tiles(COLOURING, urls, tools)
     icon = app_icon(SYLLABEE, SYLLABEE.graphics(repo, SYLLABEE.langs[0]))
     for lang in SYLLABEE.langs:
         graphics = SYLLABEE.graphics(repo, lang)
-        pictures = {"icon": icon, "badge": badge(lang),
+        pictures = {"icon": icon, "forio": logo, "badge": badge(lang),
                     "hero": app_webp(SYLLABEE, graphics / HERO["hero"], f"img/{lang.code}", "hero", (240, 480)),
                     **phone_shots(SYLLABEE, graphics, lang, GAMES | COLOURING_SHOT)}
         write_page(SYLLABEE, lang, graphics, strings[lang.code], pictures, syllables=tools.WORDS[lang.code][2],

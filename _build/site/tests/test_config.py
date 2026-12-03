@@ -3,7 +3,7 @@ from pathlib import Path
 
 from config import ART_WIDGET, ATLAS_HUNT, LANGS, ROOT, SYLLABEE, page_file, page_url, play_url
 
-EN, DA, RU, UK = (next(lang for lang in LANGS if lang.code == code) for code in ("en", "da", "ru", "uk"))
+EN, DA, RO, RU, UK = (next(lang for lang in LANGS if lang.code == code) for code in ("en", "da", "ro", "ru", "uk"))
 
 
 class ConfigTest(unittest.TestCase):
@@ -26,11 +26,12 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual([lang.badge for lang in LANGS], ["en", "da", "it", "ro", "ru", "ua"])
 
     def test_flavours(self):
-        self.assertEqual([lang.code for lang in SYLLABEE.langs], ["en", "da", "ru", "uk"])
-        self.assertEqual([SYLLABEE.name_in(lang) for lang in (EN, DA, RU, UK)],
-                         ["Syllabee", "Stavebi", "Слогарик", "Складарик"])
-        self.assertEqual([SYLLABEE.package_in(lang) for lang in (EN, DA, RU, UK)],
-                         ["dk.forio.syllabee", "dk.forio.stavebi", "dk.forio.slogarik", "dk.forio.skladaryk"])
+        self.assertEqual([lang.code for lang in SYLLABEE.langs], ["en", "da", "ro", "ru", "uk"])
+        self.assertEqual([SYLLABEE.name_in(lang) for lang in (EN, DA, RO, RU, UK)],
+                         ["Syllabee", "Stavebi", "Silabina", "Слогарик", "Складарик"])
+        self.assertEqual([SYLLABEE.package_in(lang) for lang in (EN, DA, RO, RU, UK)],
+                         ["dk.forio.syllabee", "dk.forio.stavebi", "dk.forio.silabina", "dk.forio.slogarik",
+                          "dk.forio.skladaryk"])
         self.assertEqual(ATLAS_HUNT.name_in(DA), "Atlas Hunt")
         self.assertEqual(ATLAS_HUNT.package_in(DA), "dk.forio.atlashunt")
         self.assertEqual(ATLAS_HUNT.langs, LANGS)

@@ -144,7 +144,9 @@ class CardSourceTest(unittest.TestCase):
         self.assertIsNone(card_source(self.graphics("home-x-capitals.png", "phone-2-Europe.png"), "earth"))
 
     def test_every_level_has_screens(self):
-        self.assertEqual(set(SHOTS), {"earth", "space", "flags", "currencies", "crossword", "history"})
+        # In the levels' order; Shapes has none, as the listings have no shot of it.
+        self.assertEqual(list(SHOTS), ["earth", "space", "flags", "currencies", "shapes", "crossword", "history"])
+        self.assertEqual([level for level, screens in SHOTS.items() if not screens], ["shapes"])
 
     def test_retina(self):
         picture = Picture("/a/earth-200.webp", "/a/earth-200.webp 200w, /a/earth-400.webp 400w", 200, 356)

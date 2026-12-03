@@ -36,7 +36,10 @@
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="{{ page_path(lang) }}">{{ img(p.icon, "", "32px", lazy=False) }}{{ name }}</a>
+  <div class="brands">
+    <a class="forio" href="/" hreflang="en">{{ img(p.forio, "Forio", "32px", lazy=False) }}</a>
+    <a class="brand" href="{{ page_path(lang) }}">{{ img(p.icon, "", "32px", lazy=False) }}{{ name }}</a>
+  </div>
   <details class="lang">
     <summary><span class="visually-hidden">{{ s.nav.languages }}: </span>{{ lang.name }}</summary>
     <ul>

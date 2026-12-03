@@ -21,7 +21,7 @@ STRINGS = load_strings(["en"], ART_WIDGET.strings)["en"]
 def fake_pictures(code: str) -> dict[str, Picture]:
     pictures = {key: Picture(f"/artwidget/assets/img/{key}-1.webp",
                              f"/artwidget/assets/img/{key}-1.webp 1w, /artwidget/assets/img/{key}-2.webp 2w", 1, 2)
-                for key in ("icon", "starry", "pearl", "shot_widget", "shot_details", "shot_settings")}
+                for key in ("icon", "forio", "starry", "pearl", "shot_widget", "shot_details", "shot_settings")}
     pictures["badge"] = Picture(f"/assets/badges/{code}.png", "", 646, 250)
     return pictures
 
@@ -158,7 +158,7 @@ class RenderTest(unittest.TestCase):
 DESCRIPTIONS = (
     "A famous work of art on your home screen, a different one every day.",
     "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too.",
-    "Learn to read by syllables: four gentle games with pictures and a friendly voice",
+    "Learn to read by syllables: five gentle games with pictures and a friendly voice",
     "Also Stavebi, ",
 )
 
@@ -243,8 +243,8 @@ class HomeTest(unittest.TestCase):
 
 SCREENS = ("explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
            "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark")
-ATLAS_KEYS = ("icon", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
-              "level_space", "level_flags", "level_currencies")
+ATLAS_KEYS = ("icon", "forio", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
+              "level_space", "level_flags", "level_currencies", "level_shapes")
 
 
 def fake(src: str) -> Picture:
@@ -383,10 +383,10 @@ class AtlasRenderTest(unittest.TestCase):
 
     def test_levels(self):
         level_images = [a for a in self.tags.find("img") if "/img/level_" in a["src"]]
-        self.assertEqual(len(level_images), 8)  # the tiles' and the cards'
+        self.assertEqual(len(level_images), 10)  # the tiles' and the cards'
 
         levels = self.html.split('<ul class="levels">', 1)[1].split("</ul>", 1)[0]
-        self.assertEqual(levels.count("<li>"), 6)
+        self.assertEqual(levels.count("<li>"), 7)
         self.assertEqual(levels.count("<svg"), 2)
 
     def card(self, level: str, html: str | None = None) -> str:
@@ -420,7 +420,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertTrue(all(around[-2:] == ["level-card", "card-scroll"] for around in bodies))
 
     def test_tile_hint(self):
-        self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 6)
+        self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 7)
 
     def test_card_regions(self):
         card = self.card("earth")
@@ -467,7 +467,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertEqual([a.get("loading") for a in sides], [None, None])
 
     def test_facts(self):
-        self.assertIn("Free · 190+ games · Six languages · Works offline", self.html)
+        self.assertIn("Free · 200+ games · Six languages · Works offline", self.html)
         self.assertNotIn("139", self.html)
 
     def test_no_javascript(self):
@@ -500,9 +500,9 @@ class AtlasRenderTest(unittest.TestCase):
 
 
 SYLLABEE_LANGS = {lang.code: lang for lang in SYLLABEE.langs}
-SYLLABEE_KEYS = ("hero", "game_syllables", "game_memo", "game_build", "game_colouring", "colouring")
+SYLLABEE_KEYS = ("hero", "game_syllables", "game_pick", "game_memo", "game_build", "game_colouring", "colouring")
 CARDS = ("ic_word_banana", "ic_word_daisy", "ic_word_apple", "ic_word_rocket")
-PACKAGES = ("dk.forio.syllabee", "dk.forio.stavebi", "dk.forio.slogarik", "dk.forio.skladaryk")
+PACKAGES = ("dk.forio.syllabee", "dk.forio.stavebi", "dk.forio.silabina", "dk.forio.slogarik", "dk.forio.skladaryk")
 LD_JSON = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 
@@ -514,6 +514,7 @@ def render_syllabee(code: str = "en", strings: dict | None = None,
                     syllables: tuple[str, ...] = ("BA", "NA", "NA")) -> str:
     pictures = {key: fake(f"/syllabee/assets/img/{code}/{key.replace('_', '-')}-200.webp") for key in SYLLABEE_KEYS}
     pictures["icon"] = fake("/syllabee/assets/img/icon-64.webp")
+    pictures["forio"] = fake("/assets/img/apps/forio-64.webp")
     pictures["badge"] = Picture(f"/assets/badges/{code}.png", "", 646, 250)
     themes = [Tile(key, art(name), "#123456", key in FULL_THEMES) for key, name in THEMES.items()]
     colouring = [Tile(key, art(name), "#654321", False) for key, name in COLOURING.items()]
@@ -544,6 +545,7 @@ class SyllabeeRenderTest(unittest.TestCase):
         alternates = {(a["hreflang"], a["href"]) for a in self.tags.find("link", rel="alternate")}
         self.assertEqual(alternates, {("en", "https://forio-dk.github.io/syllabee/"),
                                       ("da", "https://forio-dk.github.io/syllabee/da/"),
+                                      ("ro", "https://forio-dk.github.io/syllabee/ro/"),
                                       ("ru", "https://forio-dk.github.io/syllabee/ru/"),
                                       ("uk", "https://forio-dk.github.io/syllabee/uk/"),
                                       ("x-default", "https://forio-dk.github.io/syllabee/")})
@@ -557,8 +559,8 @@ class SyllabeeRenderTest(unittest.TestCase):
         self.assertEqual(data["installUrl"], play_url(SYLLABEE, EN))
 
     def test_each_language_names_its_own_app(self):
-        for code, name, package in (("da", "Stavebi", "dk.forio.stavebi"), ("ru", "Слогарик", "dk.forio.slogarik"),
-                                    ("uk", "Складарик", "dk.forio.skladaryk")):
+        for code, name, package in (("da", "Stavebi", "dk.forio.stavebi"), ("ro", "Silabina", "dk.forio.silabina"),
+                                    ("ru", "Слогарик", "dk.forio.slogarik"), ("uk", "Складарик", "dk.forio.skladaryk")):
             with self.subTest(code=code):
                 html = render_syllabee(code)
                 tags = Tags(html)
@@ -575,7 +577,7 @@ class SyllabeeRenderTest(unittest.TestCase):
 
     def test_sections(self):
         self.assertEqual(Headings(self.html).h2,
-                         ["Four gentle games", "Fourteen themes of ten words", "See it played", "Everything else",
+                         ["Five gentle games", "Fourteen themes of ten words", "See it played", "Everything else",
                           "Free, with a full version", "No sign-up. No data about your child.",
                           "Read the first word together"])
 
@@ -628,7 +630,7 @@ class SyllabeeRenderTest(unittest.TestCase):
     def test_footer_and_policy(self):
         footer = Tags(self.html.split("<footer", 1)[1])
         links = [a for t, a in footer.tags if t == "a" and "lang" in a]
-        self.assertEqual([a["lang"] for a in links], ["en", "da", "ru", "uk"])
+        self.assertEqual([a["lang"] for a in links], ["en", "da", "ro", "ru", "uk"])
         self.assertEqual([a["lang"] for a in links if a.get("aria-current") == "page"], ["en"])
         self.assertEqual(len(self.tags.find("a", href="/syllabee/privacy-policy.html", hreflang="en")), 2)
 

@@ -182,7 +182,7 @@ class SiteTest(unittest.TestCase):
         # A game's panel carries the game's key as a class ("panel colouring"); a rule for that class alone would
         # restyle the panel too (the Coloring group's layout once pushed the Coloring panel down).
         theme = SYLLABEE_THEME.read_text(encoding="utf-8")
-        for key in ("syllables", "memo", "build", "colouring"):
+        for key in ("syllables", "pick", "memo", "build", "colouring"):
             with self.subTest(key=key):
                 prefixes = re.findall(rf"(\S*)\.{key}(?![\w-])", theme)
                 self.assertTrue(prefixes)
@@ -243,6 +243,17 @@ class SiteTest(unittest.TestCase):
 
     def test_home_page_exists(self):
         self.assertIn("<h1>Forio</h1>", self.pages["home"])
+
+    def test_app_pages_link_home_with_the_logo(self):
+        # Left of the app's icon and name, the Forio logo links the home page, which is in English.
+        for key, tags in self.tags.items():
+            if key == "home":
+                continue
+            with self.subTest(page=key):
+                header = self.pages[key].split('<header class="nav">', 1)[1].split("</header>", 1)[0]
+                self.assertLess(header.index('class="forio"'), header.index('class="brand"'))
+                self.assertEqual(len(tags.find("a", href="/", hreflang="en")), 1)
+                self.assertEqual(len(tags.find("img", src="/assets/img/apps/forio-64.webp", alt="Forio")), 1)
 
     def test_video_size(self):
         self.assertLessEqual((ASSETS / "video" / "preview.mp4").stat().st_size, 6 * 1024 * 1024)
@@ -314,9 +325,12 @@ class SiteTest(unittest.TestCase):
         # The cards' text is in every page's HTML, where search engines read it.
         for lang in LANGS:
             with self.subTest(code=lang.code):
-                self.assertEqual(self.pages[f"atlashunt/{lang.code}"].count('class="level-card"'), 6)
+                self.assertEqual(self.pages[f"atlashunt/{lang.code}"].count('class="level-card"'), 7)
         history = self.pages["atlashunt/en"].split('id="level-history"', 1)[1].split('class="close"', 1)[0]
         self.assertIn("Trajan", history)
+        shapes = self.pages["atlashunt/en"].split('id="level-shapes"', 1)[1].split('class="close"', 1)[0]
+        self.assertIn("Russia, Kazakhstan and Turkey", shapes)
+        self.assertNotIn('class="card-shot"', shapes)  # the listings have no shot of Shapes
 
     def test_atlas_card_links_page(self):
         self.assertEqual(len(self.tags["home"].find("a", href="/atlashunt/")), 1)

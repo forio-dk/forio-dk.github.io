@@ -11,7 +11,7 @@ languages = "Limba"  # new
 
 [hero]
 lead = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
-facts = "Gratuit · 190+ de jocuri · Șase limbi · Funcționează offline"  # new
+facts = "Gratuit · 200+ de jocuri · Șase limbi · Funcționează offline"  # new
 badge_alt = "Descarcă de pe Google Play"  # new
 alts = [
     "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri",  # new
@@ -40,7 +40,7 @@ alt = "Rezultatele unui joc: locurile găsite din prima încercare și timpul"  
 
 [levels]
 heading = "Un atlas întreg de jucat"  # new
-sub = "190+ de jocuri pe șase niveluri, și urmează altele."  # new
+sub = "200+ de jocuri pe șapte niveluri, și urmează altele."  # new
 more = "Mai mult"  # new
 
 [levels.shots]
@@ -65,19 +65,19 @@ p = "Găsește statele, provinciile, regiunile sau comitatele din fiecare:"  # n
 regions = { one = "Regiunile din {count} țară", few = "Regiunile din {count} țări", many = "Regiunile din {count} de țări", other = "Regiunile din {count} de țări" }  # new
 
 [[levels.items.card]]
-p = "Germania are și râurile și lanțurile ei muntoase, iar marile orașe ale SUA, Ucrainei, Rusiei și Franței sunt puncte de găsit."  # new
+p = "Germania are și orașele, râurile și lanțurile ei muntoase, iar marile orașe ale SUA, Ucrainei, Rusiei, Franței, Regatului Unit, Australiei, Pakistanului și Indiei, ca și siturile UNESCO din SUA, sunt puncte de găsit."  # new
 
 [[levels.items]]
 key = "space"
 heading = "Spațiu"  # new
-text = "Planetele, sateliții lui Marte, Jupiter, Saturn, Uranus și Neptun, mările și craterele Lunii, constelațiile și cele mai strălucitoare stele."  # new
+text = "Planetele, sateliții lui Marte, Jupiter, Saturn, Uranus și Neptun, mările și craterele Lunii, suprafața lui Marte, constelațiile și cele mai strălucitoare stele."  # new
 
 [[levels.items.card]]
 p = "Un nivel alături de cel al Pământului, deschis din meniu. Pe hărțile orbitelor, planetele și sateliții stau unde se află astăzi: explorează harta și apasă Pornește ca să-i pui în mișcare."  # new
 
 [[levels.items.card]]
 h = "Jocuri"  # new
-chips = ["Cele opt planete", "Sateliții lui Marte", "Sateliții lui Jupiter", "Sateliții lui Saturn", "Sateliții lui Uranus", "Sateliții lui Neptun", "Mările Lunii", "Craterele Lunii", "Constelații", "Cele mai strălucitoare stele"]  # new
+chips = ["Cele opt planete", "Sateliții lui Marte", "Sateliții lui Jupiter", "Sateliții lui Saturn", "Sateliții lui Uranus", "Sateliții lui Neptun", "Mările Lunii", "Craterele Lunii", "Suprafața lui Marte", "Constelații", "Cele mai strălucitoare stele"]  # new
 
 [[levels.items]]
 key = "flags"
@@ -108,6 +108,21 @@ chips = ["Lume", "Europa", "Asia", "Africa", "America de Nord și Centrală", "A
 
 [[levels.items.card]]
 p = "Joacă 10, 20 sau 50 de monede, sau pe toate."  # new
+
+[[levels.items]]
+key = "shapes"
+heading = "Forme"  # new
+text = "Vezi conturul unei țări și alege-i numele dintre patru răspunsuri: lumea și șase părți ale lumii."  # new
+
+[[levels.items.card]]
+p = "Aplicația arată doar conturul unei țări, fără o hartă în jur și fără vreun indiciu despre mărimea ei, iar tu alegi numele țării dintre patru răspunsuri. Joacă 10, 20 sau 50 de forme, sau pe toate."  # new
+
+[[levels.items.card]]
+h = "Șapte jocuri"  # new
+chips = ["Lume", "Europa", "Asia", "Africa", "America de Nord și Centrală", "America de Sud", "Oceania"]  # new
+
+[[levels.items.card]]
+p = "Rusia, Kazahstanul și Turcia sunt atât în jocurile Europei, cât și în ale Asiei, desenate întregi. Vezi și toate formele într-o listă, fiecare cu țara ei."  # new
 
 [[levels.items]]
 key = "crossword"

@@ -3,27 +3,33 @@
 
 [meta]
 title = "Stavebi: Læs med stavelser"
-description = "Lær at læse med stavelser: fire rolige spil med billeder og en venlig stemme. Gratis til Android, uden tilmelding."  # new
+description = "Lær at læse med stavelser: fem rolige spil med billeder og en venlig stemme. Gratis til Android, uden tilmelding."  # new
 og_image_alt = "Stavebi: læs med stavelser, BA-NAN, med billeder af en banan, en rose, et æble og en raket"  # new
 
 [nav]
 languages = "Sprog"
 
 [hero]
-lead = "Lær at læse med stavelser: fire rolige spil med billeder og en venlig stemme"
-facts = "Gratis · Fire spil · 14 temaer · Ingen tilmelding"  # new
+lead = "Lær at læse med stavelser: fem rolige spil med billeder og en venlig stemme"
+facts = "Gratis · Fem spil · 14 temaer · Ingen tilmelding"  # new
 badge_alt = "Hent i Google Play"
 shot_alt = "Temaerne: Dyr, Blomster, Frugt, Grøntsager, Transport og Kryb"  # new
 
 [games]
-heading = "Fire rolige spil"  # new
-sub = "Fire spil bruger de samme ord."
+heading = "Fem rolige spil"  # new
+sub = "Fem spil bruger de samme ord."
 
 [[games.items]]
 key = "syllables"
 heading = "Stavelser"
 text = "Et ord er delt i stavelser under sit billede. Barnet læser det stykke for stykke og trykker på en stavelse for at høre den. Slør billedet i Indstillinger, så trykker barnet på det for at tjekke."  # new
 alt = "Stavelser: et ord delt i stavelser under sit billede"  # new
+
+[[games.items]]
+key = "pick"
+heading = "Find billedet"
+text = "Barnet læser et ord delt i stavelser og trykker på det af tre billeder, ordet passer til. Ordet er tavst, indtil det rigtige billede er fundet, og de to andre begynder som ordet, så det første bogstav hjælper ikke."  # new
+alt = "Find billedet: E-GERN og tre billeder under det: en elefant, en emu og et egern"  # new
 
 [[games.items]]
 key = "memo"
@@ -67,7 +73,7 @@ countries = "Lande"
 mixed = "Blandet"
 
 [themes.notes]
-countries = "30 landes flag; en voksen vælger hvilke"  # new
+countries = "32 landes flag; en voksen vælger hvilke"  # new
 mixed = "Nye ord hver gang"  # new
 
 [colouring]
@@ -110,7 +116,7 @@ text = "Et færdigt ord giver fyrværkeri og en lille melodi, ikke en score."
 
 [[features.items]]
 heading = "Tegnet til appen"  # new
-text = "Alle billeder er tegnet til appen: 14 temaer med ti ord og 30 flag."  # new
+text = "Alle billeder er tegnet til appen: 14 temaer med ti ord og 32 flag."  # new
 
 [[features.items]]
 heading = "En venlig stemme"  # new
@@ -135,7 +141,7 @@ heading = "Gratis, med en fuld version"
 name = "Gratis"
 note = "Ingen tilmelding"  # new
 items = [
-    "Alle fire spil",  # new
+    "Alle fem spil",  # new
     "Dyr, Blomster, Frugt, Grøntsager, Transport, Kryb, Legetøj og Tøj",  # new
     "Bogstaver, Tal, Matematik og ti figurer at farvelægge",  # new
     "Et banner til børn uden personlige annoncer",  # new

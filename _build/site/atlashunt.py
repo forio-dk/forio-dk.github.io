@@ -22,12 +22,14 @@ HERO = {"hero_left": "phone-4-flags.png", "hero_centre": "phone-3-game.png", "he
 STEPS = {"step_1": "phone-2-europe.png", "step_2": "phone-5-card.png", "step_3": "phone-6-results.png"}
 # Picture key: the en-US leaderboard icon that stands for the level (the icons have no text).
 LEVELS = {"level_earth": "leaderboard-world-512.png", "level_space": "leaderboard-space-512.png",
-          "level_flags": "leaderboard-flags-512.png", "level_currencies": "leaderboard-currencies-512.png"}
+          "level_flags": "leaderboard-flags-512.png", "level_currencies": "leaderboard-currencies-512.png",
+          "level_shapes": "leaderboard-shapes-512.png"}
 HOME_SHOT = re.compile(r"home-(\d+)-([a-z0-9-]+)\.png")
 THUMB_WIDTHS, LARGE_WIDTHS = (160, 320), (540, 1080)
-# Each level's card shows the first of its screens that the page's listing has, a home-N shot before a Play one.
+# Each level's card shows the first of its screens that the page's listing has, a home-N shot before a Play one; the
+# listings have no shot of Shapes, so its card has none. In the levels' order.
 SHOTS: dict[str, tuple[str, ...]] = {"earth": ("capitals", "europe"), "space": ("jupiter", "space"),
-                                     "flags": ("view-answers", "flags"), "currencies": ("currencies",),
+                                     "flags": ("view-answers", "flags"), "currencies": ("currencies",), "shapes": (),
                                      "crossword": ("crossword-solving",), "history": ("history-1816",)}
 CARD_SHOT = re.compile(r"(home|phone)-\d+-([a-z0-9-]+)\.png")
 CARD_WIDTHS = (200, 400)
@@ -192,9 +194,9 @@ def card_shots(graphics: Path, lang: Lang) -> dict[str, CardShot | None]:
     return shots
 
 
-def build_pages(repo: Path, strings: dict[str, dict]) -> None:
+def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
     default = ATLAS_HUNT.graphics(repo, LANGS[0])
-    shared = {"icon": app_icon(ATLAS_HUNT, default)}
+    shared = {"icon": app_icon(ATLAS_HUNT, default), "forio": logo}
     for key, name in LEVELS.items():
         shared[key] = app_webp(ATLAS_HUNT, default / name, "img/levels", key.removeprefix("level_"), (64, 128))
 

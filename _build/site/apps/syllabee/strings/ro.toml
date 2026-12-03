@@ -1,0 +1,169 @@
+# Strings ending in "# new" are translations made for this page; the owner reviews them before publishing.
+# Romanian: Silabina. Facts: ../learn_to_read/docs/store/ro/listing.md; theme and game names: ../learn_to_read/app/src/ro/res/values/strings.xml.
+
+[meta]
+title = "Silabina: Citim pe silabe"
+description = "Învață să citești pe silabe: cinci jocuri liniștite cu imagini și voce blândă. Gratuit pentru Android, fără înscriere."  # new
+og_image_alt = "Silabina: citim pe silabe, VA-CĂ, cu imagini cu o vacă, un trandafir, o pară și o rachetă"  # new
+
+[nav]
+languages = "Limba"  # new
+
+[hero]
+lead = "Învață să citești pe silabe: cinci jocuri liniștite cu imagini și voce blândă"
+facts = "Gratuit · Cinci jocuri · 14 teme · Fără înscriere"  # new
+badge_alt = "Descarcă de pe Google Play"  # new
+shot_alt = "Temele: Animale, Flori, Fructe, Legume, Transport și Gâze"  # new
+
+[games]
+heading = "Cinci jocuri liniștite"  # new
+sub = "Cinci jocuri se joacă cu aceleași cuvinte."
+
+[[games.items]]
+key = "syllables"
+heading = "Silabe"
+text = "Un cuvânt este împărțit în silabe sub imaginea lui. Copilul îl citește bucată cu bucată și atinge o silabă ca să o audă. Dacă imaginea e estompată în Setări, copilul o atinge ca să verifice."  # new
+alt = "Silabe: VA-CĂ sub imaginea unei vaci"  # new
+
+[[games.items]]
+key = "pick"
+heading = "Găsește imaginea"
+text = "Copilul citește un cuvânt despărțit în silabe și atinge, dintre trei imagini, pe cea pe care o numește. Cuvântul este mut până când imaginea potrivită este găsită, iar celelalte două încep la fel ca el, așa că prima literă nu ajută."  # new
+alt = "Găsește imaginea: VUL-PE și trei imagini sub el: o vulpe, o vacă și un vapor"  # new
+
+[[games.items]]
+key = "memo"
+heading = "Perechi"
+text = "Cartonașele cu imagini și cele cu cuvinte stau cu fața în jos. Cartonașul cu un cuvânt este mut, așa că trebuie citit; doar perechea găsită este rostită cu voce tare."
+alt = "Perechi: un cartonaș cu un cuvânt și unul cu o imagine întoarse, celelalte cu fața în jos"  # new
+
+[[games.items]]
+key = "build"
+heading = "Compune cuvântul"
+text = "Copilul trage silabele sau literele la locul lor sub o imagine și vede cuvântul alcătuindu-se. O piesă greșită nu costă nimic."  # new
+alt = "Compune cuvântul: CĂP la locul ei sub o căpșună, NĂ și ȘU așteaptă dedesubt"  # new
+
+[[games.items]]
+key = "colouring"
+heading = "Colorează"
+text = "O literă, o cifră sau o formă mare de colorat cu degetul, trei imagini alături și sunetul literei când este atinsă: A ca în ananas."  # new
+alt = "Colorează: un A mare cu trei imagini alături"  # new
+
+[themes]
+heading = "Paisprezece teme cu câte zece cuvinte"  # new
+sub = "Cuvintele sunt despărțite în silabe ca la școală: va-că, ba-na-nă, a-rici. Toate imaginile sunt desenate pentru aplicație."
+locked = "În versiunea completă"  # new
+
+[themes.names]
+animals = "Animale"
+flowers = "Flori"
+fruits = "Fructe"
+vegetables = "Legume"
+transport = "Transport"
+bugs = "Gâze"
+toys = "Jucării"
+clothes = "Haine"
+food = "Mâncare"
+music = "Muzică"
+school = "Școală"
+kitchen = "Bucătărie"
+tools = "Unelte"
+birds = "Păsări"
+countries = "Țări"
+mixed = "Amestecate"
+
+[themes.notes]
+countries = "Steagurile a 32 de țări; un adult alege care"  # new
+mixed = "Alte cuvinte de fiecare dată"  # new
+
+[colouring]
+heading = "Colorează"
+sub = "Se poate juca și înainte ca un copil să cunoască vreo literă."
+shot_alt = "Colorarea unui cerc: forma, numele ei și trei imagini"  # new
+free = "Gratuit"  # new
+
+[[colouring.items]]
+key = "letters"
+heading = "Litere"
+text = "Colorează o literă și ascultă-i sunetul. Alfabetul englez este în versiunea completă."  # new
+
+[[colouring.items]]
+key = "numbers"
+heading = "Cifre"
+text = "Numără punctele de pe zaruri."  # new
+
+[[colouring.items]]
+key = "shapes"
+heading = "Forme"
+text = "Nouăsprezece forme de colorat."  # new
+
+[[colouring.items]]
+key = "math"
+heading = "Matematică"
+text = "Zece imagini colorate după numere: fiecare culoare are o operație, citită cu voce tare. Numere până la 10 sau 5."  # new
+
+[video]
+heading = "Vezi cum se joacă"  # new
+text = "Temele, silabe care se aud, perechi, un cuvânt compus, litere, cifre și forme colorate și setările pentru adulți: joc adevărat pe un telefon."  # new
+label = "Videoclipul de prezentare Silabina"  # new
+
+[features]
+heading = "Tot restul"  # new
+
+[[features.items]]
+heading = "Fără puncte, fără ceas, fără steluțe"
+text = "Un cuvânt terminat primește artificii și o melodie mică, nu un scor."
+
+[[features.items]]
+heading = "Desenate pentru aplicație"  # new
+text = "Toate imaginile sunt desenate pentru aplicație: 14 teme cu câte zece cuvinte și 32 de steaguri."  # new
+
+[[features.items]]
+heading = "O voce blândă"  # new
+text = "Cuvintele sunt rostite de sinteza vocală a telefonului; trebuie să fie instalată o voce în limba română."
+
+[[features.items]]
+heading = "Setări pentru adulți"  # new
+text = "Estompează imaginile și alege câte perechi are jocul Perechi, cum împarte Compune cuvântul un cuvânt, ce steaguri apar la Țări și până la cât numără Matematica."  # new
+
+[[features.items]]
+heading = "Nimic de pierdut"  # new
+text = "O piesă greșită nu costă nimic: rămâne pur și simplu acolo unde a fost lăsată."
+
+[[features.items]]
+heading = "Telefoane și tablete"  # new
+text = "Vertical sau orizontal; pe o tabletă ținută orizontal, imaginea și cuvântul stau unul lângă altul."  # new
+
+[plans]
+heading = "Gratuit, cu o versiune completă"  # new
+
+[plans.free]
+name = "Gratuit"  # new
+note = "Fără înscriere"  # new
+items = [
+    "Toate cele cinci jocuri",  # new
+    "Animale, Flori, Fructe, Legume, Transport, Gâze, Jucării și Haine",  # new
+    "Litere, Cifre, Matematică și zece forme de colorat",  # new
+    "Un banner pentru copii, fără reclame personalizate",
+]
+
+[plans.full]
+name = "Versiunea completă"
+note = "O singură achiziție în Setări, o dată pentru totdeauna"
+items = [
+    "Fără reclame",  # new
+    "Temele Mâncare, Muzică, Școală, Bucătărie, Unelte, Păsări, Țări și Amestecate",  # new
+    "Încă nouă forme și alfabetul englez",  # new
+]
+
+[privacy]
+heading = "Fără înscriere. Nicio dată despre copilul tău."  # new
+text = "Aplicația nu adună nimic ea însăși: fără conturi, niciun loc unde să scrii un nume, iar setările rămân pe dispozitiv. Bannerul versiunii gratuite vine de la Google AdMob, iar fiecare cerere este marcată ca adresată copiilor: fără reclame personalizate și doar reclame potrivite pentru toate vârstele."  # new
+link = "Citește politica de confidențialitate (în engleză)"  # new
+
+[cta]
+heading = "Citiți primul cuvânt împreună"  # new
+
+[footer]
+privacy = "Politica de confidențialitate (în engleză)"  # new
+contact = "Contact"  # new

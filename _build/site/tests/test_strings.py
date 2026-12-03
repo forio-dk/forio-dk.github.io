@@ -155,10 +155,10 @@ class AtlasEnglishTest(unittest.TestCase):
         cls.en = load_strings(["en"], ATLAS_HUNT.strings)["en"]
 
     def test_counts_never_go_stale(self):
-        self.assertIn("190+", self.en["hero"]["facts"])
-        self.assertIn("190+", self.en["levels"]["sub"])
+        self.assertIn("200+", self.en["hero"]["facts"])
+        self.assertIn("200+", self.en["levels"]["sub"])
         for text in all_strings(self.en):
-            for exact in ("139", "160", "183", "36", "42", "47"):  # the listings' exact counts, then and now
+            for exact in ("139", "160", "183", "36", "42", "47", "207"):  # the listings' exact counts, then and now
                 self.assertNotIn(exact, text)
 
     def test_privacy_names_the_policys_services(self):
@@ -171,7 +171,7 @@ class AtlasEnglishTest(unittest.TestCase):
 
     def test_levels(self):
         self.assertEqual([item["key"] for item in self.en["levels"]["items"]],
-                         ["earth", "space", "flags", "currencies", "crossword", "history"])
+                         ["earth", "space", "flags", "currencies", "shapes", "crossword", "history"])
 
     def test_every_level_has_a_card(self):
         for item in self.en["levels"]["items"]:
@@ -205,8 +205,8 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         for code in CODES:
             with self.subTest(code=code):
                 s = self.strings[code]
-                self.assertIn("190+", s["hero"]["facts"])
-                self.assertIn("190+", s["levels"]["sub"])
+                self.assertIn("200+", s["hero"]["facts"])
+                self.assertIn("200+", s["levels"]["sub"])
                 self.assertIn("40+", s["levels"]["items"][0]["text"])
                 self.assertTrue(all("{count}" in form for form in s["gallery"]["sub"].values()))
                 self.assertEqual([item["key"] for item in s["levels"]["items"]],
@@ -219,8 +219,8 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         ro = self.strings["ro"]
         self.assertIn("de ecrane", ro["gallery"]["sub"]["other"])
         self.assertNotIn("de ecrane", ro["gallery"]["sub"]["few"])
-        self.assertIn("190+ de jocuri", ro["hero"]["facts"])
-        self.assertIn("190+ de jocuri", ro["levels"]["sub"])
+        self.assertIn("200+ de jocuri", ro["hero"]["facts"])
+        self.assertIn("200+ de jocuri", ro["levels"]["sub"])
         self.assertIn("40+ de țări", ro["levels"]["items"][0]["text"])
 
     def test_streaks_say_many_days(self):
@@ -295,7 +295,7 @@ class SyllabeeEnglishTest(unittest.TestCase):
     def test_titles(self):
         self.assertEqual(self.en["meta"]["title"], "Syllabee: Read by Syllables")
         self.assertLessEqual(len(self.en["meta"]["description"]), 160)
-        self.assertEqual(self.en["games"]["heading"], "Four gentle games")
+        self.assertEqual(self.en["games"]["heading"], "Five gentle games")
         self.assertEqual(self.en["cta"]["heading"], "Read the first word together")
 
     def test_privacy_claims(self):
@@ -335,13 +335,13 @@ class SyllabeeTranslationTest(TranslationChecks, unittest.TestCase):
                 self.assertEqual(s["colouring"]["heading"], names["game_colouring"])
 
     def test_counts_order_and_english_alphabet(self):
-        alphabet = {"da": "engelske alfabet", "ru": "английский алфавит", "uk": "англійськ"}
+        alphabet = {"da": "engelske alfabet", "ro": "alfabetul englez", "ru": "английский алфавит", "uk": "англійськ"}
         for code, s in self.strings.items():
             with self.subTest(code=code):
                 self.assertIn("14", s["hero"]["facts"])
-                self.assertIn("30", s["themes"]["notes"]["countries"])
+                self.assertIn("32", s["themes"]["notes"]["countries"])
                 self.assertEqual(len(s["themes"]["names"]), 16)
-                self.assertEqual([item["key"] for item in s["games"]["items"]], ["syllables", "memo", "build", "colouring"])
+                self.assertEqual([item["key"] for item in s["games"]["items"]], ["syllables", "pick", "memo", "build", "colouring"])
                 self.assertEqual([item["key"] for item in s["colouring"]["items"]], ["letters", "numbers", "shapes", "math"])
                 if code in alphabet:
                     self.assertIn(alphabet[code], s["colouring"]["items"][0]["text"].lower())

@@ -11,10 +11,10 @@ class SitemapTest(unittest.TestCase):
     def test_sitemap(self):
         root = ET.fromstring(render_sitemap())
         urls = root.findall(f"{SM}url")
-        self.assertEqual(len(urls), 17)
+        self.assertEqual(len(urls), 18)
         self.assertEqual(urls[0].find(f"{SM}loc").text, "https://forio-dk.github.io/")
         self.assertEqual(urls[0].findall(f"{XHTML}link"), [])
-        self.assertEqual([len(url.findall(f"{XHTML}link")) for url in urls[1:]], [7] * 12 + [5] * 4)
+        self.assertEqual([len(url.findall(f"{XHTML}link")) for url in urls[1:]], [7] * 12 + [6] * 5)
         self.assertEqual(urls[1].find(f"{SM}loc").text, "https://forio-dk.github.io/artwidget/")
         self.assertEqual(urls[7].find(f"{SM}loc").text, "https://forio-dk.github.io/atlashunt/")
         self.assertEqual(urls[13].find(f"{SM}loc").text, "https://forio-dk.github.io/syllabee/")

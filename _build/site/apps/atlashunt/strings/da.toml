@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 190+ kortspil på seks sprog, offline."
+description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 200+ kortspil på seks sprog, offline."
 og_image_alt = "Atlas Hunt. Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Sprog"  # new
 
 [hero]
 lead = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
-facts = "Gratis · 190+ spil · Seks sprog · Virker offline"  # new
+facts = "Gratis · 200+ spil · Seks sprog · Virker offline"  # new
 badge_alt = "Hent i Google Play"  # new
 alts = [
     "Et spil med flag: vælg flagets land blandt fire svar",  # new
@@ -40,7 +40,7 @@ alt = "Resultatet af et spil: stederne fundet i første forsøg og tiden"  # new
 
 [levels]
 heading = "Et helt atlas at spille"  # new
-sub = "190+ spil på seks niveauer, og flere er på vej."  # new
+sub = "200+ spil på syv niveauer, og flere er på vej."  # new
 more = "Mere"  # new
 
 [levels.shots]
@@ -65,19 +65,19 @@ p = "Find delstaterne, provinserne, regionerne eller grevskaberne i hvert af dem
 regions = { one = "Regioner i {count} land", few = "Regioner i {count} lande", many = "Regioner i {count} lande", other = "Regioner i {count} lande" }  # new
 
 [[levels.items.card]]
-p = "Tyskland har også sine floder og bjergkæder, og de største byer i USA, Ukraine, Rusland og Frankrig er prikker, du skal finde."  # new
+p = "Tyskland har også sine byer, floder og bjergkæder; de største byer i USA, Ukraine, Rusland, Frankrig, Storbritannien, Australien, Pakistan og Indien er prikker, du skal finde, og det er USA's verdensarvssteder også."  # new
 
 [[levels.items]]
 key = "space"
 heading = "Rummet"  # new
-text = "Planeterne, månerne om Mars, Jupiter, Saturn, Uranus og Neptun, Månens have og kratere, stjernebillederne og de klareste stjerner."  # new
+text = "Planeterne, månerne om Mars, Jupiter, Saturn, Uranus og Neptun, Månens have og kratere, Mars' overflade, stjernebillederne og de klareste stjerner."  # new
 
 [[levels.items.card]]
 p = "Et niveau ved siden af Jordens, som du åbner fra menuen. På kortene over baner står planeterne og månerne, hvor de er i dag: udforsk kortet, og tryk på Afspil for at sætte dem i bevægelse."  # new
 
 [[levels.items.card]]
 h = "Spil"  # new
-chips = ["De otte planeter", "Mars' måner", "Jupiters måner", "Saturns måner", "Uranus' måner", "Neptuns måner", "Månens have", "Månens kratere", "Stjernebilleder", "De klareste stjerner"]  # new
+chips = ["De otte planeter", "Mars' måner", "Jupiters måner", "Saturns måner", "Uranus' måner", "Neptuns måner", "Månens have", "Månens kratere", "Mars' overflade", "Stjernebilleder", "De klareste stjerner"]  # new
 
 [[levels.items]]
 key = "flags"
@@ -108,6 +108,21 @@ chips = ["Verden", "Europa", "Asien", "Afrika", "Nord- og Mellemamerika", "Sydam
 
 [[levels.items.card]]
 p = "Spil 10, 20 eller 50 valutaer, eller dem alle."  # new
+
+[[levels.items]]
+key = "shapes"
+heading = "Former"  # new
+text = "Se et lands omrids, og vælg dets navn blandt fire svar: verden og seks verdensdele."  # new
+
+[[levels.items.card]]
+p = "Appen viser et lands omrids alene, uden kort omkring og uden et fingerpeg om størrelsen, og du vælger landets navn blandt fire svar. Spil 10, 20 eller 50 former, eller dem alle."  # new
+
+[[levels.items.card]]
+h = "Syv spil"  # new
+chips = ["Verden", "Europa", "Asien", "Afrika", "Nord- og Mellemamerika", "Sydamerika", "Oceanien"]  # new
+
+[[levels.items.card]]
+p = "Rusland, Kasakhstan og Tyrkiet er med i både Europas og Asiens spil, tegnet hele. Se også alle formerne i en liste med deres lande."  # new
 
 [[levels.items]]
 key = "crossword"

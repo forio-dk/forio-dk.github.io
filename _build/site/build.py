@@ -22,9 +22,10 @@ from render import render_home
 from sitemap import ROBOTS_TXT, render_sitemap
 from strings import load_strings, shape_errors
 
-BUILDERS: dict[App, Callable[[Path, dict[str, dict]], None]] = {ART_WIDGET: artwidget.build_pages,
-                                                              ATLAS_HUNT: atlashunt.build_pages,
-                                                              SYLLABEE: syllabee.build_pages}
+# Each app's page builder: its repository, its strings by language, and the Forio logo for the top bar's link home.
+BUILDERS: dict[App, Callable[[Path, dict[str, dict], Picture], None]] = {ART_WIDGET: artwidget.build_pages,
+                                                                       ATLAS_HUNT: atlashunt.build_pages,
+                                                                       SYLLABEE: syllabee.build_pages}
 # What else stops an app's build once its repository and strings are fine.
 CHECKS: dict[App, Callable[[Path, dict[str, dict]], list[str]]] = {ATLAS_HUNT: atlashunt.store_problems,
                                                                    SYLLABEE: syllabee.store_problems}
@@ -32,7 +33,8 @@ CHECKS: dict[App, Callable[[Path, dict[str, dict]], list[str]]] = {ATLAS_HUNT: a
 
 def forio_logo() -> Picture:
     """Draws the Forio logo: favicon.ico and apple-touch-icon.png at the site root, which browsers also use for the
-    pages that name no icon (README.md, the policies), and the home page's top-bar mark."""
+    pages that name no icon (README.md, the policies), and the top bar's mark: the home page's brand and each app
+    page's link home."""
     font = VENDOR_DIR / "fonts" / "playfair-display-latin-600-normal.ttf"
     forio_mark(font, 256).save(ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
     forio_mark(font, 180, rounded=False).save(ROOT / "apple-touch-icon.png", optimize=True)
@@ -42,7 +44,7 @@ def forio_logo() -> Picture:
     return shared_webp(master, "img/apps", "forio", (64, 128))
 
 
-def build_home(repos: dict[App, Path]) -> None:
+def build_home(repos: dict[App, Path], logo: Picture) -> None:
     def icon(src: Path, stem: str) -> Picture:
         return shared_webp(src, "img/apps", stem, (96, 192))
 
@@ -50,7 +52,7 @@ def build_home(repos: dict[App, Path]) -> None:
         "art_widget": icon(ART_WIDGET.graphics(repos[ART_WIDGET], LANGS[0]) / "icon-512.png", "art-widget"),
         "atlas_hunt": icon(ATLAS_HUNT.graphics(repos[ATLAS_HUNT], LANGS[0]) / "icon-512.png", "atlas-hunt"),
         "syllabee": icon(SYLLABEE.graphics(repos[SYLLABEE], LANGS[0]) / "icon-512.png", "syllabee"),
-        "forio": forio_logo(),
+        "forio": logo,
     }
     write_text(ROOT / "index.html", render_home(apps))
 
@@ -64,9 +66,10 @@ def shared_assets() -> None:
 
 def build(repos: dict[App, Path], apps_dir: Path = BUILD / "apps") -> None:
     shared_assets()
+    logo = forio_logo()
     for app, repo in repos.items():
-        BUILDERS[app](repo, load_strings((lang.code for lang in app.langs), apps_dir / app.slug / "strings"))
-    build_home(repos)
+        BUILDERS[app](repo, load_strings((lang.code for lang in app.langs), apps_dir / app.slug / "strings"), logo)
+    build_home(repos, logo)
     write_text(ROOT / "sitemap.xml", render_sitemap())
     write_text(ROOT / "robots.txt", ROBOTS_TXT)
 
