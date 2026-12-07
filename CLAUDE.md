@@ -50,8 +50,9 @@ diff <(tr -d '\r' < ../learn_to_read/docs/privacy-policy.md) <(tr -d '\r' < syll
 - **`.well-known/assetlinks.json`** (Digital Asset Links) lets Atlas Hunt (`dk.forio.atlashunt`) open the site's links
   as App Links; the app claims only `/atlashunt/challenge`. Android fetches it from the domain root, so it must stay
   there, served without a redirect. Jekyll would skip the dot folder: `_config.yml` includes it. It lists the SHA-256
-  fingerprints of the certificates allowed to sign the app: the debug key for now; Play's app signing key and the
-  upload key (Play Console, App integrity) must be added before a release with the challenge links ships.
+  fingerprints of the certificates allowed to sign the app: the debug key, Play's app signing key (Play Console,
+  App integrity), which signs every build installed from Google Play, and the upload key, which signs the release
+  builds installed by hand. A new signing or upload key must be added here before a build signed with it ships.
 - **`sitemap.xml` and `robots.txt`** at the root are generated; the sitemap lists the home page, the six language
   versions of the Art Widget and Atlas Hunt pages and the five of the Syllabee pages.
 - **`/atlashunt/challenge/`** is where Atlas Hunt's "Challenge a friend" links point

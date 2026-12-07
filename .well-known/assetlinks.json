@@ -4,7 +4,9 @@
     "namespace": "android_app",
     "package_name": "dk.forio.atlashunt",
     "sha256_cert_fingerprints": [
-      "A4:8B:BB:98:FA:57:5F:CC:C0:23:BC:14:D9:C0:3E:91:90:2F:C1:5D:1E:CA:6D:FA:BA:6B:C1:7A:AC:94:67:0C"
+      "A4:8B:BB:98:FA:57:5F:CC:C0:23:BC:14:D9:C0:3E:91:90:2F:C1:5D:1E:CA:6D:FA:BA:6B:C1:7A:AC:94:67:0C",
+      "60:F4:E8:5A:4E:D9:FD:45:81:D9:BF:D5:5B:7A:E6:53:06:57:9E:2F:B5:00:BA:09:2C:C5:B7:44:19:DC:62:03",
+      "B2:0A:21:44:37:E6:EF:97:86:6C:6A:AA:AD:D2:F1:08:77:EC:E3:3C:6D:E9:36:D7:E4:F1:FA:6A:30:C2:F1:02"
     ]
   }
 }]
