@@ -47,6 +47,11 @@ diff <(tr -d '\r' < ../learn_to_read/docs/privacy-policy.md) <(tr -d '\r' < syll
 - **`google3f02f6a48fbc475d.html`** verifies `https://forio-dk.github.io/` as a Search Console property. Atlas Hunt's
   OAuth branding verification needs it, so it must stay at the root unchanged (see `../atlas_hunt/docs/play-console.md`).
 - **`app-ads.txt`** is the AdMob publisher declaration. AdMob reads it from the domain root for every app's ads.
+- **`.well-known/assetlinks.json`** (Digital Asset Links) lets Atlas Hunt (`dk.forio.atlashunt`) open the site's links
+  as App Links; the app claims only `/atlashunt/challenge`. Android fetches it from the domain root, so it must stay
+  there, served without a redirect. Jekyll would skip the dot folder: `_config.yml` includes it. It lists the SHA-256
+  fingerprints of the certificates allowed to sign the app: the debug key for now; Play's app signing key and the
+  upload key (Play Console, App integrity) must be added before a release with the challenge links ships.
 - **`sitemap.xml` and `robots.txt`** at the root are generated; the sitemap lists the home page, the six language
   versions of the Art Widget and Atlas Hunt pages and the five of the Syllabee pages.
 

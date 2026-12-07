@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "dk.forio.atlashunt",
+    "sha256_cert_fingerprints": [
+      "A4:8B:BB:98:FA:57:5F:CC:C0:23:BC:14:D9:C0:3E:91:90:2F:C1:5D:1E:CA:6D:FA:BA:6B:C1:7A:AC:94:67:0C"
+    ]
+  }
+}]

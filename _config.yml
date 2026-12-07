@@ -2,3 +2,7 @@ exclude:
   - _build/
   - docs/
   - CLAUDE.md
+# Jekyll skips folders starting with a dot: .well-known holds assetlinks.json, the App Links of Atlas Hunt's
+# challenge links.
+include:
+  - .well-known
