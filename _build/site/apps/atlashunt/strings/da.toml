@@ -11,8 +11,8 @@ languages = "Sprog"  # new
 
 [hero]
 lead = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
-facts = "Gratis · 200+ spil · Seks sprog · Virker offline"  # new
-badge_alt = "Hent i Google Play"  # new
+facts = "Gratis · 200+ spil · Seks sprog · Virker offline"
+badge_alt = "Hent i Google Play"
 alts = [
     "Et spil med flag: vælg flagets land blandt fire svar",  # new
     "Et spil om Europas lande, hvert land farvet efter, hvor mange forsøg det tog",  # new
@@ -243,8 +243,8 @@ link = "Læs privatlivspolitikken (på engelsk)"  # new
 heading = "Find dit første land"  # new
 
 [footer]
-privacy = "Privatlivspolitik (på engelsk)"  # new
-contact = "Kontakt"  # new
+privacy = "Privatlivspolitik (på engelsk)"
+contact = "Kontakt"
 credits = [
     "Kortdata: Natural Earth",
     "© OpenStreetMap-bidragydere (ODbL)",
@@ -265,5 +265,5 @@ credits = [
 
 # The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
 [challenge]
-heading = "En ven har udfordret dig"  # new
-lead = "Atlas Hunt er en kortquiz til Android. Installer den fra Google Play for at tage udfordringen op."  # new
+heading = "En ven har udfordret dig"
+lead = "Atlas Hunt er en kortquiz til Android. Installer den fra Google Play for at tage udfordringen op."

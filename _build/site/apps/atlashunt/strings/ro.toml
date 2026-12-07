@@ -11,8 +11,8 @@ languages = "Limba"  # new
 
 [hero]
 lead = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
-facts = "Gratuit · 200+ de jocuri · Șase limbi · Funcționează offline"  # new
-badge_alt = "Descarcă de pe Google Play"  # new
+facts = "Gratuit · 200+ de jocuri · Șase limbi · Funcționează offline"
+badge_alt = "Descarcă de pe Google Play"
 alts = [
     "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri",  # new
     "Un joc cu țările Europei, fiecare colorată după încercare",  # new
@@ -243,8 +243,8 @@ link = "Citește politica de confidențialitate (în engleză)"  # new
 heading = "Găsește-ți prima țară"  # new
 
 [footer]
-privacy = "Politica de confidențialitate (în engleză)"  # new
-contact = "Contact"  # new
+privacy = "Politica de confidențialitate (în engleză)"
+contact = "Contact"
 credits = [
     "Date cartografice: Natural Earth",
     "© contribuitorii OpenStreetMap (ODbL)",
@@ -265,5 +265,5 @@ credits = [
 
 # The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
 [challenge]
-heading = "Un prieten te-a provocat"  # new
-lead = "Atlas Hunt este un quiz cu hărți pentru Android. Instalează-l din Google Play ca să accepți provocarea."  # new
+heading = "Un prieten te-a provocat"
+lead = "Atlas Hunt este un quiz cu hărți pentru Android. Instalează-l din Google Play ca să accepți provocarea."

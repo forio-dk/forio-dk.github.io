@@ -11,8 +11,8 @@ languages = "Мова"  # new
 
 [hero]
 lead = "Вікторина з географії: знаходьте країни, столиці й річки на карті. А ще прапори."
-facts = "Безкоштовно · 200+ ігор · Шість мов · Працює офлайн"  # new
-badge_alt = "Завантажити з Google Play"  # new
+facts = "Безкоштовно · 200+ ігор · Шість мов · Працює офлайн"
+badge_alt = "Завантажити з Google Play"
 alts = [
     "Гра «Прапори»: оберіть країну прапора з чотирьох варіантів",  # new
     "Гра про країни Європи, кожна забарвлена за номером спроби",  # new
@@ -243,8 +243,8 @@ link = "Політика конфіденційності (англійсько�
 heading = "Знайдіть свою першу країну"  # new
 
 [footer]
-privacy = "Політика конфіденційності (англійською)"  # new
-contact = "Зв’язок"  # new
+privacy = "Політика конфіденційності (англійською)"
+contact = "Зв’язок"
 credits = [
     "Карти: Natural Earth",
     "© учасники OpenStreetMap (ODbL)",
@@ -265,5 +265,5 @@ credits = [
 
 # The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
 [challenge]
-heading = "Друг кинув вам виклик"  # new
-lead = "Atlas Hunt — вікторина з картами для Android. Встановіть її з Google Play, щоб прийняти виклик."  # new
+heading = "Друг кинув вам виклик"
+lead = "Atlas Hunt — вікторина з картами для Android. Встановіть її з Google Play, щоб прийняти виклик."

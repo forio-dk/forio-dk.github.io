@@ -11,8 +11,8 @@ languages = "Язык"  # new
 
 [hero]
 lead = "Викторина по географии: находите страны, столицы и реки на карте. А ещё флаги."
-facts = "Бесплатно · 200+ игр · Шесть языков · Работает офлайн"  # new
-badge_alt = "Скачать из Google Play"  # new
+facts = "Бесплатно · 200+ игр · Шесть языков · Работает офлайн"
+badge_alt = "Скачать из Google Play"
 alts = [
     "Игра «Флаги»: выберите страну флага из четырёх вариантов",  # new
     "Игра о странах Европы, каждая окрашена по номеру попытки",  # new
@@ -243,8 +243,8 @@ link = "Политика конфиденциальности (на англий
 heading = "Найдите свою первую страну"  # new
 
 [footer]
-privacy = "Политика конфиденциальности (на английском)"  # new
-contact = "Связь"  # new
+privacy = "Политика конфиденциальности (на английском)"
+contact = "Связь"
 credits = [
     "Карты: Natural Earth",
     "© участники OpenStreetMap (ODbL)",
@@ -265,5 +265,5 @@ credits = [
 
 # The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
 [challenge]
-heading = "Друг бросил вам вызов"  # new
-lead = "Atlas Hunt — викторина по картам для Android. Установите её из Google Play, чтобы принять вызов."  # new
+heading = "Друг бросил вам вызов"
+lead = "Atlas Hunt — викторина по картам для Android. Установите её из Google Play, чтобы принять вызов."
