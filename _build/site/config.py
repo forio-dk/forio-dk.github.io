@@ -168,6 +168,21 @@ def page_file(app: App, lang: Lang) -> Path:
     return app.site / "index.html" if is_default(lang) else app.site / lang.code / "index.html"
 
 
+def store_url(package: str) -> str:
+    """The app's Google Play page, in the language Play picks."""
+    return f"https://play.google.com/store/apps/details?id={package}"
+
+
 def play_url(app: App, lang: Lang) -> str:
     referrer = f"utm_source%3Dforio-dk.github.io%26utm_medium%3Dwebsite%26utm_campaign%3D{app.slug}-home"
-    return f"https://play.google.com/store/apps/details?id={app.package_in(lang)}&hl={lang.code}&referrer={referrer}"
+    return f"{store_url(app.package_in(lang))}&hl={lang.code}&referrer={referrer}"
+
+
+# Atlas Hunt's challenge page: what a "Challenge a friend" link opens when the app is not installed. The app claims
+# every path starting with /atlashunt/challenge as its App Links, so nothing else goes under it.
+def challenge_url(app: App) -> str:
+    return f"{SITE_URL}/{app.slug}/challenge/"
+
+
+def challenge_file(app: App) -> Path:
+    return app.site / "challenge" / "index.html"

@@ -262,3 +262,8 @@ credits = [
     "Картинки: Викисклад",
     "Флаги: Викисклад, автор и лицензия на карточке, где этого требует лицензия",
 ]
+
+# The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
+[challenge]
+heading = "Друг бросил вам вызов"  # new
+lead = "Atlas Hunt — викторина по картам для Android. Установите её из Google Play, чтобы принять вызов."  # new

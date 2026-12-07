@@ -130,6 +130,9 @@ a { color: var(--link); text-decoration: underline; text-underline-offset: .15em
 a:hover { color: #fff; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 2px; }
 
+/* An element with the hidden attribute stays hidden whatever display a rule gives it (the challenge page's languages) */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute;
   width: 1px;

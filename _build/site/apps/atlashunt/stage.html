@@ -1,0 +1,12 @@
+{% from "macros.html" import img %}
+{# The hero's picture, on the app's pages and the challenge page: three phones fanned out in front of the store
+   graphics' globe. lazy on the challenge page, where a hidden language's phones must not be fetched. #}
+{% macro stage(p, alts, lazy=False) %}
+<div class="stage">
+      <div class="globe" aria-hidden="true"></div>
+      <span class="spark big" aria-hidden="true">✦</span><span class="spark small" aria-hidden="true">✦</span>
+      <div class="shot left">{{ img(p.hero_left, alts[0], "(min-width: 960px) 172px, 30vw", lazy=lazy) }}</div>
+      <div class="shot centre">{{ img(p.hero_centre, alts[1], "(min-width: 960px) 190px, 34vw", lazy=lazy, priority=not lazy) }}</div>
+      <div class="shot right">{{ img(p.hero_right, alts[2], "(min-width: 960px) 172px, 30vw", lazy=lazy) }}</div>
+    </div>
+{%- endmacro %}

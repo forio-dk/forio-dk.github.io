@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "macros.html" import img, badge, closing_sections with context %}
+{% from "apps/atlashunt/stage.html" import stage %}
 {# The two level icons the app has none of: drawn as its leaderboard icons are (a wall gradient in a 100-unit square
    inside a faint white ring), Crossword's on the category boards' wall, History's on the app's amber one. #}
 {% macro level_icon(id, top, bottom) %}
@@ -32,13 +33,7 @@
       {{ badge(lazy=False) }}
       <p class="facts">{{ s.hero.facts }}</p>
     </div>
-    <div class="stage">
-      <div class="globe" aria-hidden="true"></div>
-      <span class="spark big" aria-hidden="true">✦</span><span class="spark small" aria-hidden="true">✦</span>
-      <div class="shot left">{{ img(p.hero_left, s.hero.alts[0], "(min-width: 960px) 172px, 30vw", lazy=False) }}</div>
-      <div class="shot centre">{{ img(p.hero_centre, s.hero.alts[1], "(min-width: 960px) 190px, 34vw", lazy=False, priority=True) }}</div>
-      <div class="shot right">{{ img(p.hero_right, s.hero.alts[2], "(min-width: 960px) 172px, 30vw", lazy=False) }}</div>
-    </div>
+    {{ stage(p, s.hero.alts) }}
   </section>
 
   <section class="how">

@@ -262,3 +262,8 @@ credits = [
     "Зображення: Вікісховище",
     "Прапори: Вікісховище, автор і ліцензія на картці, де цього вимагає ліцензія",
 ]
+
+# The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
+[challenge]
+heading = "Друг кинув вам виклик"  # new
+lead = "Atlas Hunt — вікторина з картами для Android. Встановіть її з Google Play, щоб прийняти виклик."  # new

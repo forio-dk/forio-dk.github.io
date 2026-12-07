@@ -9,7 +9,7 @@ from PIL import Image
 
 from atlashunt import SHOTS, card_source, gallery_shots
 from syllabee import NEEDS_ATTRIBUTION
-from config import APPS, ART_WIDGET, ATLAS_HUNT, LANGS, ROOT, SITE_URL, SYLLABEE, page_file, play_url
+from config import APPS, ART_WIDGET, ATLAS_HUNT, LANGS, ROOT, SITE_URL, SYLLABEE, challenge_file, page_file, play_url
 from tests.test_render import Tags
 
 ASSETS = ART_WIDGET.assets
@@ -75,6 +75,7 @@ class SiteTest(unittest.TestCase):
         cls.pages = {f"{app.slug}/{lang.code}": page_file(app, lang).read_text(encoding="utf-8")
                      for app in APPS for lang in app.langs}
         cls.pages["home"] = HOME.read_text(encoding="utf-8")
+        cls.pages["challenge"] = challenge_file(ATLAS_HUNT).read_text(encoding="utf-8")
         cls.tags = {code: Tags(html) for code, html in cls.pages.items()}
         cls.css = CSS.read_text(encoding="utf-8")
 
@@ -335,6 +336,23 @@ class SiteTest(unittest.TestCase):
     def test_atlas_card_links_page(self):
         self.assertEqual(len(self.tags["home"].find("a", href="/atlashunt/")), 1)
 
+    def test_challenge_page_not_indexed(self):
+        # Every challenge link is this page with another query: search engines should list none of them.
+        self.assertEqual([a["content"] for a in self.tags["challenge"].find("meta", name="robots")], ["noindex"])
+        self.assertNotIn("/challenge", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+
+    def test_challenge_prefix_holds_only_the_page(self):
+        # Atlas Hunt claims every URL whose path starts with /atlashunt/challenge as its App Links: a file there would
+        # open the app instead of the browser.
+        claimed = {path.relative_to(ATLAS_HUNT.site).as_posix() for path in ATLAS_HUNT.site.rglob("*")
+                   if path.is_file() and path.relative_to(ATLAS_HUNT.site).as_posix().startswith("challenge")}
+        self.assertEqual(claimed, {"challenge/index.html"})
+
+    def test_hidden_beats_display_rules(self):
+        # The challenge page hides the languages it doesn't show with the hidden attribute, which any display rule of the
+        # page's would otherwise beat (its language blocks' display: contents).
+        self.assertRegex(self.css, r"(?m)^\[hidden\] \{ display: none !important; \}")
+
     def test_syllabee_card_links_page(self):
         self.assertEqual(len(self.tags["home"].find("a", href="/syllabee/")), 1)
         self.assertNotIn("Coming soon", self.pages["home"])
@@ -352,7 +370,7 @@ class SiteTest(unittest.TestCase):
     def test_each_page_shows_its_own_language(self):
         # The spec's anti-goal: a page in one language showing the app in another.
         for key, tags in self.tags.items():
-            if key == "home":
+            if key in ("home", "challenge"):  # the challenge page holds every language
                 continue
             slug, code = key.split("/")
             urls = requested_urls(tags)

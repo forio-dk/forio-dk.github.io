@@ -4,6 +4,9 @@ under atlashunt/assets/, from the Atlas Hunt repository's store graphics and pre
 Every page shows its own listing's Play screenshots and video. The home-N-<screen>.png shots (taken for this page)
 appear as a gallery on a page only when that page's listing has them, each with its caption from the strings. Earth's
 card lists the countries with regions of their own from the app's area tree and its names in each language.
+
+Also the challenge page, atlashunt/challenge/index.html, which a "Challenge a friend" link opens without the app: every
+language's text and hero phones, the same pictures as the language's page.
 """
 import json
 import re
@@ -12,9 +15,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from assets import Picture
-from config import ATLAS_HUNT, LANGS, Lang
-from output import app_webp, badge, prune
+from config import ATLAS_HUNT, LANGS, Lang, challenge_file
+from output import app_webp, badge, prune, write_text
 from pages import app_icon, language_video, phone_shots, write_page
+from render import render_challenge
 
 ASSETS = ATLAS_HUNT.assets
 # Picture key: the listing's Play screenshot it shows.
@@ -200,9 +204,11 @@ def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
     for key, name in LEVELS.items():
         shared[key] = app_webp(ATLAS_HUNT, default / name, "img/levels", key.removeprefix("level_"), (64, 128))
 
+    challenge: dict[str, dict[str, Picture]] = {}
     for lang in ATLAS_HUNT.langs:
         graphics = ATLAS_HUNT.graphics(repo, lang)
         pictures = shared | phone_shots(ATLAS_HUNT, graphics, lang, HERO | STEPS) | {"badge": badge(lang)}
+        challenge[lang.code] = {key: pictures[key] for key in (*HERO, "badge")}
         gallery = [gallery_shot(screen, path, f"img/{lang.code}/gallery") for screen, path in gallery_shots(graphics)]
         folder = ASSETS / "img" / lang.code / "gallery"
         prune(folder, {folder / f"{shot.screen}-{width}.webp" for shot in gallery
@@ -210,3 +216,4 @@ def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
         write_page(ATLAS_HUNT, lang, graphics, strings[lang.code], pictures, gallery=gallery,
                    cards=card_shots(graphics, lang), regions=regions(repo, lang.code),
                    **language_video(ATLAS_HUNT, ATLAS_HUNT.listing(repo, lang), lang))
+    write_text(challenge_file(ATLAS_HUNT), render_challenge(ATLAS_HUNT, strings, shared, challenge))

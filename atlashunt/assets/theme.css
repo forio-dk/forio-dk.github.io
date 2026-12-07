@@ -91,6 +91,10 @@ body { overflow-x: clip; }
 .shot.centre { top: 0; left: 33%; z-index: 2; width: 34%; }
 .shot.right { top: 12%; left: 67%; width: 30%; transform: rotate(7deg); }
 
+/* The challenge page: a block per language in the hero, of which the script shows one; its text and phones are the
+   hero's grid items, as on the app's pages */
+.hero > [data-lang] { display: contents; }
+
 /* How it plays: the steps are numbered in green */
 .numbered { counter-reset: step; }
 .numbered li { counter-increment: step; }

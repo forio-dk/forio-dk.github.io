@@ -54,6 +54,11 @@ diff <(tr -d '\r' < ../learn_to_read/docs/privacy-policy.md) <(tr -d '\r' < syll
   upload key (Play Console, App integrity) must be added before a release with the challenge links ships.
 - **`sitemap.xml` and `robots.txt`** at the root are generated; the sitemap lists the home page, the six language
   versions of the Art Widget and Atlas Hunt pages and the five of the Syllabee pages.
+- **`/atlashunt/challenge/`** is where Atlas Hunt's "Challenge a friend" links point
+  (`/atlashunt/challenge/?g=europe-capitals&v=130&s=41&o=48&t=192`). The app claims every path starting with
+  `/atlashunt/challenge` as its App Links, so on Android with the app installed the link opens the app and the page is
+  never loaded; never put another file under that prefix (`test_site.py` checks). The page is `noindex` and stays out of
+  the sitemap.
 
 ## Generated pages: the home page and the app pages
 
@@ -89,6 +94,17 @@ All of them are generated; never edit them by hand.
   shot is a background image so that browsers fetch it only when it is opened. The footer's credits are the app's
   `credits` string in each language, line by line (`app/src/main/res/values*/strings.xml`; `tests/test_strings.py`
   checks), without its pointer to the licence text below.
+- **Atlas Hunt's challenge page:** `atlashunt/challenge/index.html`, from `apps/atlashunt/challenge.html` (extending
+  `base.html`, whose blocks it replaces: no hreflang, no language menu) and every language's `[challenge]` strings. Its
+  share preview is one for every link, in English (chat apps don't run scripts): the title, the en-US short
+  description (`hero.lead`) and the en-US `og.jpg`. Every language's hero is in the page, all but English `hidden`; its
+  inline script shows the browser's first language the page has, adds the link's query to the badges' Play URL as
+  `&referrer=` (Play's install referrer, which the app reads once installed) and, on Android, forwards to that URL at
+  once with `location.replace`. It uses the https Play URL, not `market://`, which a WebView without a handler shows as
+  an error page; should an in-app browser block the forwarding, the badge is there to tap. The hero's phones are each
+  language's page's own (the `stage` macro in `apps/atlashunt/stage.html`, shared with `template.html`), lazy so that
+  only the shown language's are fetched. `tests/test_challenge.py` runs the script in Node against the rendered page's
+  elements (skipped without Node).
 - **Atlas Hunt's level cards:** each tile of "A whole atlas to play" opens a card (a popover, no script) with its
   level's detailed text, the blocks of `levels.items[i].card` in the strings. Its screenshot is the first of the
   level's screens in `SHOTS` (`atlashunt.py`) that the language's listing has, a `home-N` shot before a `phone-N`
@@ -100,7 +116,8 @@ All of them are generated; never edit them by hand.
   output, the home page included: links resolve, no third-party requests, hreflang is reciprocal per app, and all
   three `privacy-policy.md` files are untouched (their git blobs are pinned).
 - **Edited by hand:** `_build/site/base.html` and `macros.html` (what every app page shares: head, top bar, footer,
-  the closing sections), `_build/site/apps/<app>/template.html` (each page's own sections),
+  the closing sections), `_build/site/apps/<app>/template.html` (each page's own sections; Atlas Hunt's also
+  `challenge.html` and `stage.html`),
   `_build/site/apps/<app>/strings/<code>.toml` (every language has English's keys; facts come from that language's
   store listing; translations made for a page end in `# new` until the owner reviews them), `_build/site/home.html`
   (the home page, English only; its card texts are the apps' en-US store short descriptions), `assets/site.css`

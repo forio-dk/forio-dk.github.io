@@ -262,3 +262,8 @@ credits = [
     "Billeder: Wikimedia Commons",
     "Flag: Wikimedia Commons, ophavsmand og licens på faktakortet, hvor licensen kræver det",
 ]
+
+# The challenge page, /atlashunt/challenge/: what a "Challenge a friend" link shows without the app.
+[challenge]
+heading = "En ven har udfordret dig"  # new
+lead = "Atlas Hunt er en kortquiz til Android. Installer den fra Google Play for at tage udfordringen op."  # new
