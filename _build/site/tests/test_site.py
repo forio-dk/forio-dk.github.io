@@ -19,7 +19,7 @@ SYLLABEE_THEME = SYLLABEE.assets / "theme.css"
 CSS_FILES = [CSS, ASSETS / "theme.css", ATLAS_THEME, SYLLABEE_THEME]
 POLICY_BLOBS = {
     "artwidget/privacy-policy.md": "f918c89c82a0fb2b8b6995b715848743abb632f1",
-    "atlashunt/privacy-policy.md": "712154b31602b8bcb454efe4576031d4472d8a25",
+    "atlashunt/privacy-policy.md": "ff7984d254cfe70fd66c325268924d02beb5414b",
     "syllabee/privacy-policy.md": "7d844b386b611ccaf15bab42513bc296163e5636",
 }
 HOME = ROOT / "index.html"

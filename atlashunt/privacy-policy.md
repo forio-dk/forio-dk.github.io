@@ -1,6 +1,6 @@
 # Privacy Policy: Atlas Hunt
 
-**Effective date:** 2026-11-07
+**Effective date:** 2026-12-07
 
 **Developer:** forio.dk@gmail.com
 
@@ -42,6 +42,11 @@ https://policies.google.com/technologies/partner-sites.
 
 **Purchases.** The full version is bought through Google Play, which handles the payment under its own privacy
 policy, https://policies.google.com/privacy. The app learns only whether you own it, and remembers that on your phone.
+
+**Challenge links.** Challenge a friend builds a link to the game you played, with your score and time if you choose,
+and hands it to Android's share sheet; it goes only where you send it. If you install the app from a friend's challenge
+link, Google Play passes that link to the app at its first start, and the app reads it once to open the challenge; it
+stays on your phone.
 
 **Children.** The app is for people aged 13 and over and is not directed at children under 13.
 
