@@ -3,7 +3,7 @@
 
 [meta]
 title = "Art Widget: l'opera del giorno"
-description = "Un'opera d'arte celebre nella schermata Home, una diversa ogni giorno. Gratis per Android, con oltre 7.000 opere dai musei di tutto il mondo."  # new
+description = "Un'opera d'arte celebre nella schermata Home, una diversa ogni giorno. Gratis per Android, con oltre 7.200 opere dai musei di tutto il mondo."  # new
 og_image_alt = "Art Widget: un'opera d'arte celebre nella schermata Home, una diversa ogni giorno"  # new
 
 [nav]
@@ -42,7 +42,7 @@ label = "Video di presentazione di Art Widget"  # new
 heading = "Tutto quello che fa"  # new
 
 [[features.items]]
-heading = "Oltre 7.000 opere"  # new
+heading = "Oltre 7.200 opere"  # new
 text = "Ognuna con un titolo in italiano, da musei di tutto il mondo: la National Gallery, il Louvre, gli Uffizi, il Musée d'Orsay, il Prado, il Metropolitan Museum of Art, la Pinacoteca di Brera e centinaia di altri."  # new
 
 [[features.items]]

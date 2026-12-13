@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 190 de jocuri pe hărți, în șase limbi, offline."
+description = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile. Gratuit pentru Android: peste 300 de jocuri pe hărți, în șase limbi, offline."  # new
 og_image_alt = "Atlas Hunt. Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Limba"  # new
 
 [hero]
 lead = "Quiz de geografie: găsește țări, capitale și râuri pe hartă. Și steagurile."
-facts = "Gratuit · 200+ de jocuri · Șase limbi · Funcționează offline"
+facts = "Gratuit · 300+ de jocuri · Șase limbi · Funcționează offline"  # new
 badge_alt = "Descarcă de pe Google Play"
 alts = [
     "Un joc cu steaguri: alege țara steagului dintre patru răspunsuri",  # new
@@ -25,7 +25,7 @@ sub = "Fără nume, fără indicii: doar țări, capitale și râuri pe o hartă
 
 [[how.steps]]
 heading = "Alege un joc, găsește fiecare loc"  # new
-text = "Jocul numește un loc, iar tu îl găsești pe hartă. O atingere greșită arată ce ai atins; după a treia greșeală răspunsul clipește."  # new
+text = "Jocul numește un loc, iar tu îl găsești pe hartă. O atingere greșită arată ce ai atins și, de la a doua greșeală, cât de departe ai fost; după a treia greșeală răspunsul clipește."  # new
 alt = "Jocurile Europei: țări, capitale, râuri, lanțuri muntoase și altele"  # new
 
 [[how.steps]]
@@ -40,7 +40,7 @@ alt = "Rezultatele unui joc: locurile găsite din prima încercare și timpul"  
 
 [levels]
 heading = "Un atlas întreg de jucat"  # new
-sub = "200+ de jocuri pe șapte niveluri, și urmează altele."  # new
+sub = "300+ de jocuri pe șapte niveluri, și urmează altele."  # new
 more = "Mai mult"  # new
 
 [levels.shots]
@@ -51,21 +51,21 @@ space = "Spațiul: planetele pe harta orbitelor lor și regiunile sale, de la Ju
 [[levels.items]]
 key = "earth"
 heading = "Pământul"  # new
-text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, deșerturi și peninsule din fiecare parte a lumii, plus regiunile din 40+ de țări."  # new
+text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, peninsule, deșerturi, cascade, vânturi și vulcani din fiecare parte a lumii, plus regiunile din 50+ de țări."  # new
 
 [[levels.items.card]]
-p = "Harta lumii și fiecare parte a lumii: Europa, Asia, Africa, America de Nord, America Centrală, America de Sud, plus Australia și Oceania. Fiecare parte are un joc pentru fiecare fel de loc pe care îl are, iar harta lumii are mările și insulele ei."  # new
+p = "Harta lumii și fiecare parte a lumii: Europa, Asia, Africa, America de Nord, America Centrală, America de Sud, plus Australia și Oceania. Fiecare parte are un joc pentru fiecare fel de loc pe care îl are, iar harta lumii are mările și insulele ei, curenții și gropile oceanice."  # new
 
 [[levels.items.card]]
 h = "Feluri de locuri"  # new
-chips = ["Țări", "Capitale", "Râuri", "Lanțuri muntoase", "Lacuri", "Mări, golfuri și strâmtori", "Insule", "Peninsule", "Deșerturi"]  # new
+chips = ["Țări", "Capitale", "Râuri", "Lanțuri muntoase", "Lacuri", "Mări, golfuri și strâmtori", "Insule", "Peninsule", "Deșerturi", "Cascade", "Vânturi", "Vulcani"]  # new
 
 [[levels.items.card]]
 p = "Găsește statele, provinciile, regiunile sau comitatele din fiecare:"  # new
 regions = { one = "Regiunile din {count} țară", few = "Regiunile din {count} țări", many = "Regiunile din {count} de țări", other = "Regiunile din {count} de țări" }  # new
 
 [[levels.items.card]]
-p = "Germania are și orașele, râurile și lanțurile ei muntoase, iar marile orașe ale SUA, Ucrainei, Rusiei, Franței, Regatului Unit, Australiei, Pakistanului și Indiei, ca și siturile UNESCO din SUA, sunt puncte de găsit."  # new
+p = "Marile orașe din 20+ de țări și siturile UNESCO din 50+ de țări sunt puncte de găsit. Germania are și orașele, râurile, lanțurile muntoase și lacurile ei, iar Finlanda lacurile ei. New Yorkul și Copenhaga au fiecare harta lor de oraș, cu cartierele și obiectivele lor."  # new
 
 [[levels.items]]
 key = "space"
@@ -181,6 +181,10 @@ jupiter = "Sateliții lui Jupiter"  # new
 moon = "Mările Lunii"  # new
 view-answers = "Toate steagurile într-o listă"  # new
 dark = "Tema întunecată"  # new
+new-york = "Burgurile New Yorkului"  # new
+winds = "Vânturile Africii"  # new
+currents = "Curenții oceanici ai lumii"  # new
+volcanoes = "Vulcanii Asiei"  # new
 
 [video]
 heading = "Vezi-l în mai puțin de un minut"  # new
@@ -189,6 +193,18 @@ label = "Videoclipul de prezentare Atlas Hunt"  # new
 
 [features]
 heading = "Tot restul"  # new
+
+[[features.items]]
+heading = "Provocarea zilei"  # new
+text = "Zece locuri pe zi, aceleași pentru toți, cu puncte pentru viteză, zile la rând și un clasament."  # new
+
+[[features.items]]
+heading = "Provoacă un prieten"  # new
+text = "După un joc sau un rebus, trimite un link, cu sau fără scorul tău, și vezi cine câștigă."  # new
+
+[[features.items]]
+heading = "Căutare"  # new
+text = "Căutarea găsește orice loc și ți-l arată pe harta lui."  # new
 
 [[features.items]]
 heading = "Funcționează offline"  # new
@@ -251,6 +267,7 @@ credits = [
     "Bundesamt für Naturschutz (BfN) 2022, modificat",
     "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), modificat",
     "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), modificat",
+    "Bydele, Københavns Kommune (CC BY), modificat",
     "Luna: NASA (LRO, LOLA), nomenclatorul IAU/USGS",
     "Cerul nopții: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
     "Granițe istorice: OpenHistoricalMap (CC0)",

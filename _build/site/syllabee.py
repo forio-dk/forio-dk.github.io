@@ -35,9 +35,11 @@ NEEDS_ATTRIBUTION = frozenset({"ic_word_pigeon", "ic_word_pepper"})
 HERO = {"hero": "phone-1-themes.png"}
 GAMES = {"game_syllables": "phone-2-syllables.png", "game_pick": "phone-8-pick.png", "game_memo": "phone-3-memo.png",
          "game_build": "phone-4-build.png", "game_colouring": "phone-5-colouring-letters.png"}
+# Sentences has no phone screenshot in the listings, only the 10-inch tablet's, which its panel shows whole.
+TABLET_GAMES = {"game_sentences": "tablet-7-sentences.png"}
 COLOURING_SHOT = {"colouring": "phone-6-colouring-shapes.png"}
 STORE_FILES = ("listing.md", "icon-512.png", "feature-graphic.png", "video.mp4", *HERO.values(), *GAMES.values(),
-               *COLOURING_SHOT.values())
+               *TABLET_GAMES.values(), *COLOURING_SHOT.values())
 TOOLS = Path("tools") / "store_assets.py"
 COLOURS = Path("app") / "src" / "main" / "res" / "values" / "colors.xml"  # the theme colours store_assets reads
 ART = "img/art"
@@ -138,7 +140,8 @@ def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
         graphics = SYLLABEE.graphics(repo, lang)
         pictures = {"icon": icon, "forio": logo, "badge": badge(lang),
                     "hero": app_webp(SYLLABEE, graphics / HERO["hero"], f"img/{lang.code}", "hero", (240, 480)),
-                    **phone_shots(SYLLABEE, graphics, lang, GAMES | COLOURING_SHOT)}
+                    **phone_shots(SYLLABEE, graphics, lang, GAMES | COLOURING_SHOT),
+                    **phone_shots(SYLLABEE, graphics, lang, TABLET_GAMES, (320, 640))}
         write_page(SYLLABEE, lang, graphics, strings[lang.code], pictures, syllables=tools.WORDS[lang.code][2],
                    cards=[urls[name] for name in tools.CARDS[lang.code]], themes=themes, colouring=colouring,
                    **language_video(SYLLABEE, SYLLABEE.listing(repo, lang), lang))

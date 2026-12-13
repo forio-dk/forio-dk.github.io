@@ -2,7 +2,7 @@
 
 [meta]
 title = "Art Widget: Artwork of the Day"
-description = "A famous work of art on your home screen, a different one every day. Free for Android, with 9,000+ works from the world's museums."
+description = "A famous work of art on your home screen, a different one every day. Free for Android, with 9,500+ works from the world's museums."
 og_image_alt = "Art Widget: a famous work of art on your home screen, a different one every day"
 
 [nav]
@@ -41,7 +41,7 @@ label = "Art Widget preview video"
 heading = "Everything it does"
 
 [[features.items]]
-heading = "9,000+ works"
+heading = "9,500+ works"
 text = "Each with an English Wikipedia article, from the Louvre, the Hermitage, the National Gallery, the Metropolitan Museum of Art, the Prado, the Uffizi and hundreds more museums."
 
 [[features.items]]

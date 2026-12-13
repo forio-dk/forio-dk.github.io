@@ -15,10 +15,11 @@ def app_icon(app: App, graphics: Path) -> Picture:
     return app_webp(app, graphics / "icon-512.png", "img", "icon", (64, 128))
 
 
-def phone_shots(app: App, graphics: Path, lang: Lang, shots: dict[str, str]) -> dict[str, Picture]:
-    """The listing's phone screenshots by picture key (file name: shots[key]), as WebP sets 200 and 400 px wide in
-    <app>/assets/img/<code>/."""
-    return {key: app_webp(app, graphics / name, f"img/{lang.code}", key.replace("_", "-"), (200, 400))
+def phone_shots(app: App, graphics: Path, lang: Lang, shots: dict[str, str],
+                widths: tuple[int, ...] = (200, 400)) -> dict[str, Picture]:
+    """The listing's screenshots by picture key (file name: shots[key]), as WebP sets of the given widths (a phone's
+    200 and 400 px) in <app>/assets/img/<code>/."""
+    return {key: app_webp(app, graphics / name, f"img/{lang.code}", key.replace("_", "-"), widths)
             for key, name in shots.items()}
 
 

@@ -3,7 +3,7 @@
 
 [meta]
 title = "Art Widget: opera zilei"
-description = "O operă de artă celebră pe ecranul de pornire, alta în fiecare zi. Gratuit pentru Android, cu peste 1000 de opere din muzeele lumii."  # new
+description = "O operă de artă celebră pe ecranul de pornire, alta în fiecare zi. Gratuit pentru Android, cu peste 1100 de opere din muzeele lumii."  # new
 og_image_alt = "Art Widget: o operă de artă celebră pe ecranul de pornire, alta în fiecare zi"  # new
 
 [nav]
@@ -42,7 +42,7 @@ label = "Videoclipul de prezentare Art Widget"  # new
 heading = "Tot ce face"  # new
 
 [[features.items]]
-heading = "Peste 1000 de opere"  # new
+heading = "Peste 1100 de opere"  # new
 text = "Fiecare cu titlu în limba română, din muzee din întreaga lume: Metropolitan Museum of Art, Luvru, Musée d'Orsay, Prado, National Gallery, Muzeul Național de Artă al României, Uffizi și multe altele."  # new
 
 [[features.items]]

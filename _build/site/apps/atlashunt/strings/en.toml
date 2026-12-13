@@ -2,7 +2,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 200+ map games in six languages, offline."
+description = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too. Free for Android: 300+ map games in six languages, offline."
 og_image_alt = "Atlas Hunt. Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
 
 [nav]
@@ -10,7 +10,7 @@ languages = "Language"
 
 [hero]
 lead = "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too."
-facts = "Free · 200+ games · Six languages · Works offline"
+facts = "Free · 300+ games · Six languages · Works offline"
 badge_alt = "Get it on Google Play"
 alts = [
     "A Flags game: pick the country of a flag from four answers",
@@ -24,7 +24,7 @@ sub = "No labels, no hints: only the countries, capitals and rivers on a map."
 
 [[how.steps]]
 heading = "Pick a game, find each place"
-text = "The game names a place; you find it on the map. A wrong tap shows what you touched; after the third miss the answer blinks."
+text = "The game names a place; you find it on the map. A wrong tap shows what you touched and, from the second miss, how far off it was; after the third miss the answer blinks."
 alt = "The games of Europe: its countries, capitals, rivers, mountain ranges and more"
 
 [[how.steps]]
@@ -39,7 +39,7 @@ alt = "The results of a game: the places found on the first try, and the time"
 
 [levels]
 heading = "A whole atlas to play"
-sub = "200+ games on seven levels, more on the way."
+sub = "300+ games on seven levels, more on the way."
 more = "More"
 
 [levels.shots]
@@ -50,21 +50,21 @@ space = "The Space level: the planets on the map of their orbits, and its region
 [[levels.items]]
 key = "earth"
 heading = "Earth"
-text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, deserts and peninsulas of every part of the world, and the regions of 40+ countries."
+text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, peninsulas, deserts, waterfalls, winds and volcanoes of every part of the world, and the regions of 50+ countries."
 
 [[levels.items.card]]
-p = "The world map and each part of the world: Europe, Asia, Africa, North America, Central America, South America, and Australia and Oceania. Every part has a game for each kind of place it has, and the world map has its own seas and islands."
+p = "The world map and each part of the world: Europe, Asia, Africa, North America, Central America, South America, and Australia and Oceania. Every part has a game for each kind of place it has, and the world map has its own seas, islands, ocean currents and trenches."
 
 [[levels.items.card]]
 h = "Kinds of places"
-chips = ["Countries", "Capitals", "Rivers", "Mountain ranges", "Lakes", "Seas, gulfs and straits", "Islands", "Peninsulas", "Deserts"]
+chips = ["Countries", "Capitals", "Rivers", "Mountain ranges", "Lakes", "Seas, gulfs and straits", "Islands", "Peninsulas", "Deserts", "Waterfalls", "Winds", "Volcanoes"]
 
 [[levels.items.card]]
 p = "Find the states, provinces, regions or counties inside each of them:"
 regions = { one = "Regions of {count} country", few = "Regions of {count} countries", many = "Regions of {count} countries", other = "Regions of {count} countries" }
 
 [[levels.items.card]]
-p = "Germany has its cities, rivers and mountain ranges too; the biggest cities of the United States, Ukraine, Russia, France, the United Kingdom, Australia, Pakistan and India are dots to find, and so are the USA's World Heritage Sites."
+p = "The biggest cities of 20+ countries and the World Heritage Sites of 50+ countries are dots to find. Germany has its cities, rivers, mountain ranges and lakes too, and Finland its lakes. New York City and Copenhagen have city maps of their own, with their districts and landmarks."
 
 [[levels.items]]
 key = "space"
@@ -181,6 +181,10 @@ jupiter = "Moons of Jupiter"
 moon = "Seas of the Moon"
 view-answers = "Every flag in a list"
 dark = "The dark theme"
+new-york = "New York City's boroughs"
+winds = "Winds of Africa"
+currents = "Ocean currents of the world"
+volcanoes = "Volcanoes of Asia"
 
 [video]
 heading = "See it in under a minute"
@@ -189,6 +193,18 @@ label = "Atlas Hunt preview video"
 
 [features]
 heading = "Everything else"
+
+[[features.items]]
+heading = "Daily challenge"
+text = "Ten places a day, the same for everyone, with points for speed, days in a row and a leaderboard."
+
+[[features.items]]
+heading = "Challenge a friend"
+text = "After a game or a crossword, share a link, with or without your score, and see who wins."
+
+[[features.items]]
+heading = "Search"
+text = "Search finds any place and shows it on its map."
 
 [[features.items]]
 heading = "Works offline"
@@ -251,6 +267,7 @@ credits = [
     "Bundesamt für Naturschutz (BfN) 2022, modified",
     "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), modified",
     "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), modified",
+    "Bydele, Københavns Kommune (CC BY), modified",
     "The Moon: NASA (LRO, LOLA), IAU/USGS gazetteer",
     "The night sky: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
     "Historical borders: OpenHistoricalMap (CC0)",

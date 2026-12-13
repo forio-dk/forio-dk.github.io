@@ -158,7 +158,7 @@ class RenderTest(unittest.TestCase):
 DESCRIPTIONS = (
     "A famous work of art on your home screen, a different one every day.",
     "Geography quiz: find countries, capitals and rivers on a map. Flags quiz too.",
-    "Learn to read by syllables: five gentle games with pictures and a friendly voice",
+    "Learn to read by syllables: six gentle games with pictures and a friendly voice",
     "Also Stavebi, ",
 )
 
@@ -242,7 +242,8 @@ class HomeTest(unittest.TestCase):
 
 
 SCREENS = ("explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
-           "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark")
+           "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark", "new-york", "winds", "currents",
+           "volcanoes")
 ATLAS_KEYS = ("icon", "forio", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
               "level_space", "level_flags", "level_currencies", "level_shapes")
 
@@ -261,7 +262,7 @@ ATLAS_CARDS = {level: None for level in SHOTS} | {
                       "/atlashunt/assets/img/en/levels/earth-400.webp")}
 
 
-def render_atlas(lang=EN, strings=None, gallery_size=14, regions=REGIONS) -> str:
+def render_atlas(lang=EN, strings=None, gallery_size=18, regions=REGIONS) -> str:
     pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
     pictures["badge"] = Picture(f"/assets/badges/{lang.code}.png", "", 646, 250)
     folder = "/atlashunt/assets/img/en/gallery"
@@ -323,7 +324,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertNotIn('class="gallery"', html)
 
     def test_gallery_count(self):
-        self.assertIn("14 more screens from the app.", self.html)
+        self.assertIn("18 more screens from the app.", self.html)
         self.assertIn("2 more screens from the app.", render_atlas(gallery_size=2))
         self.assertIn("1 more screen from the app.", render_atlas(gallery_size=1))
 
@@ -467,7 +468,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertEqual([a.get("loading") for a in sides], [None, None])
 
     def test_facts(self):
-        self.assertIn("Free · 200+ games · Six languages · Works offline", self.html)
+        self.assertIn("Free · 300+ games · Six languages · Works offline", self.html)
         self.assertNotIn("139", self.html)
 
     def test_no_javascript(self):
@@ -513,6 +514,8 @@ def art(name: str) -> str:
 def render_syllabee(code: str = "en", strings: dict | None = None,
                     syllables: tuple[str, ...] = ("BA", "NA", "NA")) -> str:
     pictures = {key: fake(f"/syllabee/assets/img/{code}/{key.replace('_', '-')}-200.webp") for key in SYLLABEE_KEYS}
+    pictures["game_sentences"] = Picture(f"/syllabee/assets/img/{code}/game-sentences-320.webp",
+                                         f"/syllabee/assets/img/{code}/game-sentences-320.webp 320w", 320, 180)
     pictures["icon"] = fake("/syllabee/assets/img/icon-64.webp")
     pictures["forio"] = fake("/assets/img/apps/forio-64.webp")
     pictures["badge"] = Picture(f"/assets/badges/{code}.png", "", 646, 250)
@@ -577,9 +580,22 @@ class SyllabeeRenderTest(unittest.TestCase):
 
     def test_sections(self):
         self.assertEqual(Headings(self.html).h2,
-                         ["Five gentle games", "Fourteen themes of ten words", "See it played", "Everything else",
+                         ["Six gentle games", "Fourteen themes of ten words", "See it played", "Everything else",
                           "Free, with a full version", "No sign-up. No data about your child.",
                           "Read the first word together"])
+
+    def test_games(self):
+        games = self.html.split('<ul class="game-list">', 1)[1].split("</ul>", 1)[0]
+        self.assertEqual(re.findall(r"<h3>([^<]*)", games),
+                         ["Syllables", "Sentences", "Pick the Picture", "Memory", "Build a Word", "Coloring"])
+        # Sentences has only a tablet's screenshot: its panel holds the landscape tablet, the others a phone.
+        self.assertEqual(re.findall(r'<div class="panel (?:wide )?(\w+)"><div class="(phone|tablet)">', games),
+                         [("syllables", "phone"), ("sentences", "tablet"), ("pick", "phone"), ("memo", "phone"),
+                          ("build", "phone"), ("colouring", "phone")])
+        self.assertIn('<div class="panel wide sentences">', games)
+        tablet = [a for a in self.tags.find("img") if a["src"].endswith("game-sentences-320.webp")]
+        self.assertEqual([(a["width"], a["height"], a["sizes"]) for a in tablet],
+                         [("320", "180", "(min-width: 640px) 300px, 90vw")])
 
     def test_hero_word(self):
         for syllables in (("BA", "NAN"), ("КО", "РО", "ВА")):

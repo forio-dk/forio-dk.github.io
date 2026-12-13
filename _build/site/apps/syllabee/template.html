@@ -30,8 +30,14 @@
     <p class="sub">{{ s.games.sub }}</p>
     <ul class="game-list">
     {% for item in s.games["items"] %}
+    {% set shot = p["game_" ~ item.key] %}
       <li>
-        <div class="panel {{ item.key }}"><div class="phone">{{ img(p["game_" ~ item.key], item.alt, "200px") }}</div></div>
+      {% if shot.width > shot.height %}
+        {# A tablet's screenshot, landscape: the whole tablet, centred on the panel. #}
+        <div class="panel wide {{ item.key }}"><div class="tablet">{{ img(shot, item.alt, "(min-width: 640px) 300px, 90vw") }}</div></div>
+      {% else %}
+        <div class="panel {{ item.key }}"><div class="phone">{{ img(shot, item.alt, "200px") }}</div></div>
+      {% endif %}
         <h3>{{ item.heading }}</h3>
         <p>{{ item.text }}</p>
       </li>

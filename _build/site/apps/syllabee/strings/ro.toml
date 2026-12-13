@@ -3,27 +3,33 @@
 
 [meta]
 title = "Silabina: Citim pe silabe"
-description = "Învață să citești pe silabe: cinci jocuri liniștite cu imagini și voce blândă. Gratuit pentru Android, fără înscriere."  # new
+description = "Învață să citești pe silabe: șase jocuri liniștite cu imagini și voce blândă. Gratuit pentru Android, fără înscriere."  # new
 og_image_alt = "Silabina: citim pe silabe, VA-CĂ, cu imagini cu o vacă, un trandafir, o pară și o rachetă"  # new
 
 [nav]
 languages = "Limba"  # new
 
 [hero]
-lead = "Învață să citești pe silabe: cinci jocuri liniștite cu imagini și voce blândă"
-facts = "Gratuit · Cinci jocuri · 14 teme · Fără înscriere"  # new
+lead = "Învață să citești pe silabe: șase jocuri liniștite cu imagini și voce blândă"
+facts = "Gratuit · Șase jocuri · 14 teme · Fără înscriere"  # new
 badge_alt = "Descarcă de pe Google Play"  # new
 shot_alt = "Temele: Animale, Flori, Fructe, Legume, Transport și Gâze"  # new
 
 [games]
-heading = "Cinci jocuri liniștite"  # new
-sub = "Cinci jocuri se joacă cu aceleași cuvinte."
+heading = "Șase jocuri liniștite"  # new
+sub = "Șase jocuri se joacă cu aceleași cuvinte."
 
 [[games.items]]
 key = "syllables"
 heading = "Silabe"
 text = "Un cuvânt este împărțit în silabe sub imaginea lui. Copilul îl citește bucată cu bucată și atinge o silabă ca să o audă. Dacă imaginea e estompată în Setări, copilul o atinge ca să verifice."  # new
 alt = "Silabe: VA-CĂ sub imaginea unei vaci"  # new
+
+[[games.items]]
+key = "sentences"
+heading = "Propoziții"
+text = "O propoziție scurtă, cu fiecare cuvânt despărțit în silabe, sub o imagine care arată ce spune. Copilul o citește silabă cu silabă și atinge o silabă ca să o audă; difuzorul citește silabele pe rând, luminând-o pe fiecare, apoi toată propoziția."
+alt = "Propoziții: UN CA-MI-ON DU-CE NI-SIP lângă imaginea unui camion încărcat cu nisip"  # new
 
 [[games.items]]
 key = "pick"
@@ -116,7 +122,7 @@ text = "Un cuvânt terminat primește artificii și o melodie mică, nu un scor.
 
 [[features.items]]
 heading = "Desenate pentru aplicație"  # new
-text = "Toate imaginile sunt desenate pentru aplicație: 14 teme cu câte zece cuvinte și 32 de steaguri."  # new
+text = "Toate imaginile sunt desenate pentru aplicație: 14 teme cu câte zece cuvinte, câte o imagine pentru fiecare dintre cele 140 de propoziții și 32 de steaguri."  # new
 
 [[features.items]]
 heading = "O voce blândă"  # new
@@ -141,7 +147,7 @@ heading = "Gratuit, cu o versiune completă"  # new
 name = "Gratuit"  # new
 note = "Fără înscriere"  # new
 items = [
-    "Toate cele cinci jocuri",  # new
+    "Toate cele șase jocuri",  # new
     "Animale, Flori, Fructe, Legume, Transport, Gâze, Jucării și Haine",  # new
     "Litere, Cifre, Matematică și zece forme de colorat",  # new
     "Un banner pentru copii, fără reclame personalizate",

@@ -3,7 +3,7 @@
 
 [meta]
 title = "Art Widget: Dagens kunstværk"
-description = "Et berømt kunstværk på din hjemmeskærm, et andet hver dag. Gratis til Android, med over 1.000 værker fra verdens museer."  # new
+description = "Et berømt kunstværk på din hjemmeskærm, et andet hver dag. Gratis til Android, med over 1.300 værker fra verdens museer."  # new
 og_image_alt = "Art Widget: et berømt kunstværk på din hjemmeskærm, et andet hver dag"  # new
 
 [nav]
@@ -42,7 +42,7 @@ label = "Art Widgets præsentationsvideo"  # new
 heading = "Alt, den kan"  # new
 
 [[features.items]]
-heading = "Over 1.000 værker"  # new
+heading = "Over 1.300 værker"  # new
 text = "Hvert med en dansk titel, fra museer i hele verden: Statens Museum for Kunst, Louvre, National Gallery, Metropolitan Museum of Art, Prado, Uffizi og mange flere."  # new
 
 [[features.items]]

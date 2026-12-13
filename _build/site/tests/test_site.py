@@ -393,12 +393,12 @@ class SiteTest(unittest.TestCase):
         # The strip's thumbnails at 160 and 320; each popover's shot at 540 and 1080, as tall as the screen allows.
         tags = self.tags["atlashunt/en"]
         shots = [a for a in tags.find("img") if "/gallery/" in a["src"]]
-        self.assertEqual(len(shots), 14)
+        self.assertEqual(len(shots), 18)
         for shot in shots:
             widths = [int(entry.split()[1].rstrip("w")) for entry in shot["srcset"].split(",")]
             self.assertEqual(widths, [160, 320])
         large = [url for url in requested_urls(tags) if "/gallery/" in url and url.endswith(("-540.webp", "-1080.webp"))]
-        self.assertEqual(len(set(large)), 28)
+        self.assertEqual(len(set(large)), 36)
 
     def test_favicon(self):
         with Image.open(ROOT / "favicon.ico") as icon:

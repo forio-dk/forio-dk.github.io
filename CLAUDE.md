@@ -78,17 +78,18 @@ All of them are generated; never edit them by hand.
   its store listings and graphics are); `artwidget.py`, `atlashunt.py` and `syllabee.py` build their pages; `build.py`
   runs them, then the home page, sitemap and robots.txt.
 - **Syllabee's pages:** five Play apps, one per language (Syllabee, Stavebi, Silabina, Слогарик, Складарик), each page
-  with its own app's name, Play link, store screenshots (`phone-1` … `phone-6` and `phone-8`), video and feature
-  graphic. The pictures are the app's own drawings, converted from its VectorDrawables to SVG in
-  `syllabee/assets/img/art/` by `../learn_to_read/tools/vd2svg.py` through `tools/store_assets.py`, which also gives the
-  hero's split word and cards (the feature graphic's `WORDS` and `CARDS`) and the theme colours. Each theme's drawing is
-  one that every language's pack uses in that theme (`tests/test_syllabee.py` checks), and never the pigeon or the
+  with its own app's name, Play link, store screenshots (`phone-1` … `phone-6` and `phone-8`, and for Sentences, which
+  has no phone shot, `tablet-7-sentences` in a tablet frame), video and feature graphic. The pictures are the app's own
+  drawings, converted from its VectorDrawables to SVG in `syllabee/assets/img/art/` by
+  `../learn_to_read/tools/vd2svg.py` through `tools/store_assets.py`, which also gives the hero's split word and cards
+  (the feature graphic's `WORDS` and `CARDS`) and the theme colours. Each theme's drawing is one that every language's
+  pack uses in that theme (`tests/test_syllabee.py` checks), and never the pigeon or the
   pepper, whose licences ask for an attribution. Before writing anything, the build stops on a store file, drawing or
   theme colour that is missing, or on `store_assets.py` failing to load or lacking a language.
 - **Atlas Hunt's pictures:** each language's page shows its own listing's Play screenshots (`phone-2/3/4/5/6/8`),
   `feature-graphic.png` (the share image) and `video.mp4`; the level tiles use the en-US `leaderboard-*-512.png` icons
   (they have no text). The `home-N-<screen>.png` shots appear as the "A closer look" gallery on a page only when that
-  page's listing has them (every listing does, the same 14 screens), in N order. The build stops on a `home-*.png` not named that way
+  page's listing has them (every listing does, the same 18 screens), in N order. The build stops on a `home-*.png` not named that way
   (`<screen>` in lowercase letters, digits and hyphens), on two shots of the same screen, and on a screen without a
   caption in that language's `gallery.captions`; it deletes the images of shots no longer in the listing. Counted
   strings such as `gallery.sub` have a form per plural category (`plural.py`). Each shot opens enlarged in a popover (`popovertarget`, no script); the enlarged

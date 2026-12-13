@@ -2,27 +2,33 @@
 
 [meta]
 title = "Syllabee: Read by Syllables"
-description = "Learn to read by syllables: five gentle games with pictures and a friendly voice. Free for Android, no sign-up."
+description = "Learn to read by syllables: six gentle games with pictures and a friendly voice. Free for Android, no sign-up."
 og_image_alt = "Syllabee: reading by syllables, BA-NA-NA, with pictures of a banana, a daisy, an apple and a rocket"
 
 [nav]
 languages = "Language"
 
 [hero]
-lead = "Learn to read by syllables: five gentle games with pictures and a friendly voice"
-facts = "Free · Five games · 14 themes · No sign-up"
+lead = "Learn to read by syllables: six gentle games with pictures and a friendly voice"
+facts = "Free · Six games · 14 themes · No sign-up"
 badge_alt = "Get it on Google Play"
 shot_alt = "The themes: Animals, Flowers, Fruits, Vegetables, Vehicles and Bugs"
 
 [games]
-heading = "Five gentle games"
-sub = "Five games play over the same words."
+heading = "Six gentle games"
+sub = "Six games play over the same words."
 
 [[games.items]]
 key = "syllables"
 heading = "Syllables"
 text = "A word is split into syllables under its picture. The child reads it piece by piece and taps a syllable to hear it. Blur the picture in Settings, and the child taps it to check."
 alt = "Syllables: KIT-TY under a picture of a kitten"
+
+[[games.items]]
+key = "sentences"
+heading = "Sentences"
+text = "A short sentence, every word split into syllables, under a picture of what it says. The child reads it syllable by syllable and taps a syllable to hear it; the speaker reads the syllables in turn, lighting each one, then the whole sentence."
+alt = "Sentences: THE TRUCK CAR-RIES SAND beside a picture of a truck loaded with sand"
 
 [[games.items]]
 key = "pick"
@@ -115,7 +121,7 @@ text = "A finished word earns fireworks and a little tune, not a score."
 
 [[features.items]]
 heading = "Drawn for the app"
-text = "Every picture is drawn for the app: 14 themes of ten words, and 32 flags."
+text = "Every picture is drawn for the app: 14 themes of ten words, a picture for each of their 140 sentences, and 32 flags."
 
 [[features.items]]
 heading = "A friendly voice"
@@ -140,7 +146,7 @@ heading = "Free, with a full version"
 name = "Free"
 note = "No sign-up"
 items = [
-    "All five games",
+    "All six games",
     "Animals, Flowers, Fruits, Vegetables, Vehicles, Bugs, Toys and Clothes",
     "Letters, Numbers, Math and ten shapes to color",
     "A banner made for children, without personalized ads",

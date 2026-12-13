@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere. Gratis per Android: oltre 190 giochi sulle mappe in sei lingue, offline."
+description = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere. Gratis per Android: oltre 300 giochi sulle mappe in sei lingue, offline."  # new
 og_image_alt = "Atlas Hunt. Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Lingua"  # new
 
 [hero]
 lead = "Quiz di geografia: trova paesi, capitali e fiumi sulla mappa. E le bandiere."
-facts = "Gratis · 200+ giochi · Sei lingue · Funziona offline"
+facts = "Gratis · 300+ giochi · Sei lingue · Funziona offline"  # new
 badge_alt = "Disponibile su Google Play"
 alts = [
     "Un gioco di bandiere: scegli il paese della bandiera fra quattro risposte",  # new
@@ -25,7 +25,7 @@ sub = "Niente nomi, niente indizi: solo paesi, capitali e fiumi su una mappa."
 
 [[how.steps]]
 heading = "Scegli un gioco, trova ogni luogo"  # new
-text = "Il gioco nomina un luogo e tu lo trovi sulla mappa. Un tocco sbagliato mostra che cosa hai toccato; dopo il terzo errore la risposta lampeggia."  # new
+text = "Il gioco nomina un luogo e tu lo trovi sulla mappa. Un tocco sbagliato mostra che cosa hai toccato e, dal secondo errore, quanto eri lontano; dopo il terzo errore la risposta lampeggia."  # new
 alt = "I giochi dell'Europa: paesi, capitali, fiumi, catene montuose e altro"  # new
 
 [[how.steps]]
@@ -40,7 +40,7 @@ alt = "I risultati di una partita: i luoghi trovati al primo tentativo e il temp
 
 [levels]
 heading = "Un atlante intero da giocare"  # new
-sub = "200+ giochi su sette livelli, e altri in arrivo."  # new
+sub = "300+ giochi su sette livelli, e altri in arrivo."  # new
 more = "Altro"  # new
 
 [levels.shots]
@@ -51,21 +51,21 @@ space = "Lo Spazio: i pianeti sulla mappa delle loro orbite e le sue regioni, da
 [[levels.items]]
 key = "earth"
 heading = "Terra"  # new
-text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, deserti e penisole di ogni parte del mondo, e le regioni di 40+ paesi."  # new
+text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, penisole, deserti, cascate, venti e vulcani di ogni parte del mondo, e le regioni di 50+ paesi."  # new
 
 [[levels.items.card]]
-p = "La mappa del mondo e ogni parte del mondo: Europa, Asia, Africa, America settentrionale, America centrale, America meridionale, e Australia e Oceania. Ogni parte ha un gioco per ogni tipo di luogo che ha, e la mappa del mondo ha i suoi mari e le sue isole."  # new
+p = "La mappa del mondo e ogni parte del mondo: Europa, Asia, Africa, America settentrionale, America centrale, America meridionale, e Australia e Oceania. Ogni parte ha un gioco per ogni tipo di luogo che ha, e la mappa del mondo ha i suoi mari e le sue isole, le correnti e le fosse oceaniche."  # new
 
 [[levels.items.card]]
 h = "Tipi di luoghi"  # new
-chips = ["Paesi", "Capitali", "Fiumi", "Catene montuose", "Laghi", "Mari, golfi e stretti", "Isole", "Penisole", "Deserti"]  # new
+chips = ["Paesi", "Capitali", "Fiumi", "Catene montuose", "Laghi", "Mari, golfi e stretti", "Isole", "Penisole", "Deserti", "Cascate", "Venti", "Vulcani"]  # new
 
 [[levels.items.card]]
 p = "Trova gli stati, le province, le regioni o le contee di ciascuno:"  # new
 regions = { one = "Le regioni di {count} paese", few = "Le regioni di {count} paesi", many = "Le regioni di {count} paesi", other = "Le regioni di {count} paesi" }  # new
 
 [[levels.items.card]]
-p = "La Germania ha anche le sue città, i suoi fiumi e le sue catene montuose; le maggiori città di Stati Uniti, Ucraina, Russia, Francia, Regno Unito, Australia, Pakistan e India sono punti da trovare, e così i siti UNESCO degli Stati Uniti."  # new
+p = "Le maggiori città di 20+ paesi e i siti UNESCO di 50+ paesi sono punti da trovare. La Germania ha anche le sue città, i suoi fiumi, le sue catene montuose e i suoi laghi, e la Finlandia i suoi laghi. New York e Copenaghen hanno ciascuna la propria mappa della città, con i suoi distretti e monumenti."  # new
 
 [[levels.items]]
 key = "space"
@@ -181,6 +181,10 @@ jupiter = "Le lune di Giove"  # new
 moon = "I mari della Luna"  # new
 view-answers = "Tutte le bandiere in un elenco"  # new
 dark = "Il tema scuro"  # new
+new-york = "I distretti di New York"  # new
+winds = "Venti dell'Africa"  # new
+currents = "Correnti oceaniche del mondo"  # new
+volcanoes = "Vulcani dell'Asia"  # new
 
 [video]
 heading = "Guardalo in meno di un minuto"  # new
@@ -189,6 +193,18 @@ label = "Video di presentazione di Atlas Hunt"  # new
 
 [features]
 heading = "Tutto il resto"  # new
+
+[[features.items]]
+heading = "Sfida del giorno"  # new
+text = "Dieci luoghi al giorno, uguali per tutti, con punti per velocità, giorni di fila e una classifica."  # new
+
+[[features.items]]
+heading = "Sfida un amico"  # new
+text = "Dopo una partita o un cruciverba, condividi un link, con o senza il tuo punteggio, e scopri chi vince."  # new
+
+[[features.items]]
+heading = "Cerca"  # new
+text = "Cerca trova ogni luogo e lo mostra sulla sua mappa."  # new
 
 [[features.items]]
 heading = "Funziona offline"  # new
@@ -251,6 +267,7 @@ credits = [
     "Bundesamt für Naturschutz (BfN) 2022, con modifiche",
     "GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0), con modifiche",
     "Ecoregions 2017 © Resolve (Dinerstein et al. 2017, CC BY 4.0), con modifiche",
+    "Bydele, Københavns Kommune (CC BY), con modifiche",
     "La Luna: NASA (LRO, LOLA), gazetteer IAU/USGS",
     "Il cielo notturno: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
     "Confini storici: OpenHistoricalMap (CC0)",

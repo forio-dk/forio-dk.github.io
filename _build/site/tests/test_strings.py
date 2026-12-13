@@ -35,7 +35,7 @@ class ShapeTest(unittest.TestCase):
 
 
 CODES = [lang.code for lang in LANGS]
-COUNTS = {"en": "9,000", "da": "1.000", "it": "7.000", "ro": "1000", "ru": "4500", "uk": "1600"}
+COUNTS = {"en": "9,500", "da": "1.300", "it": "7.200", "ro": "1100", "ru": "4700", "uk": "1800"}
 ART = {  # code: (starry.title, pearl.year), from the app's library and its year_circa format
     "en": ("The Starry Night", "c. 1665"),
     "da": ("Stjernenatten", "ca. 1665"),
@@ -144,7 +144,8 @@ def all_strings(value: object) -> list[str]:
 
 
 SCREENS = ["explore-names", "rivers", "capitals", "ranges", "seas", "germany", "currencies", "crossword-solving",
-           "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark"]
+           "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark", "new-york", "winds", "currents",
+           "volcanoes"]
 
 
 class AtlasEnglishTest(unittest.TestCase):
@@ -155,10 +156,10 @@ class AtlasEnglishTest(unittest.TestCase):
         cls.en = load_strings(["en"], ATLAS_HUNT.strings)["en"]
 
     def test_counts_never_go_stale(self):
-        self.assertIn("200+", self.en["hero"]["facts"])
-        self.assertIn("200+", self.en["levels"]["sub"])
+        self.assertIn("300+", self.en["hero"]["facts"])
+        self.assertIn("300+", self.en["levels"]["sub"])
         for text in all_strings(self.en):
-            for exact in ("139", "160", "183", "36", "42", "47", "207"):  # the listings' exact counts, then and now
+            for exact in ("139", "160", "183", "36", "42", "47", "207", "304", "52"):  # the listings' counts, then and now
                 self.assertNotIn(exact, text)
 
     def test_privacy_names_the_policys_services(self):
@@ -205,9 +206,9 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         for code in CODES:
             with self.subTest(code=code):
                 s = self.strings[code]
-                self.assertIn("200+", s["hero"]["facts"])
-                self.assertIn("200+", s["levels"]["sub"])
-                self.assertIn("40+", s["levels"]["items"][0]["text"])
+                self.assertIn("300+", s["hero"]["facts"])
+                self.assertIn("300+", s["levels"]["sub"])
+                self.assertIn("50+", s["levels"]["items"][0]["text"])
                 self.assertTrue(all("{count}" in form for form in s["gallery"]["sub"].values()))
                 self.assertEqual([item["key"] for item in s["levels"]["items"]],
                                  [item["key"] for item in self.strings["en"]["levels"]["items"]])
@@ -219,9 +220,9 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
         ro = self.strings["ro"]
         self.assertIn("de ecrane", ro["gallery"]["sub"]["other"])
         self.assertNotIn("de ecrane", ro["gallery"]["sub"]["few"])
-        self.assertIn("200+ de jocuri", ro["hero"]["facts"])
-        self.assertIn("200+ de jocuri", ro["levels"]["sub"])
-        self.assertIn("40+ de țări", ro["levels"]["items"][0]["text"])
+        self.assertIn("300+ de jocuri", ro["hero"]["facts"])
+        self.assertIn("300+ de jocuri", ro["levels"]["sub"])
+        self.assertIn("50+ de țări", ro["levels"]["items"][0]["text"])
 
     def test_streaks_say_many_days(self):
         # "Daily streaks": games on many days in a row, as the listings put the 7- and 30-day achievements.
@@ -229,7 +230,7 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
                    "ro": "jocuri mai multe zile la rând", "ru": "игры много дней подряд", "uk": "ігри багато днів поспіль"}
         for code, words in streaks.items():
             with self.subTest(code=code):
-                self.assertIn(words, self.strings[code]["features"]["items"][3]["text"])
+                self.assertIn(words, self.strings[code]["features"]["items"][6]["text"])
 
     def test_card_shot_alts(self):
         # Every screen a level's card may show has its alt text: the gallery's caption, or one of levels.shots.
@@ -295,7 +296,7 @@ class SyllabeeEnglishTest(unittest.TestCase):
     def test_titles(self):
         self.assertEqual(self.en["meta"]["title"], "Syllabee: Read by Syllables")
         self.assertLessEqual(len(self.en["meta"]["description"]), 160)
-        self.assertEqual(self.en["games"]["heading"], "Five gentle games")
+        self.assertEqual(self.en["games"]["heading"], "Six gentle games")
         self.assertEqual(self.en["cta"]["heading"], "Read the first word together")
 
     def test_privacy_claims(self):
@@ -341,7 +342,7 @@ class SyllabeeTranslationTest(TranslationChecks, unittest.TestCase):
                 self.assertIn("14", s["hero"]["facts"])
                 self.assertIn("32", s["themes"]["notes"]["countries"])
                 self.assertEqual(len(s["themes"]["names"]), 16)
-                self.assertEqual([item["key"] for item in s["games"]["items"]], ["syllables", "pick", "memo", "build", "colouring"])
+                self.assertEqual([item["key"] for item in s["games"]["items"]], ["syllables", "sentences", "pick", "memo", "build", "colouring"])
                 self.assertEqual([item["key"] for item in s["colouring"]["items"]], ["letters", "numbers", "shapes", "math"])
                 if code in alphabet:
                     self.assertIn(alphabet[code], s["colouring"]["items"][0]["text"].lower())

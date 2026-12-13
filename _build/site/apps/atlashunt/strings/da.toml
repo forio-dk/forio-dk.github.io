@@ -3,7 +3,7 @@
 
 [meta]
 title = "Atlas Hunt: Map Quiz"
-description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 200+ kortspil på seks sprog, offline."
+description = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz. Gratis til Android: 300+ kortspil på seks sprog, offline."  # new
 og_image_alt = "Atlas Hunt. Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
 
 [nav]
@@ -11,7 +11,7 @@ languages = "Sprog"  # new
 
 [hero]
 lead = "Quiz i geografi: find lande, hovedstæder og floder på et kort. Plus en flagquiz."
-facts = "Gratis · 200+ spil · Seks sprog · Virker offline"
+facts = "Gratis · 300+ spil · Seks sprog · Virker offline"  # new
 badge_alt = "Hent i Google Play"
 alts = [
     "Et spil med flag: vælg flagets land blandt fire svar",  # new
@@ -25,7 +25,7 @@ sub = "Ingen navne, ingen hints: kun lande, hovedstæder og floder på et kort."
 
 [[how.steps]]
 heading = "Vælg et spil, og find hvert sted"  # new
-text = "Spillet nævner et sted, og du finder det på kortet. Et forkert tryk viser, hvad du ramte; efter tredje forkerte tryk blinker svaret."  # new
+text = "Spillet nævner et sted, og du finder det på kortet. Et forkert tryk viser, hvad du ramte, og fra andet forkerte tryk, hvor langt væk det var; efter tredje forkerte tryk blinker svaret."  # new
 alt = "Europas spil: lande, hovedstæder, floder, bjergkæder og mere"  # new
 
 [[how.steps]]
@@ -40,7 +40,7 @@ alt = "Resultatet af et spil: stederne fundet i første forsøg og tiden"  # new
 
 [levels]
 heading = "Et helt atlas at spille"  # new
-sub = "200+ spil på syv niveauer, og flere er på vej."  # new
+sub = "300+ spil på syv niveauer, og flere er på vej."  # new
 more = "Mere"  # new
 
 [levels.shots]
@@ -51,21 +51,21 @@ space = "Rummet: planeterne på kortet over deres baner og regionerne fra Jupite
 [[levels.items]]
 key = "earth"
 heading = "Jorden"  # new
-text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, ørkener og halvøer i hver verdensdel, og regionerne i 40+ lande."  # new
+text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, halvøer, ørkener, vandfald, vinde og vulkaner i hver verdensdel, og regionerne i 50+ lande."  # new
 
 [[levels.items.card]]
-p = "Verdenskortet og hver verdensdel: Europa, Asien, Afrika, Nordamerika, Mellemamerika, Sydamerika samt Australien og Oceanien. Hver verdensdel har et spil for hver slags sted, den har, og verdenskortet har sine egne have og øer."  # new
+p = "Verdenskortet og hver verdensdel: Europa, Asien, Afrika, Nordamerika, Mellemamerika, Sydamerika samt Australien og Oceanien. Hver verdensdel har et spil for hver slags sted, den har, og verdenskortet har sine egne have, øer, havstrømme og oceangrave."  # new
 
 [[levels.items.card]]
 h = "Slags steder"  # new
-chips = ["Lande", "Hovedstæder", "Floder", "Bjergkæder", "Søer", "Have, bugter og stræder", "Øer", "Halvøer", "Ørkener"]  # new
+chips = ["Lande", "Hovedstæder", "Floder", "Bjergkæder", "Søer", "Have, bugter og stræder", "Øer", "Halvøer", "Ørkener", "Vandfald", "Vinde", "Vulkaner"]  # new
 
 [[levels.items.card]]
 p = "Find delstaterne, provinserne, regionerne eller grevskaberne i hvert af dem:"  # new
 regions = { one = "Regioner i {count} land", few = "Regioner i {count} lande", many = "Regioner i {count} lande", other = "Regioner i {count} lande" }  # new
 
 [[levels.items.card]]
-p = "Tyskland har også sine byer, floder og bjergkæder; de største byer i USA, Ukraine, Rusland, Frankrig, Storbritannien, Australien, Pakistan og Indien er prikker, du skal finde, og det er USA's verdensarvssteder også."  # new
+p = "De største byer i 20+ lande og verdensarvsstederne i 50+ lande er prikker, du skal finde. Tyskland har også sine byer, floder, bjergkæder og søer, og Finland sine søer. New York City og København har deres egne bykort med deres bydele og seværdigheder."  # new
 
 [[levels.items]]
 key = "space"
@@ -181,6 +181,10 @@ jupiter = "Jupiters måner"  # new
 moon = "Månens have"  # new
 view-answers = "Alle flag på en liste"  # new
 dark = "Det mørke tema"  # new
+new-york = "New York Citys bydele"  # new
+winds = "Afrikas vinde"  # new
+currents = "Verdens havstrømme"  # new
+volcanoes = "Asiens vulkaner"  # new
 
 [video]
 heading = "Se det på under et minut"  # new
@@ -189,6 +193,18 @@ label = "Atlas Hunts præsentationsvideo"  # new
 
 [features]
 heading = "Alt det andet"  # new
+
+[[features.items]]
+heading = "Daglig udfordring"  # new
+text = "Ti steder om dagen, de samme for alle, med point for fart, dage i træk og en rangliste."  # new
+
+[[features.items]]
+heading = "Udfordr en ven"  # new
+text = "Del et link efter et spil eller et krydsord, med eller uden din score, og se, hvem der vinder."  # new
+
+[[features.items]]
+heading = "Søg"  # new
+text = "Søg finder ethvert sted og viser det på dets kort."  # new
 
 [[features.items]]
 heading = "Virker offline"  # new
@@ -251,6 +267,7 @@ credits = [
     "Bundesamt für Naturschutz (BfN) 2022, ændret",
     "GMBA Mountain Inventory v2 (Snethlage m.fl. 2022, CC BY 4.0), ændret",
     "Ecoregions 2017 © Resolve (Dinerstein m.fl. 2017, CC BY 4.0), ændret",
+    "Bydele, Københavns Kommune (CC BY), ændret",
     "Månen: NASA (LRO, LOLA), IAU/USGS-gazetteeren",
     "Nattehimlen: d3-celestial © 2015 Olaf Frohn (BSD 3-Clause)",
     "Historiske grænser: OpenHistoricalMap (CC0)",

@@ -3,27 +3,33 @@
 
 [meta]
 title = "Stavebi: Læs med stavelser"
-description = "Lær at læse med stavelser: fem rolige spil med billeder og en venlig stemme. Gratis til Android, uden tilmelding."  # new
+description = "Lær at læse med stavelser: seks rolige spil med billeder og en venlig stemme. Gratis til Android, uden tilmelding."  # new
 og_image_alt = "Stavebi: læs med stavelser, BA-NAN, med billeder af en banan, en rose, et æble og en raket"  # new
 
 [nav]
 languages = "Sprog"
 
 [hero]
-lead = "Lær at læse med stavelser: fem rolige spil med billeder og en venlig stemme"
-facts = "Gratis · Fem spil · 14 temaer · Ingen tilmelding"  # new
+lead = "Lær at læse med stavelser: seks rolige spil med billeder og en venlig stemme"
+facts = "Gratis · Seks spil · 14 temaer · Ingen tilmelding"  # new
 badge_alt = "Hent i Google Play"
 shot_alt = "Temaerne: Dyr, Blomster, Frugt, Grøntsager, Transport og Kryb"  # new
 
 [games]
-heading = "Fem rolige spil"  # new
-sub = "Fem spil bruger de samme ord."
+heading = "Seks rolige spil"  # new
+sub = "Seks spil bruger de samme ord."
 
 [[games.items]]
 key = "syllables"
 heading = "Stavelser"
 text = "Et ord er delt i stavelser under sit billede. Barnet læser det stykke for stykke og trykker på en stavelse for at høre den. Slør billedet i Indstillinger, så trykker barnet på det for at tjekke."  # new
 alt = "Stavelser: et ord delt i stavelser under sit billede"  # new
+
+[[games.items]]
+key = "sentences"
+heading = "Sætninger"
+text = "En kort sætning, hvor hvert ord er delt i stavelser, under et billede af det, den fortæller. Barnet læser den stavelse for stavelse og trykker på en stavelse for at høre den; højttaleren læser stavelserne én ad gangen og lyser hver af dem op, og så hele sætningen."
+alt = "Sætninger: EN LAST-BIL KØ-RER MED SAND ved siden af et billede af en lastbil fuld af sand"  # new
 
 [[games.items]]
 key = "pick"
@@ -116,7 +122,7 @@ text = "Et færdigt ord giver fyrværkeri og en lille melodi, ikke en score."
 
 [[features.items]]
 heading = "Tegnet til appen"  # new
-text = "Alle billeder er tegnet til appen: 14 temaer med ti ord og 32 flag."  # new
+text = "Alle billeder er tegnet til appen: 14 temaer med ti ord, et billede til hver af deres 140 sætninger og 32 flag."  # new
 
 [[features.items]]
 heading = "En venlig stemme"  # new
@@ -141,7 +147,7 @@ heading = "Gratis, med en fuld version"
 name = "Gratis"
 note = "Ingen tilmelding"  # new
 items = [
-    "Alle fem spil",  # new
+    "Alle seks spil",  # new
     "Dyr, Blomster, Frugt, Grøntsager, Transport, Kryb, Legetøj og Tøj",  # new
     "Bogstaver, Tal, Matematik og ti figurer at farvelægge",  # new
     "Et banner til børn uden personlige annoncer",  # new
