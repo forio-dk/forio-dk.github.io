@@ -3,7 +3,8 @@ under atlashunt/assets/, from the Atlas Hunt repository's store graphics and pre
 
 Every page shows its own listing's Play screenshots and video. The home-N-<screen>.png shots (taken for this page)
 appear as a gallery on a page only when that page's listing has them, each with its caption from the strings. Earth's
-card lists the countries with regions of their own from the app's area tree and its names in each language.
+card lists the countries with regions of their own from the app's area tree and its names in each language; the City
+maps card lists each city's districts and landmarks from its games, named in each language too.
 
 Also the challenge page, atlashunt/challenge/index.html, which a "Challenge a friend" link opens without the app: every
 language's text and hero phones, the same pictures as the language's page.
@@ -27,14 +28,15 @@ STEPS = {"step_1": "phone-2-europe.png", "step_2": "phone-5-card.png", "step_3":
 # Picture key: the en-US leaderboard icon that stands for the level (the icons have no text).
 LEVELS = {"level_earth": "leaderboard-world-512.png", "level_space": "leaderboard-space-512.png",
           "level_flags": "leaderboard-flags-512.png", "level_currencies": "leaderboard-currencies-512.png",
-          "level_shapes": "leaderboard-shapes-512.png"}
+          "level_shapes": "leaderboard-shapes-512.png", "level_daily": "leaderboard-daily-512.png"}
 HOME_SHOT = re.compile(r"home-(\d+)-([a-z0-9-]+)\.png")
 THUMB_WIDTHS, LARGE_WIDTHS = (160, 320), (540, 1080)
 # Each level's card shows the first of its screens that the page's listing has, a home-N shot before a Play one; the
-# listings have no shot of Shapes, so its card has none. In the levels' order.
+# listings have no shot of Shapes or the Daily challenge, so their cards have none. In the levels' order.
 SHOTS: dict[str, tuple[str, ...]] = {"earth": ("capitals", "europe"), "space": ("jupiter", "space"),
                                      "flags": ("view-answers", "flags"), "currencies": ("currencies",), "shapes": (),
-                                     "crossword": ("crossword-solving",), "history": ("history-1816",)}
+                                     "crossword": ("crossword-solving",), "history": ("history-1816",), "daily": (),
+                                     "city-maps": ("new-york",)}
 CARD_SHOT = re.compile(r"(home|phone)-\d+-([a-z0-9-]+)\.png")
 CARD_WIDTHS = (200, 400)
 # In the app's repository: its areas (world, the parts of the world, their countries, ...) and their names by language.
@@ -67,6 +69,21 @@ class Regions:
     """Earth's countries with regions of their own: how many different ones, and by part of the world."""
     count: int
     groups: tuple[Group, ...]
+
+
+@dataclass(frozen=True)
+class CityGame:
+    """A city map's game: its title in the app (boroughs, copenhagen_districts, landmarks), which the City maps card's
+    strings name, and its places, named in one language and sorted in it."""
+    title: str
+    places: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class City:
+    """A city map, named in one language, and its games in the app's order."""
+    name: str
+    games: tuple[CityGame, ...]
 
 
 @dataclass(frozen=True)
@@ -137,6 +154,49 @@ def regions(repo: Path, code: str) -> Regions:
     return Regions(len({c for part in parts for c in areas[part]["children"]}), groups)
 
 
+def city_games(content: dict) -> list[tuple[dict, list[dict]]]:
+    """The app's city maps in its order, each with its games in the app's order."""
+    return [(area, [game for game in content.get("games", []) if game["area"] == area["id"]])
+            for area in content["areas"] if area.get("city")]
+
+
+def city_maps(repo: Path, code: str) -> tuple[City, ...]:
+    """The city maps with their games' places (a city's districts, its landmarks), named in the language and sorted
+    alphabetically in it."""
+    content = json.loads((repo / CONTENT).read_text(encoding="utf-8"))
+    names = json.loads((repo / NAMES / f"{code}.json").read_text(encoding="utf-8"))
+
+    def places(game: dict) -> tuple[str, ...]:
+        named = (names[qid]["name"] for qid in game["select"]["items"])
+        return tuple(sorted(named, key=lambda n: collation_key(code, n)))
+
+    return tuple(City(names[area["qid"]]["name"], tuple(CityGame(game["title"], places(game)) for game in games))
+                 for area, games in city_games(content))
+
+
+def city_problems(repo: Path, strings: dict[str, dict]) -> list[str]:
+    """What stops the build in the City maps card's data: a city game whose places the app doesn't list, a city or a
+    place without a name in a language, or a game's title the language's card doesn't name. Needs content.json and the
+    names files, which regions_problems checks."""
+    content = json.loads((repo / CONTENT).read_text(encoding="utf-8"))
+    errors = []
+    games = [game for _, city in city_games(content) for game in city]
+    errors += [f"{CONTENT.as_posix()}: {game['id']} lists no places" for game in games
+               if "items" not in game.get("select", {})]
+    for lang in LANGS:
+        path = NAMES / f"{lang.code}.json"
+        names = json.loads((repo / path).read_text(encoding="utf-8"))
+        qids = [area["qid"] for area, _ in city_games(content)]
+        qids += [qid for game in games for qid in game.get("select", {}).get("items", [])]
+        errors += [f"{path.as_posix()}: no name for {qid}" for qid in dict.fromkeys(qids)
+                   if "name" not in names.get(qid, {})]
+        titles = next((block["cities"] for item in strings[lang.code]["levels"]["items"] for block in item["card"]
+                       if "cities" in block), {})
+        errors += [f"apps/atlashunt/strings/{lang.code}.toml: the City maps card names no {title}"
+                   for title in dict.fromkeys(game["title"] for game in games) if title not in titles]
+    return errors
+
+
 def regions_problems(repo: Path) -> list[str]:
     """What stops the build in the app's data for Earth's card: no area tree, or a language without a names file or
     without a name for a part of the world or one of its countries."""
@@ -157,8 +217,10 @@ def regions_problems(repo: Path) -> list[str]:
 
 
 def store_problems(repo: Path, strings: dict[str, dict]) -> list[str]:
-    """What stops the build in the Atlas Hunt repository: the gallery's shots and the data of Earth's card."""
-    return gallery_problems(repo, strings) + regions_problems(repo)
+    """What stops the build in the Atlas Hunt repository: the gallery's shots and the data of Earth's and the City
+    maps' cards."""
+    errors = regions_problems(repo)
+    return gallery_problems(repo, strings) + errors + ([] if errors else city_problems(repo, strings))
 
 
 def retina(picture: Picture) -> tuple[str, str]:
@@ -215,5 +277,6 @@ def build_pages(repo: Path, strings: dict[str, dict], logo: Picture) -> None:
                        for width in THUMB_WIDTHS + LARGE_WIDTHS})
         write_page(ATLAS_HUNT, lang, graphics, strings[lang.code], pictures, gallery=gallery,
                    cards=card_shots(graphics, lang), regions=regions(repo, lang.code),
+                   cities=city_maps(repo, lang.code),
                    **language_video(ATLAS_HUNT, ATLAS_HUNT.listing(repo, lang), lang))
     write_text(challenge_file(ATLAS_HUNT), render_challenge(ATLAS_HUNT, strings, shared, challenge))

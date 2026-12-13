@@ -172,7 +172,8 @@ class AtlasEnglishTest(unittest.TestCase):
 
     def test_levels(self):
         self.assertEqual([item["key"] for item in self.en["levels"]["items"]],
-                         ["earth", "space", "flags", "currencies", "shapes", "crossword", "history"])
+                         ["earth", "space", "flags", "currencies", "shapes", "crossword", "history", "daily",
+                          "city-maps"])
 
     def test_every_level_has_a_card(self):
         for item in self.en["levels"]["items"]:
@@ -260,6 +261,19 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
 
     def test_danish_hero_alt_says_what_the_colours_mean(self):
         self.assertIn("hvor mange forsøg det tog", self.strings["da"]["hero"]["alts"][1])
+
+    def test_city_titles_are_the_apps(self):
+        # City maps' card names each city game as the app does: its category_<title> string.
+        res = ROOT.parent / self.app.repo / "app" / "src" / "main" / "res"
+        if not res.is_dir():
+            self.skipTest(f"needs ../{self.app.repo}")
+        for code in self.codes:
+            with self.subTest(code=code):
+                xml = (res / ("values" if code == "en" else f"values-{code}") / "strings.xml").read_text(encoding="utf-8")
+                titles = card_blocks(self.strings[code], "city-maps", "cities")[0]["cities"]
+                for title, name in titles.items():
+                    app = re.search(rf'<string name="category_{title}">(.*?)</string>', xml)[1]
+                    self.assertEqual(name, html.unescape(app).replace("\\'", "'"))
 
     def test_credits_are_the_apps(self):
         # The footer's credits are the app's own, line by line, in each language, without the app's pointer to the

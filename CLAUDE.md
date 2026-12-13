@@ -112,8 +112,10 @@ All of them are generated; never edit them by hand.
   level's screens in `SHOTS` (`atlashunt.py`) that the language's listing has, a `home-N` shot before a `phone-N`
   one, and none otherwise; it is a background image, fetched only when the card opens. Earth's card lists the
   countries with regions of their own from `../atlas_hunt`'s `content/content.json` (the parts of the world are
-  `world`'s children) and their names in `app/src/main/assets/content/names/<code>.json`, so the page shows what that
-  repo holds when the site is built: build it after releasing the app. The build stops on a missing file or name.
+  `world`'s children) and their names in `app/src/main/assets/content/names/<code>.json`; City maps' card lists each
+  city map (an area with `"city": true`) with its games' places, under each game's title as the card's `cities` names
+  it (the app's `category_<title>`, which `tests/test_strings.py` checks). The page shows what that repo holds when the
+  site is built: build it after releasing the app. The build stops on a missing file or name, or an unnamed title.
 - **Tests:** `(cd _build/site && python -X utf8 -m unittest -v)`. `tests/test_site.py` checks the committed
   output, the home page included: links resolve, no third-party requests, hreflang is reciprocal per app, and all
   three `privacy-policy.md` files are untouched (their git blobs are pinned).

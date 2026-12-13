@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from jinja2.exceptions import UndefinedError
 
 from artwidget import COMMONS_PAGES, POSTER_URL, VIDEO_URL
-from atlashunt import SHOTS, CardShot, Group, Regions, Shot
+from atlashunt import SHOTS, CardShot, City, CityGame, Group, Regions, Shot
 from assets import Picture
 from config import ART_WIDGET, ATLAS_HUNT, LANGS, SYLLABEE, page_url, play_url
 from render import render_home, render_page
@@ -245,7 +245,7 @@ SCREENS = ("explore-names", "rivers", "capitals", "ranges", "seas", "germany", "
            "history-1816", "history-game", "jupiter", "moon", "view-answers", "dark", "new-york", "winds", "currents",
            "volcanoes")
 ATLAS_KEYS = ("icon", "forio", "hero_left", "hero_centre", "hero_right", "step_1", "step_2", "step_3", "level_earth",
-              "level_space", "level_flags", "level_currencies", "level_shapes")
+              "level_space", "level_flags", "level_currencies", "level_shapes", "level_daily")
 
 
 def fake(src: str) -> Picture:
@@ -257,19 +257,23 @@ def atlas_strings() -> dict:
 
 
 REGIONS = Regions(3, (Group("Europe", ("Germany", "Russia")), Group("Asia", ("Japan", "Russia"))))
+CITIES = (City("Copenhagen", (CityGame("copenhagen_districts", ("Indre By", "Østerbro")),
+                              CityGame("landmarks", ("Nyhavn", "Tivoli Gardens")))),
+          City("New York City", (CityGame("boroughs", ("Brooklyn", "Manhattan")),
+                                 CityGame("landmarks", ("Central Park",)))))
 ATLAS_CARDS = {level: None for level in SHOTS} | {
     "earth": CardShot("capitals", "/atlashunt/assets/img/en/levels/earth-200.webp",
                       "/atlashunt/assets/img/en/levels/earth-400.webp")}
 
 
-def render_atlas(lang=EN, strings=None, gallery_size=18, regions=REGIONS) -> str:
+def render_atlas(lang=EN, strings=None, gallery_size=18, regions=REGIONS, cities=CITIES) -> str:
     pictures = {key: fake(f"/atlashunt/assets/img/{key}-1.webp") for key in ATLAS_KEYS}
     pictures["badge"] = Picture(f"/assets/badges/{lang.code}.png", "", 646, 250)
     folder = "/atlashunt/assets/img/en/gallery"
     gallery = [Shot(screen, f"{folder}/{screen}-540.webp", f"{folder}/{screen}-1080.webp",
                     thumb=fake(f"{folder}/{screen}-160.webp")) for screen in SCREENS[:gallery_size]]
     return render_page(ATLAS_HUNT, lang, strings or atlas_strings(), pictures, gallery=gallery, cards=ATLAS_CARDS,
-                       regions=regions, video=f"/atlashunt/assets/video/{lang.code}.mp4",
+                       regions=regions, cities=cities, video=f"/atlashunt/assets/video/{lang.code}.mp4",
                        poster=f"/atlashunt/assets/video/{lang.code}-poster.webp")
 
 
@@ -384,11 +388,13 @@ class AtlasRenderTest(unittest.TestCase):
 
     def test_levels(self):
         level_images = [a for a in self.tags.find("img") if "/img/level_" in a["src"]]
-        self.assertEqual(len(level_images), 10)  # the tiles' and the cards'
+        self.assertEqual(len(level_images), 12)  # the tiles' and the cards'
 
         levels = self.html.split('<ul class="levels">', 1)[1].split("</ul>", 1)[0]
-        self.assertEqual(levels.count("<li>"), 7)
-        self.assertEqual(levels.count("<svg"), 2)
+        self.assertEqual(levels.count("<li>"), 9)
+        self.assertEqual(levels.count("<svg"), 3)  # Crossword's, History's and City maps' drawn icons
+        self.assertEqual(re.findall(r'popovertarget="level-([\w-]+)">([^<]*)', levels)[-3:],
+                         [("history", "History"), ("daily", "Daily challenge"), ("city-maps", "City maps")])
 
     def card(self, level: str, html: str | None = None) -> str:
         """The HTML of a level's card."""
@@ -421,7 +427,7 @@ class AtlasRenderTest(unittest.TestCase):
         self.assertTrue(all(around[-2:] == ["level-card", "card-scroll"] for around in bodies))
 
     def test_tile_hint(self):
-        self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 7)
+        self.assertEqual(self.html.count('<span class="more" aria-hidden="true">More ›</span>'), 9)
 
     def test_card_regions(self):
         card = self.card("earth")
@@ -435,6 +441,22 @@ class AtlasRenderTest(unittest.TestCase):
             with self.subTest(count=count):
                 html = render_atlas(RU, ru, regions=Regions(count, REGIONS.groups))
                 self.assertIn(f"<h4>{heading}</h4>", self.card("earth", html))
+
+    def test_card_cities(self):
+        # Each city map, its games' titles as the app names them, and their places.
+        card = self.card("city-maps")
+        self.assertIn("<h4>Copenhagen</h4><dl class=\"regions\"><dt>Districts</dt><dd>Indre By, Østerbro</dd>"
+                      "<dt>Landmarks</dt><dd>Nyhavn, Tivoli Gardens</dd></dl>", card)
+        self.assertIn("<h4>New York City</h4><dl class=\"regions\"><dt>Boroughs</dt><dd>Brooklyn, Manhattan</dd>"
+                      "<dt>Landmarks</dt><dd>Central Park</dd></dl>", card)
+        self.assertLess(card.index("<h4>Copenhagen</h4>"), card.index("<h4>New York City</h4>"))
+        self.assertNotIn("<dl class=\"regions\">", self.card("daily"))
+
+    def test_card_daily(self):
+        card = self.card("daily")
+        self.assertIn("<h4>Points</h4>", card)
+        self.assertIn("1,200 at most", card)
+        self.assertNotIn("card-shot", card)
 
     def test_card_dates(self):
         card = self.card("history")
@@ -454,7 +476,7 @@ class AtlasRenderTest(unittest.TestCase):
             self.assertNotIn("/img/en/levels/", a["src"] + a.get("srcset", ""))
 
     def test_drawn_icons_ids_unique(self):
-        for key in ("crossword", "history"):
+        for key in ("crossword", "history", "city-maps"):
             with self.subTest(level=key):
                 self.assertEqual(self.html.count(f'id="wall-{key}"'), 1)
                 self.assertEqual(self.html.count(f'id="wall-{key}-card"'), 1)

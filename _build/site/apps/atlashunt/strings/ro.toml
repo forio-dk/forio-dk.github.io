@@ -156,6 +156,33 @@ dates = [  # new
     ["1989", "Cu câteva luni înainte de căderea Zidului Berlinului: Uniunea Sovietică și cele 15 republici ale sale, Iugoslavia, Cehoslovacia, cele două Germanii, Birmania și Swaziland."],
 ]  # new
 
+[[levels.items]]
+key = "daily"
+heading = "Provocarea zilei"
+text = "Zece locuri pe zi din jocurile pe hărți, aceleași pentru toți, cu puncte pentru viteză și zile la rând."  # new
+
+[[levels.items.card]]
+p = "În fiecare zi, aceleași zece locuri pentru toți jucătorii, fiecare pe harta jocului său: întâi țări, capitale, râuri și mări ale lumii și ale părților ei, apoi celelalte feluri de locuri, apoi un joc dintr-o țară sau dintr-un oraș și la sfârșit Spațiul sau cerul nopții."  # new
+
+[[levels.items.card]]
+h = "Puncte"  # new
+p = "Un loc găsit din prima încercare aduce 100 de puncte, din a doua 60 și din a treia 30, plus până la 20 pentru viteză: cel mult 1.200. Cronometrul se oprește cât timp o fișă e deschisă."  # new
+
+[[levels.items.card]]
+p = "O singură încercare pe zi: poți ieși și o termini mai târziu în aceeași zi. O provocare nouă vine la 07:00 UTC, când clasamentul ei din Google Play Jocuri o ia de la capăt. Conectat, primești realizări pentru 7, 30 și 100 de zile la rând și pentru o zi perfectă, iar cu Provoacă un prieten îți trimiți scorul."  # new
+
+[[levels.items]]
+key = "city-maps"
+heading = "Hărți de oraș"  # new
+text = "New York și Copenhaga pe hărți proprii, cu străzi, parcuri și iazuri: găsește-le cartierele și obiectivele."  # new
+
+[[levels.items.card]]
+p = "O hartă de oraș desenează terenul, parcurile, iazurile și străzile principale ale orașului după OpenStreetMap și se deschide de pe harta țării sale: New York de pe cea a SUA, Copenhaga de pe cea a Regiunii Østdanmark. Fiecare oraș are două jocuri, cartierele și obiectivele, de la palate și poduri la muzee și parcuri."  # new
+
+# The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
+[[levels.items.card]]
+cities = { boroughs = "Burguri", copenhagen_districts = "Cartiere", landmarks = "Obiective" }
+
 [gallery]
 heading = "De aproape"  # new
 close = "Închide"  # new

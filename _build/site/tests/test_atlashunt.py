@@ -5,7 +5,8 @@ from functools import partial
 from pathlib import Path
 
 from assets import Picture
-from atlashunt import CONTENT, NAMES, SHOTS, Group, Regions, card_source, collation_key, gallery_problems,     gallery_shots, regions, regions_problems, retina
+from atlashunt import (CONTENT, NAMES, SHOTS, City, CityGame, Group, Regions, card_source, city_maps, city_problems,
+                       collation_key, gallery_problems, gallery_shots, regions, regions_problems, retina)
 from config import ATLAS_HUNT, LANGS
 from output import prune
 from strings import load_strings
@@ -114,6 +115,83 @@ class RegionsProblemsTest(unittest.TestCase):
                          ["app/src/main/assets/content/names/it.json: no name for asia (Q48)"])
 
 
+CITY_AREAS = [{"id": "copenhagen", "qid": "Q1748", "city": True, "children": []},
+              {"id": "new-york-city", "qid": "Q60", "city": True, "children": []}]
+CITY_GAMES = [{"id": "copenhagen-divisions", "area": "copenhagen", "title": "copenhagen_districts",
+               "select": {"items": ["Q308345", "Q367402"]}},
+              {"id": "copenhagen-landmarks", "area": "copenhagen", "title": "landmarks",
+               "select": {"items": ["Q33003", "Q214619"]}},
+              {"id": "new-york-city-divisions", "area": "new-york-city", "title": "boroughs",
+               "select": {"items": ["Q11299", "Q18419"]}},
+              {"id": "germany-cities", "area": "germany", "title": "cities", "select": {"items": ["Q64"]}}]
+CITY_NAMES = {"Q1748": "Copenhagen", "Q60": "New York City", "Q308345": "Østerbro", "Q367402": "Indre By",
+              "Q33003": "Tivoli Gardens", "Q214619": "Amalienborg", "Q11299": "Manhattan", "Q18419": "Brooklyn",
+              "Q64": "Berlin"}
+
+
+def fake_city_content(repo: Path, names: dict[str, dict[str, str]] | None = None) -> None:
+    """Two city maps after the area tree, their games and a country's, and the names in every language."""
+    fake_atlas_content(repo, {code: AREA_NAMES | CITY_NAMES | (names or {}).get(code, {}) for code in
+                              (lang.code for lang in LANGS)})
+    (repo / CONTENT).write_text(json.dumps({"areas": AREAS + CITY_AREAS, "games": CITY_GAMES}), encoding="utf-8")
+
+
+class CityMapsTest(unittest.TestCase):
+    def test_cities_and_their_games(self):
+        # The app's order of cities and games; each game's places sorted in the language; a country's game left out.
+        repo = temporary_folder(self)
+        fake_city_content(repo)
+        self.assertEqual(city_maps(repo, "en"), (
+            City("Copenhagen", (CityGame("copenhagen_districts", ("Indre By", "Østerbro")),
+                                CityGame("landmarks", ("Amalienborg", "Tivoli Gardens")))),
+            City("New York City", (CityGame("boroughs", ("Brooklyn", "Manhattan")),))))
+
+    def test_names_in_the_language(self):
+        repo = temporary_folder(self)
+        fake_city_content(repo, {"da": {"Q1748": "København", "Q33003": "Tivoli", "Q214619": "Amalienborg Slot"}})
+        self.assertEqual(city_maps(repo, "da")[0].name, "København")
+        self.assertEqual(city_maps(repo, "da")[0].games[1].places, ("Amalienborg Slot", "Tivoli"))
+
+    def test_no_cities(self):
+        repo = temporary_folder(self)
+        fake_atlas_content(repo)
+        self.assertEqual(city_maps(repo, "en"), ())
+
+
+class CityProblemsTest(unittest.TestCase):
+    def setUp(self):
+        self.repo = temporary_folder(self)
+        fake_city_content(self.repo)
+
+    def test_fine(self):
+        self.assertEqual(city_problems(self.repo, STRINGS), [])
+
+    def test_missing_place_name(self):
+        drop_name(self.repo, "ro", "Q214619")
+        self.assertEqual(city_problems(self.repo, STRINGS),
+                         ["app/src/main/assets/content/names/ro.json: no name for Q214619"])
+
+    def test_missing_city_name(self):
+        drop_name(self.repo, "uk", "Q60")
+        self.assertEqual(city_problems(self.repo, STRINGS),
+                         ["app/src/main/assets/content/names/uk.json: no name for Q60"])
+
+    def test_places_not_listed(self):
+        content = json.loads((self.repo / CONTENT).read_text(encoding="utf-8"))
+        del content["games"][2]["select"]["items"]
+        (self.repo / CONTENT).write_text(json.dumps(content), encoding="utf-8")
+        self.assertEqual(city_problems(self.repo, STRINGS),
+                         ["content/content.json: new-york-city-divisions lists no places"])
+
+    def test_title_without_string(self):
+        content = json.loads((self.repo / CONTENT).read_text(encoding="utf-8"))
+        content["games"][2]["title"] = "districts"
+        (self.repo / CONTENT).write_text(json.dumps(content), encoding="utf-8")
+        self.assertEqual(city_problems(self.repo, STRINGS),
+                         [f"apps/atlashunt/strings/{lang.code}.toml: the City maps card names no districts"
+                          for lang in LANGS])
+
+
 class CardSourceTest(unittest.TestCase):
     def graphics(self, *names: str) -> Path:
         folder = temporary_folder(self)
@@ -145,8 +223,9 @@ class CardSourceTest(unittest.TestCase):
 
     def test_every_level_has_screens(self):
         # In the levels' order; Shapes has none, as the listings have no shot of it.
-        self.assertEqual(list(SHOTS), ["earth", "space", "flags", "currencies", "shapes", "crossword", "history"])
-        self.assertEqual([level for level, screens in SHOTS.items() if not screens], ["shapes"])
+        self.assertEqual(list(SHOTS), ["earth", "space", "flags", "currencies", "shapes", "crossword", "history", "daily",
+                                       "city-maps"])
+        self.assertEqual([level for level, screens in SHOTS.items() if not screens], ["shapes", "daily"])
 
     def test_retina(self):
         picture = Picture("/a/earth-200.webp", "/a/earth-200.webp 200w, /a/earth-400.webp 400w", 200, 356)

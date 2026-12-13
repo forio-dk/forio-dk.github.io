@@ -156,6 +156,33 @@ dates = [  # new
     ["1989", "Pochi mesi prima della caduta del Muro di Berlino: l'Unione Sovietica e le sue 15 repubbliche, la Jugoslavia, la Cecoslovacchia, le due Germanie, la Birmania e lo Swaziland."],
 ]  # new
 
+[[levels.items]]
+key = "daily"
+heading = "Sfida del giorno"
+text = "Dieci luoghi al giorno dai giochi sulle mappe, uguali per tutti, con punti per la velocità e giorni di fila."  # new
+
+[[levels.items.card]]
+p = "Ogni giorno gli stessi dieci luoghi per tutti i giocatori, ciascuno sulla mappa del proprio gioco: prima paesi, capitali, fiumi e mari del mondo e delle sue parti, poi gli altri tipi di luoghi, poi un gioco dentro un paese o una città e infine lo Spazio o il cielo notturno."  # new
+
+[[levels.items.card]]
+h = "Punti"  # new
+p = "Un luogo trovato al primo tentativo vale 100 punti, al secondo 60 e al terzo 30, più fino a 20 per la velocità: al massimo 1.200. Il cronometro si ferma mentre una scheda è aperta."  # new
+
+[[levels.items.card]]
+p = "Un solo tentativo al giorno: puoi uscire e finirlo più tardi lo stesso giorno. Una nuova sfida arriva alle 07:00 UTC, quando ricomincia la sua classifica in Google Play Giochi. Con l'accesso, gli obiettivi premiano 7, 30 e 100 giorni di fila e una giornata perfetta, e Sfida un amico condivide il tuo punteggio."  # new
+
+[[levels.items]]
+key = "city-maps"
+heading = "Mappe di città"  # new
+text = "New York e Copenaghen su mappe tutte loro, con strade, parchi e laghetti: trova i loro distretti e monumenti."  # new
+
+[[levels.items.card]]
+p = "Una mappa di città disegna il territorio, i parchi, i laghetti e le strade principali della città da OpenStreetMap, e si apre dalla mappa del suo paese: New York da quella degli Stati Uniti, Copenaghen da quella della Danimarca Orientale. Ogni città ha due giochi, i distretti e i monumenti, da palazzi e ponti a musei e parchi."  # new
+
+# The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
+[[levels.items.card]]
+cities = { boroughs = "Distretti", copenhagen_districts = "Quartieri", landmarks = "Monumenti" }
+
 [gallery]
 heading = "Da vicino"  # new
 close = "Chiudi"  # new

@@ -326,7 +326,7 @@ class SiteTest(unittest.TestCase):
         # The cards' text is in every page's HTML, where search engines read it.
         for lang in LANGS:
             with self.subTest(code=lang.code):
-                self.assertEqual(self.pages[f"atlashunt/{lang.code}"].count('class="level-card"'), 7)
+                self.assertEqual(self.pages[f"atlashunt/{lang.code}"].count('class="level-card"'), 9)
         history = self.pages["atlashunt/en"].split('id="level-history"', 1)[1].split('class="close"', 1)[0]
         self.assertIn("Trajan", history)
         shapes = self.pages["atlashunt/en"].split('id="level-shapes"', 1)[1].split('class="close"', 1)[0]

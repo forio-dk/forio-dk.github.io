@@ -155,6 +155,33 @@ dates = [
     ["1989", "Months before the Berlin Wall fell: the Soviet Union and its 15 republics, Yugoslavia, Czechoslovakia, East and West Germany, Burma and Swaziland."],
 ]
 
+[[levels.items]]
+key = "daily"
+heading = "Daily challenge"
+text = "Ten places a day from the map games, the same for everyone, with points for speed and days in a row."
+
+[[levels.items.card]]
+p = "Every day brings the same ten places for every player, each on its own game's map: first the countries, capitals, rivers and seas of the world and its parts, then their other kinds of places, then a game inside a country or a city, and last Space or the night sky."
+
+[[levels.items.card]]
+h = "Points"
+p = "A place found on the first try scores 100, on the second 60 and on the third 30, plus up to 20 for speed: 1,200 at most. The clock stops while a card is open."
+
+[[levels.items.card]]
+p = "One try a day: leave it, and finish it later the same day. A new challenge comes at 07:00 UTC, when its leaderboard in Google Play Games starts again. Signed in, achievements reward 7, 30 and 100 days in a row and a perfect day, and Challenge a friend shares your score."
+
+[[levels.items]]
+key = "city-maps"
+heading = "City maps"
+text = "New York City and Copenhagen on maps of their own, with streets, parks and ponds: find their districts and landmarks."
+
+[[levels.items.card]]
+p = "A city map draws the city's land, parks, ponds and main streets from OpenStreetMap, and opens from its country's map: New York City from the USA's, Copenhagen from Eastern Denmark's. Each city has two games, its districts and its landmarks, from palaces and bridges to museums and parks."
+
+# The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
+[[levels.items.card]]
+cities = { boroughs = "Boroughs", copenhagen_districts = "Districts", landmarks = "Landmarks" }
+
 [gallery]
 heading = "A closer look"
 close = "Close"

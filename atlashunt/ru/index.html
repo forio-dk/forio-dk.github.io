@@ -154,6 +154,22 @@
           <span class="more" aria-hidden="true">Подробнее ›</span>
         </div>
       </li>
+      <li>
+        <img src="/atlashunt/assets/img/levels/daily-64.webp" srcset="/atlashunt/assets/img/levels/daily-64.webp 64w, /atlashunt/assets/img/levels/daily-128.webp 128w" sizes="64px" width="64" height="64" alt="" loading="lazy">
+        <div>
+          <h3><button class="open" type="button" popovertarget="level-daily">Задание дня</button></h3>
+          <p>Десять мест в день из игр по картам, одни и те же для всех, с очками за скорость и днями подряд.</p>
+          <span class="more" aria-hidden="true">Подробнее ›</span>
+        </div>
+      </li>
+      <li>
+        <svg class="level-icon" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><defs><linearGradient id="wall-city-maps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34406E"/><stop offset="1" stop-color="#141A33"/></linearGradient></defs><rect width="100" height="100" fill="url(#wall-city-maps)"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="20" y="22" width="60" height="56" rx="7" fill="#9CD67A" stroke="#fff" stroke-width="2.5"/><rect x="24" y="48" width="16" height="14" rx="2" fill="#5E9E45"/><ellipse cx="68" cy="70" rx="8" ry="4.5" fill="#7FB8E6"/><path d="M21 44h58M21 66h40M44 23v54M62 23v39" stroke="#fff" stroke-width="3.5"/><circle cx="54" cy="34" r="6" fill="#FFE29A" stroke="#141A33" stroke-width="2.5"/></svg>
+        <div>
+          <h3><button class="open" type="button" popovertarget="level-city-maps">Карты городов</button></h3>
+          <p>Нью-Йорк и Копенгаген на собственных картах, с улицами, парками и прудами: найдите их районы и достопримечательности.</p>
+          <span class="more" aria-hidden="true">Подробнее ›</span>
+        </div>
+      </li>
     </ul>
     <div class="level-card" id="level-earth" popover>
       <div class="card-scroll">
@@ -272,6 +288,39 @@
       </div>
       </div>
       <button class="close" type="button" popovertarget="level-history" popovertargetaction="hide" aria-label="Закрыть">×</button>
+    </div>
+    <div class="level-card" id="level-daily" popover>
+      <div class="card-scroll">
+      <div class="card-head">
+        <img src="/atlashunt/assets/img/levels/daily-64.webp" srcset="/atlashunt/assets/img/levels/daily-64.webp 64w, /atlashunt/assets/img/levels/daily-128.webp 128w" sizes="64px" width="64" height="64" alt="" loading="lazy">
+        <div>
+          <h3>Задание дня</h3>
+          <p>Десять мест в день из игр по картам, одни и те же для всех, с очками за скорость и днями подряд.</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-text">
+<p>Каждый день у всех игроков одни и те же десять мест, каждое на карте своей игры: сначала страны, столицы, реки и моря мира и его частей, потом другие виды мест, потом игра внутри страны или города и в конце — «Космос» или ночное небо.</p><h4>Очки</h4><p>Место, найденное с первой попытки, даёт 100 очков, со второй — 60, с третьей — 30, и ещё до 20 за скорость: не больше 1200. Пока открыта карточка, часы стоят.</p><p>Одна попытка в день: можно выйти и закончить позже в тот же день. Новое задание приходит в 07:00 UTC, когда его таблица лидеров в Play Играх начинается заново. Если вы вошли в аккаунт, достижения дают за 7, 30 и 100 дней подряд и за идеальный день, а «Бросить вызов другу» отправляет ваш результат.</p>        </div>
+      </div>
+      </div>
+      <button class="close" type="button" popovertarget="level-daily" popovertargetaction="hide" aria-label="Закрыть">×</button>
+    </div>
+    <div class="level-card" id="level-city-maps" popover>
+      <div class="card-scroll">
+      <div class="card-head">
+        <svg class="level-icon" viewBox="0 0 100 100" width="64" height="64" aria-hidden="true" focusable="false"><defs><linearGradient id="wall-city-maps-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34406E"/><stop offset="1" stop-color="#141A33"/></linearGradient></defs><rect width="100" height="100" fill="url(#wall-city-maps-card)"/><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/><rect x="20" y="22" width="60" height="56" rx="7" fill="#9CD67A" stroke="#fff" stroke-width="2.5"/><rect x="24" y="48" width="16" height="14" rx="2" fill="#5E9E45"/><ellipse cx="68" cy="70" rx="8" ry="4.5" fill="#7FB8E6"/><path d="M21 44h58M21 66h40M44 23v54M62 23v39" stroke="#fff" stroke-width="3.5"/><circle cx="54" cy="34" r="6" fill="#FFE29A" stroke="#141A33" stroke-width="2.5"/></svg>
+        <div>
+          <h3>Карты городов</h3>
+          <p>Нью-Йорк и Копенгаген на собственных картах, с улицами, парками и прудами: найдите их районы и достопримечательности.</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-text">
+<p>Карта города рисует сушу, парки, пруды и главные улицы города по данным OpenStreetMap и открывается с карты его страны: Нью-Йорк — с карты США, Копенгаген — с карты Восточной Дании. В каждом городе две игры, районы и достопримечательности, от дворцов и мостов до музеев и парков.</p><h4>Копенгаген</h4><dl class="regions"><dt>Районы</dt><dd>Амагер Вест, Амагер Эст, Биспебьерг, Брёнсхёй-Хусум, Вальбю, Ванлёсе, Вестербро/Конгенс-Энгхаве, Индре Бю, Нёрребро, Фредериксберг, Эстербро</dd><dt>Достопримечательности</dt><dd>Амагер Бакке, Амалиенборг, Бёрсен, Ботанический сад Копенгагена, Государственный музей искусств, Дворец Фредериксберг, Кастеллет, Кладбище Ассистенс, Конгенс-Нюторв, Копенгагенская ратуша, Копенгагенский зоопарк, Королевская библиотека Дании, Королевский театр Дании, Кристиансборг, Круглая башня, Музей Торвальдсена, Национальный музей Дании, Новая глиптотека Карлсберга, Нюхавн, Оперный театр Копенгагена, Паркен, Парк Тиволи, Розенборг, Роял Арена, Русалочка, Свободный город Христиания, Стрёгет, Фонтан Гефион, Центральный вокзал Копенгагена, Церковь Богоматери, Церковь Грундтвига, Церковь Спасителя, Церковь Фредерика</dd></dl><h4>Нью-Йорк</h4><dl class="regions"><dt>Боро</dt><dd>Бронкс, Бруклин, Куинс, Манхэттен, Статен-Айленд</dd><dt>Достопримечательности</dt><dd>Американский музей естественной истории, Бродвей, Бронксский зоопарк, Бруклинский мост, Бруклинский музей, Всемирный торговый центр 1, Вулворт-билдинг, Карнеги-холл, Колумбийский университет, Кони-Айленд, Крайслер-билдинг, Линкольн-центр, Манхэттенский мост, Международный аэропорт имени Джона Кеннеди, Метрополитен-музей, Мост Веррацано-Нарроус, Мост Джорджа Вашингтона, Музей современного искусства, Музей Соломона Гуггенхайма, Мэдисон-сквер-гарден, Национальный мемориал и музей 11 сентября, Нью-Йоркская публичная библиотека, Остров Рузвельта, Рокфеллер-центр, Собор Святого Патрика, Статуя Свободы, Таймс-сквер, Уолл-стрит, Флэтайрон-билдинг, Хай-Лайн, Центральный вокзал Нью-Йорка, Центральный парк, Церковь Троицы, Штаб-квартира ООН, Эллис, Эмпайр-стейт-билдинг</dd></dl>        </div>
+        <div class="card-shot" role="img" aria-label="Боро Нью-Йорка" style="background-image: url('/atlashunt/assets/img/ru/levels/city-maps-200.webp'); background-image: image-set(url('/atlashunt/assets/img/ru/levels/city-maps-200.webp') 1x, url('/atlashunt/assets/img/ru/levels/city-maps-400.webp') 2x)"></div>
+      </div>
+      </div>
+      <button class="close" type="button" popovertarget="level-city-maps" popovertargetaction="hide" aria-label="Закрыть">×</button>
     </div>
   </section>
 

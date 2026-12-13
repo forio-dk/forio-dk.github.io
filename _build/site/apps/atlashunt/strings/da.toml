@@ -156,6 +156,33 @@ dates = [  # new
     ["1989", "Måneder før Berlinmurens fald: Sovjetunionen og dens 15 republikker, Jugoslavien, Tjekkoslovakiet, Øst- og Vesttyskland, Burma og Swaziland."],
 ]  # new
 
+[[levels.items]]
+key = "daily"
+heading = "Daglig udfordring"
+text = "Ti steder om dagen fra kortspillene, de samme for alle, med point for fart og dage i træk."  # new
+
+[[levels.items.card]]
+p = "Hver dag får alle spillere de samme ti steder, hvert på sit eget spils kort: først verdens og verdensdelenes lande, hovedstæder, floder og have, så deres andre slags steder, så et spil inde i et land eller en by og til sidst Rummet eller nattehimlen."  # new
+
+[[levels.items.card]]
+h = "Point"  # new
+p = "Et sted, du finder i første forsøg, giver 100 point, i andet 60 og i tredje 30, plus op til 20 for fart: højst 1.200. Uret står stille, mens et faktakort er åbent."  # new
+
+[[levels.items.card]]
+p = "Ét forsøg om dagen: gå fra det, og gør det færdigt senere samme dag. En ny udfordring kommer kl. 07.00 UTC, når dens rangliste i Google Play Spil starter forfra. Logget ind kan du få præstationer for 7, 30 og 100 dage i træk og for en perfekt dag, og med Udfordr en ven deler du din score."  # new
+
+[[levels.items]]
+key = "city-maps"
+heading = "Bykort"  # new
+text = "New York City og København på deres egne kort med gader, parker og søer: find deres bydele og seværdigheder."  # new
+
+[[levels.items.card]]
+p = "Et bykort tegner byens land, parker, søer og hovedgader fra OpenStreetMap og åbnes fra landets kort: New York City fra USA's, København fra Region Østdanmarks. Hver by har to spil, sine bydele og sine seværdigheder, fra slotte og broer til museer og parker."  # new
+
+# The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
+[[levels.items.card]]
+cities = { boroughs = "Bydele", copenhagen_districts = "Bydele", landmarks = "Seværdigheder" }
+
 [gallery]
 heading = "Se nærmere"  # new
 close = "Luk"  # new
