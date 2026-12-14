@@ -97,6 +97,10 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(data["installUrl"], play_url(ART_WIDGET, EN))
         self.assertNotIn("aggregateRating", json.dumps(data))
 
+    def test_closing_call_has_no_suggestions(self):
+        # Only Atlas Hunt's closing call invites suggestions by email.
+        self.assertNotIn('class="suggest"', self.html)
+
     def test_play_links(self):
         self.assertEqual(len(self.tags.find("a", href=play_url(ART_WIDGET, EN))), 2)
         self.assertIn("&amp;referrer=", self.html)
@@ -321,6 +325,14 @@ class AtlasRenderTest(unittest.TestCase):
                          ["How it plays", "A whole atlas to play", "A closer look", "See it in under a minute",
                           "Everything else", "Free, with a full version", "No account. No analytics of its own.",
                           "Find your first country"])
+
+    def test_closing_call_invites_suggestions(self):
+        cta = self.html.split('<section class="cta">', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<p class="suggest">', cta)
+        self.assertIn('anything else?<br>Write to us at <a href="mailto:forio.dk@gmail.com">forio.dk@gmail.com</a>.',
+                      cta)
+        self.assertIn("new levels", cta)
+        self.assertNotIn("{email}", cta)
 
     def test_no_gallery(self):
         html = render_atlas(gallery_size=0)

@@ -55,5 +55,9 @@
   <section class="cta">
     <h2>{{ s.cta.heading }}</h2>
     {{ badge(lazy=True) }}
+    {% if s.cta.suggest is defined %}
+    {% set before, after = s.cta.write.split("{email}") %}
+    <p class="suggest">{{ s.cta.suggest }}<br>{{ before }}<a href="mailto:forio.dk@gmail.com">forio.dk@gmail.com</a>{{ after }}</p>
+    {% endif %}
   </section>
 {%- endmacro %}

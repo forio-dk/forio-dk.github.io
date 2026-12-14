@@ -211,6 +211,7 @@ class AtlasTranslationTest(TranslationChecks, unittest.TestCase):
                 self.assertIn("300+", s["levels"]["sub"])
                 self.assertIn("50+", s["levels"]["items"][0]["text"])
                 self.assertTrue(all("{count}" in form for form in s["gallery"]["sub"].values()))
+                self.assertEqual(s["cta"]["write"].count("{email}"), 1)
                 self.assertEqual([item["key"] for item in s["levels"]["items"]],
                                  [item["key"] for item in self.strings["en"]["levels"]["items"]])
                 for text in all_strings(s):

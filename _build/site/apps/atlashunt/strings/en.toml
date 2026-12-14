@@ -284,6 +284,8 @@ link = "Read the privacy policy"
 
 [cta]
 heading = "Find your first country"
+suggest = "Like Atlas Hunt and have an idea for new levels, countries or anything else?"
+write = "Write to us at {email}."
 
 [footer]
 privacy = "Privacy policy"

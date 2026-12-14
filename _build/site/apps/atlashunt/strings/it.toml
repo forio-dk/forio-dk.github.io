@@ -284,6 +284,8 @@ link = "Leggi l'informativa sulla privacy (in inglese)"  # new
 
 [cta]
 heading = "Trova il tuo primo paese"  # new
+suggest = "Ti piace Atlas Hunt e hai un'idea per nuovi livelli, paesi o altro?"  # new
+write = "Scrivici a {email}."  # new
 
 [footer]
 privacy = "Informativa sulla privacy (in inglese)"

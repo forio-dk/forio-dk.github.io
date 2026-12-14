@@ -284,6 +284,8 @@ link = "Citește politica de confidențialitate (în engleză)"  # new
 
 [cta]
 heading = "Găsește-ți prima țară"  # new
+suggest = "Îți place Atlas Hunt și ai o idee pentru niveluri noi, țări sau altceva?"  # new
+write = "Scrie-ne la {email}."  # new
 
 [footer]
 privacy = "Politica de confidențialitate (în engleză)"

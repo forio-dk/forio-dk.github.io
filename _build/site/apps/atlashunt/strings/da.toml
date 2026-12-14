@@ -284,6 +284,8 @@ link = "Læs privatlivspolitikken (på engelsk)"  # new
 
 [cta]
 heading = "Find dit første land"  # new
+suggest = "Kan du lide Atlas Hunt og har en idé til nye niveauer, lande eller noget andet?"  # new
+write = "Skriv til os på {email}."  # new
 
 [footer]
 privacy = "Privatlivspolitik (på engelsk)"
