@@ -162,15 +162,21 @@ def city_games(content: dict) -> list[tuple[dict, list[dict]]]:
 
 def city_maps(repo: Path, code: str) -> tuple[City, ...]:
     """The city maps with their games' places (a city's districts, its landmarks), named in the language and sorted
-    alphabetically in it."""
+    alphabetically in it. A city map inside another's, which the app names alone ("Historical Center"), takes that
+    city's name before its own ("Rome: Historical Center")."""
     content = json.loads((repo / CONTENT).read_text(encoding="utf-8"))
     names = json.loads((repo / NAMES / f"{code}.json").read_text(encoding="utf-8"))
+    within = {child: area for area in content["areas"] if area.get("city") for child in area.get("children", [])}
+
+    def name(area: dict) -> str:
+        own = names[area["qid"]]["name"]
+        return f"{name(within[area['id']])}: {own}" if area["id"] in within else own
 
     def places(game: dict) -> tuple[str, ...]:
         named = (names[qid]["name"] for qid in game["select"]["items"])
         return tuple(sorted(named, key=lambda n: collation_key(code, n)))
 
-    return tuple(City(names[area["qid"]]["name"], tuple(CityGame(game["title"], places(game)) for game in games))
+    return tuple(City(name(area), tuple(CityGame(game["title"], places(game)) for game in games))
                  for area, games in city_games(content))
 
 

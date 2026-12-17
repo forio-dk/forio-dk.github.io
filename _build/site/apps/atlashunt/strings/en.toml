@@ -50,21 +50,21 @@ space = "The Space level: the planets on the map of their orbits, and its region
 [[levels.items]]
 key = "earth"
 heading = "Earth"
-text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, peninsulas, deserts, waterfalls, winds and volcanoes of every part of the world, and the regions of 50+ countries."
+text = "Countries, capitals, rivers, mountain ranges, lakes, seas, islands, peninsulas, deserts, plains, waterfalls, winds and volcanoes of every part of the world, and the regions of 50+ countries."
 
 [[levels.items.card]]
 p = "The world map and each part of the world: Europe, Asia, Africa, North America, Central America, South America, and Australia and Oceania. Every part has a game for each kind of place it has, and the world map has its own seas, islands, ocean currents and trenches."
 
 [[levels.items.card]]
 h = "Kinds of places"
-chips = ["Countries", "Capitals", "Rivers", "Mountain ranges", "Lakes", "Seas, gulfs and straits", "Islands", "Peninsulas", "Deserts", "Waterfalls", "Winds", "Volcanoes"]
+chips = ["Countries", "Capitals", "Rivers", "Mountain ranges", "Lakes", "Seas, gulfs and straits", "Islands", "Peninsulas", "Deserts", "Plains", "Waterfalls", "Winds", "Volcanoes"]
 
 [[levels.items.card]]
 p = "Find the states, provinces, regions or counties inside each of them:"
 regions = { one = "Regions of {count} country", few = "Regions of {count} countries", many = "Regions of {count} countries", other = "Regions of {count} countries" }
 
 [[levels.items.card]]
-p = "The biggest cities of 20+ countries and the World Heritage Sites of 50+ countries are dots to find. Germany has its cities, rivers, mountain ranges and lakes too, and Finland its lakes. New York City and Copenhagen have city maps of their own, with their districts and landmarks."
+p = "The biggest cities of 30+ countries and the World Heritage Sites of 50+ countries are dots to find. Germany has its cities, rivers, mountain ranges and lakes too, and Finland its lakes. New York City, London, Paris, Rome and more cities have maps of their own, with their districts and landmarks."
 
 [[levels.items]]
 key = "space"
@@ -173,14 +173,14 @@ p = "One try a day: leave it, and finish it later the same day. A new challenge 
 [[levels.items]]
 key = "city-maps"
 heading = "City maps"
-text = "New York City and Copenhagen on maps of their own, with streets, parks and ponds: find their districts and landmarks."
+text = "New York City, London, Paris, Rome and more on maps of their own, with streets, parks and ponds: find their districts and landmarks."
 
 [[levels.items.card]]
-p = "A city map draws the city's land, parks, ponds and main streets from OpenStreetMap, and opens from its country's map: New York City from the USA's, Copenhagen from Eastern Denmark's. Each city has two games, its districts and its landmarks, from palaces and bridges to museums and parks."
+p = "A city map draws the city's land, parks, ponds and main streets from OpenStreetMap, and opens from the map around it: New York City from the USA's, Copenhagen from Eastern Denmark's, Rome's Historical Center from Rome's. Every city has a game of its landmarks, from palaces and bridges to museums and parks, and most have one of their districts too."
 
 # The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
 [[levels.items.card]]
-cities = { boroughs = "Boroughs", copenhagen_districts = "Districts", landmarks = "Landmarks" }
+cities = { boroughs = "Boroughs", copenhagen_districts = "Districts", kyiv_districts = "Districts", london_boroughs = "Boroughs", arrondissements = "Arrondissements", municipi = "Municipi", rioni = "Rioni", hills = "Hills", berlin_boroughs = "Boroughs", madrid_districts = "Districts", barcelona_districts = "Districts", landmarks = "Landmarks" }
 
 [gallery]
 heading = "A closer look"

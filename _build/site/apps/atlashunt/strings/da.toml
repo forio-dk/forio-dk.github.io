@@ -51,21 +51,21 @@ space = "Rummet: planeterne på kortet over deres baner og regionerne fra Jupite
 [[levels.items]]
 key = "earth"
 heading = "Jorden"  # new
-text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, halvøer, ørkener, vandfald, vinde og vulkaner i hver verdensdel, og regionerne i 50+ lande."  # new
+text = "Lande, hovedstæder, floder, bjergkæder, søer, have, øer, halvøer, ørkener, sletter, vandfald, vinde og vulkaner i hver verdensdel, og regionerne i 50+ lande."  # new
 
 [[levels.items.card]]
 p = "Verdenskortet og hver verdensdel: Europa, Asien, Afrika, Nordamerika, Mellemamerika, Sydamerika samt Australien og Oceanien. Hver verdensdel har et spil for hver slags sted, den har, og verdenskortet har sine egne have, øer, havstrømme og oceangrave."  # new
 
 [[levels.items.card]]
 h = "Slags steder"  # new
-chips = ["Lande", "Hovedstæder", "Floder", "Bjergkæder", "Søer", "Have, bugter og stræder", "Øer", "Halvøer", "Ørkener", "Vandfald", "Vinde", "Vulkaner"]  # new
+chips = ["Lande", "Hovedstæder", "Floder", "Bjergkæder", "Søer", "Have, bugter og stræder", "Øer", "Halvøer", "Ørkener", "Sletter", "Vandfald", "Vinde", "Vulkaner"]  # new
 
 [[levels.items.card]]
 p = "Find delstaterne, provinserne, regionerne eller grevskaberne i hvert af dem:"  # new
 regions = { one = "Regioner i {count} land", few = "Regioner i {count} lande", many = "Regioner i {count} lande", other = "Regioner i {count} lande" }  # new
 
 [[levels.items.card]]
-p = "De største byer i 20+ lande og verdensarvsstederne i 50+ lande er prikker, du skal finde. Tyskland har også sine byer, floder, bjergkæder og søer, og Finland sine søer. New York City og København har deres egne bykort med deres bydele og seværdigheder."  # new
+p = "De største byer i 30+ lande og verdensarvsstederne i 50+ lande er prikker, du skal finde. Tyskland har også sine byer, floder, bjergkæder og søer, og Finland sine søer. New York City, London, Paris, Rom og flere byer har deres egne bykort med deres bydele og seværdigheder."  # new
 
 [[levels.items]]
 key = "space"
@@ -174,14 +174,14 @@ p = "Ét forsøg om dagen: gå fra det, og gør det færdigt senere samme dag. E
 [[levels.items]]
 key = "city-maps"
 heading = "Bykort"  # new
-text = "New York City og København på deres egne kort med gader, parker og søer: find deres bydele og seværdigheder."  # new
+text = "New York City, London, Paris, Rom og flere byer på deres egne kort med gader, parker og søer: find deres bydele og seværdigheder."  # new
 
 [[levels.items.card]]
-p = "Et bykort tegner byens land, parker, søer og hovedgader fra OpenStreetMap og åbnes fra landets kort: New York City fra USA's, København fra Region Østdanmarks. Hver by har to spil, sine bydele og sine seværdigheder, fra slotte og broer til museer og parker."  # new
+p = "Et bykort tegner byens land, parker, søer og hovedgader fra OpenStreetMap og åbnes fra kortet omkring den: New York City fra USA's, København fra Region Østdanmarks, Roms historiske centrum fra Roms. Hver by har et spil med sine seværdigheder, fra slotte og broer til museer og parker, og de fleste også et med deres bydele."  # new
 
 # The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
 [[levels.items.card]]
-cities = { boroughs = "Bydele", copenhagen_districts = "Bydele", landmarks = "Seværdigheder" }
+cities = { boroughs = "Bydele", copenhagen_districts = "Bydele", kyiv_districts = "Rajoner", london_boroughs = "Bydele", arrondissements = "Arrondissementer", municipi = "Bydele", rioni = "Rioni", hills = "Høje", berlin_boroughs = "Distrikter", madrid_districts = "Distrikter", barcelona_districts = "Bydele", landmarks = "Seværdigheder" }
 
 [gallery]
 heading = "Se nærmere"  # new

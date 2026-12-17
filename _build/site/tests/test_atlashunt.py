@@ -152,6 +152,21 @@ class CityMapsTest(unittest.TestCase):
         self.assertEqual(city_maps(repo, "da")[0].name, "København")
         self.assertEqual(city_maps(repo, "da")[0].games[1].places, ("Amalienborg Slot", "Tivoli"))
 
+    def test_a_city_map_inside_another_takes_its_name(self):
+        # As Rome's Historical Center opens from Rome's map, which the app names "Historical Center" alone.
+        repo = temporary_folder(self)
+        fake_city_content(repo, {"da": {"Q1748": "København"}})
+        content = json.loads((repo / CONTENT).read_text(encoding="utf-8"))
+        content["areas"][-2]["children"] = ["indre-by"]
+        content["areas"].insert(-1, {"id": "indre-by", "qid": "Q367402", "city": True, "children": []})
+        content["games"].append({"id": "indre-by-landmarks", "area": "indre-by", "title": "landmarks",
+                                 "select": {"items": ["Q33003"]}})
+        (repo / CONTENT).write_text(json.dumps(content), encoding="utf-8")
+        self.assertEqual([city.name for city in city_maps(repo, "en")],
+                         ["Copenhagen", "Copenhagen: Indre By", "New York City"])
+        self.assertEqual(city_maps(repo, "da")[1], City("København: Indre By",
+                                                        (CityGame("landmarks", ("Tivoli Gardens",)),)))
+
     def test_no_cities(self):
         repo = temporary_folder(self)
         fake_atlas_content(repo)

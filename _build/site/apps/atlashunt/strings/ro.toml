@@ -51,21 +51,21 @@ space = "Spațiul: planetele pe harta orbitelor lor și regiunile sale, de la Ju
 [[levels.items]]
 key = "earth"
 heading = "Pământul"  # new
-text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, peninsule, deșerturi, cascade, vânturi și vulcani din fiecare parte a lumii, plus regiunile din 50+ de țări."  # new
+text = "Țări, capitale, râuri, lanțuri muntoase, lacuri, mări, insule, peninsule, deșerturi, câmpii, cascade, vânturi și vulcani din fiecare parte a lumii, plus regiunile din 50+ de țări."  # new
 
 [[levels.items.card]]
 p = "Harta lumii și fiecare parte a lumii: Europa, Asia, Africa, America de Nord, America Centrală, America de Sud, plus Australia și Oceania. Fiecare parte are un joc pentru fiecare fel de loc pe care îl are, iar harta lumii are mările și insulele ei, curenții și gropile oceanice."  # new
 
 [[levels.items.card]]
 h = "Feluri de locuri"  # new
-chips = ["Țări", "Capitale", "Râuri", "Lanțuri muntoase", "Lacuri", "Mări, golfuri și strâmtori", "Insule", "Peninsule", "Deșerturi", "Cascade", "Vânturi", "Vulcani"]  # new
+chips = ["Țări", "Capitale", "Râuri", "Lanțuri muntoase", "Lacuri", "Mări, golfuri și strâmtori", "Insule", "Peninsule", "Deșerturi", "Câmpii", "Cascade", "Vânturi", "Vulcani"]  # new
 
 [[levels.items.card]]
 p = "Găsește statele, provinciile, regiunile sau comitatele din fiecare:"  # new
 regions = { one = "Regiunile din {count} țară", few = "Regiunile din {count} țări", many = "Regiunile din {count} de țări", other = "Regiunile din {count} de țări" }  # new
 
 [[levels.items.card]]
-p = "Marile orașe din 20+ de țări și siturile UNESCO din 50+ de țări sunt puncte de găsit. Germania are și orașele, râurile, lanțurile muntoase și lacurile ei, iar Finlanda lacurile ei. New Yorkul și Copenhaga au fiecare harta lor de oraș, cu cartierele și obiectivele lor."  # new
+p = "Marile orașe din 30+ de țări și siturile UNESCO din 50+ de țări sunt puncte de găsit. Germania are și orașele, râurile, lanțurile muntoase și lacurile ei, iar Finlanda lacurile ei. New Yorkul, Londra, Parisul, Roma și alte orașe au fiecare harta lor de oraș, cu cartierele și obiectivele lor."  # new
 
 [[levels.items]]
 key = "space"
@@ -174,14 +174,14 @@ p = "O singură încercare pe zi: poți ieși și o termini mai târziu în acee
 [[levels.items]]
 key = "city-maps"
 heading = "Hărți de oraș"  # new
-text = "New York și Copenhaga pe hărți proprii, cu străzi, parcuri și iazuri: găsește-le cartierele și obiectivele."  # new
+text = "New York, Londra, Paris, Roma și alte orașe pe hărți proprii, cu străzi, parcuri și iazuri: găsește-le cartierele și obiectivele."  # new
 
 [[levels.items.card]]
-p = "O hartă de oraș desenează terenul, parcurile, iazurile și străzile principale ale orașului după OpenStreetMap și se deschide de pe harta țării sale: New York de pe cea a SUA, Copenhaga de pe cea a Regiunii Østdanmark. Fiecare oraș are două jocuri, cartierele și obiectivele, de la palate și poduri la muzee și parcuri."  # new
+p = "O hartă de oraș desenează terenul, parcurile, iazurile și străzile principale ale orașului după OpenStreetMap și se deschide de pe harta din jurul lui: New York de pe cea a SUA, Copenhaga de pe cea a Regiunii Østdanmark, centrul istoric al Romei de pe cea a Romei. Fiecare oraș are un joc cu obiectivele lui, de la palate și poduri la muzee și parcuri, iar cele mai multe au și unul cu cartierele lor."  # new
 
 # The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
 [[levels.items.card]]
-cities = { boroughs = "Burguri", copenhagen_districts = "Cartiere", landmarks = "Obiective" }
+cities = { boroughs = "Burguri", copenhagen_districts = "Cartiere", kyiv_districts = "Raioane", london_boroughs = "Burguri", arrondissements = "Arondismente", municipi = "Municipii", rioni = "Rioni", hills = "Coline", berlin_boroughs = "Sectoare", madrid_districts = "Districte", barcelona_districts = "Districte", landmarks = "Obiective" }
 
 [gallery]
 heading = "De aproape"  # new

@@ -159,7 +159,7 @@ class AtlasEnglishTest(unittest.TestCase):
         self.assertIn("300+", self.en["hero"]["facts"])
         self.assertIn("300+", self.en["levels"]["sub"])
         for text in all_strings(self.en):
-            for exact in ("139", "160", "183", "36", "42", "47", "207", "304", "52"):  # the listings' counts, then and now
+            for exact in ("139", "160", "183", "36", "42", "47", "207", "304", "52", "348", "56"):  # the listings' counts
                 self.assertNotIn(exact, text)
 
     def test_privacy_names_the_policys_services(self):

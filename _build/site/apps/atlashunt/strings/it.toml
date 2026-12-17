@@ -51,21 +51,21 @@ space = "Lo Spazio: i pianeti sulla mappa delle loro orbite e le sue regioni, da
 [[levels.items]]
 key = "earth"
 heading = "Terra"  # new
-text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, penisole, deserti, cascate, venti e vulcani di ogni parte del mondo, e le regioni di 50+ paesi."  # new
+text = "Paesi, capitali, fiumi, catene montuose, laghi, mari, isole, penisole, deserti, pianure, cascate, venti e vulcani di ogni parte del mondo, e le regioni di 50+ paesi."  # new
 
 [[levels.items.card]]
 p = "La mappa del mondo e ogni parte del mondo: Europa, Asia, Africa, America settentrionale, America centrale, America meridionale, e Australia e Oceania. Ogni parte ha un gioco per ogni tipo di luogo che ha, e la mappa del mondo ha i suoi mari e le sue isole, le correnti e le fosse oceaniche."  # new
 
 [[levels.items.card]]
 h = "Tipi di luoghi"  # new
-chips = ["Paesi", "Capitali", "Fiumi", "Catene montuose", "Laghi", "Mari, golfi e stretti", "Isole", "Penisole", "Deserti", "Cascate", "Venti", "Vulcani"]  # new
+chips = ["Paesi", "Capitali", "Fiumi", "Catene montuose", "Laghi", "Mari, golfi e stretti", "Isole", "Penisole", "Deserti", "Pianure", "Cascate", "Venti", "Vulcani"]  # new
 
 [[levels.items.card]]
 p = "Trova gli stati, le province, le regioni o le contee di ciascuno:"  # new
 regions = { one = "Le regioni di {count} paese", few = "Le regioni di {count} paesi", many = "Le regioni di {count} paesi", other = "Le regioni di {count} paesi" }  # new
 
 [[levels.items.card]]
-p = "Le maggiori città di 20+ paesi e i siti UNESCO di 50+ paesi sono punti da trovare. La Germania ha anche le sue città, i suoi fiumi, le sue catene montuose e i suoi laghi, e la Finlandia i suoi laghi. New York e Copenaghen hanno ciascuna la propria mappa della città, con i suoi distretti e monumenti."  # new
+p = "Le maggiori città di 30+ paesi e i siti UNESCO di 50+ paesi sono punti da trovare. La Germania ha anche le sue città, i suoi fiumi, le sue catene montuose e i suoi laghi, e la Finlandia i suoi laghi. New York, Londra, Parigi, Roma e altre città hanno ciascuna la propria mappa, con i suoi distretti e monumenti."  # new
 
 [[levels.items]]
 key = "space"
@@ -174,14 +174,14 @@ p = "Un solo tentativo al giorno: puoi uscire e finirlo più tardi lo stesso gio
 [[levels.items]]
 key = "city-maps"
 heading = "Mappe di città"  # new
-text = "New York e Copenaghen su mappe tutte loro, con strade, parchi e laghetti: trova i loro distretti e monumenti."  # new
+text = "New York, Londra, Parigi, Roma e altre città su mappe tutte loro, con strade, parchi e laghetti: trova i loro distretti e monumenti."  # new
 
 [[levels.items.card]]
-p = "Una mappa di città disegna il territorio, i parchi, i laghetti e le strade principali della città da OpenStreetMap, e si apre dalla mappa del suo paese: New York da quella degli Stati Uniti, Copenaghen da quella della Danimarca Orientale. Ogni città ha due giochi, i distretti e i monumenti, da palazzi e ponti a musei e parchi."  # new
+p = "Una mappa di città disegna il territorio, i parchi, i laghetti e le strade principali della città da OpenStreetMap, e si apre dalla mappa che la circonda: New York da quella degli Stati Uniti, Copenaghen da quella della Danimarca Orientale, il centro storico di Roma da quella di Roma. Ogni città ha un gioco dei suoi monumenti, da palazzi e ponti a musei e parchi, e quasi tutte anche uno dei loro distretti."  # new
 
 # The city games' titles as the app names them (category_<title>); the build lists each city's places under them.
 [[levels.items.card]]
-cities = { boroughs = "Distretti", copenhagen_districts = "Quartieri", landmarks = "Monumenti" }
+cities = { boroughs = "Distretti", copenhagen_districts = "Quartieri", kyiv_districts = "Distretti", london_boroughs = "Borghi", arrondissements = "Arrondissement", municipi = "Municipi", rioni = "Rioni", hills = "Colli", berlin_boroughs = "Distretti", madrid_districts = "Distretti", barcelona_districts = "Distretti", landmarks = "Monumenti" }
 
 [gallery]
 heading = "Da vicino"  # new
